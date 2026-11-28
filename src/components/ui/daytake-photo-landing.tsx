@@ -36,6 +36,7 @@ import { useGSAP } from "@gsap/react";
 import "@fontsource-variable/manrope";
 import { GALLERY_ITEMS, PROGRAMS, TEAM_MEMBERS } from "@/data/elkaafieData";
 import KeunggulanCards from "@/components/KeunggulanCards";
+import { TeamPhoniSection } from "@/components/TeamPhoniSection";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
 
@@ -1568,133 +1569,136 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
               "assemble+=.66"
             );
 
-          const field = select(".daytake-portrait-field")[0] as HTMLElement;
-          const peopleTimeline = gsap.timeline({
-            defaults: { ease: "power2.out" },
-            scrollTrigger: {
-              trigger: select(".daytake-people")[0],
-              start: "clamp(top 72%)",
-              end: "clamp(bottom 92%)",
-              scrub: 0.6,
-              invalidateOnRefresh: true,
-            },
-          });
-          peopleTimeline
-            .fromTo(
-              select(".daytake-portrait-line"),
-              { y: 40 },
-              { y: 0, duration: 1.5 },
-              0
-            )
-            .fromTo(
-              select(".daytake-portrait-trace"),
-              { drawSVG: "0%" },
-              { drawSVG: "100%", duration: 1.65, ease: "none" },
-              0.12
+          const field = select(".daytake-portrait-field")[0] as HTMLElement | undefined;
+          let revealFocusedCreator: ((event: FocusEvent) => void) | undefined;
+          if (field) {
+            const peopleTimeline = gsap.timeline({
+              defaults: { ease: "power2.out" },
+              scrollTrigger: {
+                trigger: select(".daytake-people")[0],
+                start: "clamp(top 72%)",
+                end: "clamp(bottom 92%)",
+                scrub: 0.6,
+                invalidateOnRefresh: true,
+              },
+            });
+            peopleTimeline
+              .fromTo(
+                select(".daytake-portrait-line"),
+                { y: 40 },
+                { y: 0, duration: 1.5 },
+                0
+              )
+              .fromTo(
+                select(".daytake-portrait-trace"),
+                { drawSVG: "0%" },
+                { drawSVG: "100%", duration: 1.65, ease: "none" },
+                0.12
+              );
+
+            select(".daytake-creator-arrival").forEach(
+              (item: HTMLElement, index: number) => {
+                const inner = index === 1 || index === 2;
+                const side = index < 2 ? -1 : 1;
+                const at = inner
+                  ? 0.22 + (index - 1) * 0.09
+                  : 1.02 + (index === 3 ? 0.08 : 0);
+                const plate = item.querySelector(".daytake-creator-backplate");
+                const avatar = item.querySelector(".daytake-creator-avatar");
+                const body = item.querySelector(".daytake-creator-body");
+                const caption = item.querySelector(".daytake-creator-caption");
+                const travel = field.clientWidth * (wide ? 0.34 : 0.23);
+                if (inner) {
+                  peopleTimeline.fromTo(
+                    item,
+                    { y: 110, scale: 0.7 },
+                    { y: 0, scale: 1, duration: 0.94 },
+                    0
+                  );
+                } else {
+                  peopleTimeline.fromTo(
+                    item,
+                    { x: side * travel, y: 56, scale: 0.72 },
+                    {
+                      motionPath: {
+                        path: [
+                          { x: side * travel, y: 56 },
+                          { x: side * travel * 0.43, y: -28 },
+                          { x: 0, y: 0 },
+                        ],
+                        curviness: 1.2,
+                      },
+                      scale: 1,
+                      duration: 1.05,
+                    },
+                    0.48
+                  );
+                }
+                peopleTimeline
+                  .fromTo(
+                    plate,
+                    { opacity: 0, rotation: creators[index].tilt + side * 16 },
+                    { opacity: 1, rotation: creators[index].tilt, duration: 0.85 },
+                    inner ? 0 : 0.2
+                  )
+                  .fromTo(
+                    avatar,
+                    { scale: 0.1, autoAlpha: 0 },
+                    { scale: 1, autoAlpha: 1, duration: 0.46, ease: "power3.out" },
+                    at
+                  )
+                  .fromTo(
+                    body,
+                    { clipPath: "circle(2% at 50% 27%)", opacity: 0 },
+                    { clipPath: "circle(100% at 50% 45%)", opacity: 1, duration: 0.48 },
+                    at + 0.24
+                  )
+                  .fromTo(
+                    caption,
+                    { y: 8, autoAlpha: 0 },
+                    { y: 0, autoAlpha: 1, duration: 0.25 },
+                    at + 0.47
+                  );
+              }
             );
 
-          select(".daytake-creator-arrival").forEach(
-            (item: HTMLElement, index: number) => {
-              const inner = index === 1 || index === 2;
-              const side = index < 2 ? -1 : 1;
-              const at = inner
-                ? 0.22 + (index - 1) * 0.09
-                : 1.02 + (index === 3 ? 0.08 : 0);
-              const plate = item.querySelector(".daytake-creator-backplate");
-              const avatar = item.querySelector(".daytake-creator-avatar");
-              const body = item.querySelector(".daytake-creator-body");
-              const caption = item.querySelector(".daytake-creator-caption");
-              const travel = field.clientWidth * (wide ? 0.34 : 0.23);
-              if (inner) {
+            select(".daytake-particle-arrival").forEach(
+              (dot: HTMLElement, index: number) => {
+                const direction = index % 2 ? -1 : 1;
+                const reach = wide ? 135 : 45;
                 peopleTimeline.fromTo(
-                  item,
-                  { y: 110, scale: 0.7 },
-                  { y: 0, scale: 1, duration: 0.94 },
-                  0
-                );
-              } else {
-                peopleTimeline.fromTo(
-                  item,
-                  { x: side * travel, y: 56, scale: 0.72 },
+                  dot,
+                  { x: direction * -reach, y: 62, autoAlpha: 0 },
                   {
+                    autoAlpha: 1,
+                    duration: 1.9,
+                    ease: "none",
                     motionPath: {
                       path: [
-                        { x: side * travel, y: 56 },
-                        { x: side * travel * 0.43, y: -28 },
+                        { x: direction * -reach, y: 62 },
+                        { x: direction * -reach * 0.2, y: -48 - index * 7 },
                         { x: 0, y: 0 },
                       ],
-                      curviness: 1.2,
+                      curviness: 1.5,
                     },
-                    scale: 1,
-                    duration: 1.05,
                   },
-                  0.48
+                  index * 0.035
                 );
               }
-              peopleTimeline
-                .fromTo(
-                  plate,
-                  { opacity: 0, rotation: creators[index].tilt + side * 16 },
-                  { opacity: 1, rotation: creators[index].tilt, duration: 0.85 },
-                  inner ? 0 : 0.2
-                )
-                .fromTo(
-                  avatar,
-                  { scale: 0.1, autoAlpha: 0 },
-                  { scale: 1, autoAlpha: 1, duration: 0.46, ease: "power3.out" },
-                  at
-                )
-                .fromTo(
-                  body,
-                  { clipPath: "circle(2% at 50% 27%)", opacity: 0 },
-                  { clipPath: "circle(100% at 50% 45%)", opacity: 1, duration: 0.48 },
-                  at + 0.24
-                )
-                .fromTo(
-                  caption,
-                  { y: 8, autoAlpha: 0 },
-                  { y: 0, autoAlpha: 1, duration: 0.25 },
-                  at + 0.47
-                );
-            }
-          );
+            );
 
-          select(".daytake-particle-arrival").forEach(
-            (dot: HTMLElement, index: number) => {
-              const direction = index % 2 ? -1 : 1;
-              const reach = wide ? 135 : 45;
-              peopleTimeline.fromTo(
-                dot,
-                { x: direction * -reach, y: 62, autoAlpha: 0 },
-                {
-                  autoAlpha: 1,
-                  duration: 1.9,
-                  ease: "none",
-                  motionPath: {
-                    path: [
-                      { x: direction * -reach, y: 62 },
-                      { x: direction * -reach * 0.2, y: -48 - index * 7 },
-                      { x: 0, y: 0 },
-                    ],
-                    curviness: 1.5,
-                  },
-                },
-                index * 0.035
-              );
-            }
-          );
-
-          const revealFocusedCreator = (event: FocusEvent) => {
-            if (
-              (event.target as HTMLElement).matches(
-                ".daytake-creator:focus-visible"
-              )
-            ) {
-              peopleTimeline.scrollTrigger?.getTween()?.progress(1);
-              peopleTimeline.progress(1);
-            }
-          };
-          field.addEventListener("focusin", revealFocusedCreator);
+            revealFocusedCreator = (event: FocusEvent) => {
+              if (
+                (event.target as HTMLElement).matches(
+                  ".daytake-creator:focus-visible"
+                )
+              ) {
+                peopleTimeline.scrollTrigger?.getTween()?.progress(1);
+                peopleTimeline.progress(1);
+              }
+            };
+            field.addEventListener("focusin", revealFocusedCreator);
+          }
 
           let disposed = false;
           const refresh = () => {
@@ -1704,7 +1708,9 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
 
           return () => {
             disposed = true;
-            field.removeEventListener("focusin", revealFocusedCreator);
+            if (field && revealFocusedCreator) {
+              field.removeEventListener("focusin", revealFocusedCreator);
+            }
           };
         }
       );
@@ -2184,106 +2190,32 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
             </div>
           </section>
 
-          {/* TIM PEMBINA & PENGAJAR */}
-          <section
-            className="daytake-people"
+          {/* TIM PEMBINA & PENGAJAR - PHONI MASONRY STYLE */}
+          <TeamPhoniSection
             id="pembina"
-            aria-labelledby="daytake-people-title"
-          >
-            <div className="daytake-wrap">
-              <h2 id="daytake-people-title">
+            tag="THE TEAM"
+            countTag="04"
+            title={
+              <>
                 Dibimbing langsung
                 <br />
-                oleh <span>Para Pembina.</span>
-              </h2>
-              <p>
-                Alumni Timur Tengah yang mendampingi dari Indonesia hingga
-                tiba di Kairo &amp; Amman.
-              </p>
-            </div>
-            <div className="daytake-portrait-field">
-              {waves.map(({ layout, box, path }) => (
-                <svg
-                  key={layout}
-                  className={
-                    "daytake-portrait-line daytake-portrait-line-" + layout
-                  }
-                  viewBox={box}
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                >
-                  <path className="daytake-portrait-trace" d={path} />
-                </svg>
-              ))}
-              {[0, 1, 2, 3].map((index) => (
-                <span
-                  className={"daytake-particle-arrival particle-" + index}
-                  key={index}
-                  aria-hidden="true"
-                >
-                  <i className="daytake-particle" />
+                oleh{" "}
+                <span className="font-serif italic font-normal text-[#0F4C45]">
+                  Para Pembina.
                 </span>
-              ))}
-              <ul className="daytake-creators">
-                {creators.map(
-                  ({ id, src, name, specialty, badge, bio, color, tilt }) => (
-                    <li className="daytake-creator-arrival" key={id}>
-                      <button
-                        className="daytake-creator"
-                        type="button"
-                        onClick={() =>
-                          setSelected({
-                            title: name,
-                            description: `${specialty} — ${bio}`,
-                            src,
-                          })
-                        }
-                        aria-label={"Lihat profil " + name}
-                      >
-                        <span
-                          className={"daytake-creator-plate " + color}
-                          style={{ "--tilt": tilt + "deg" } as CSSProperties}
-                        >
-                          <span
-                            className={"daytake-creator-backplate " + color}
-                            aria-hidden="true"
-                          />
-                          <span
-                            className="daytake-creator-body"
-                            aria-hidden="true"
-                          />
-                          <span className="daytake-creator-avatar">
-                            <img
-                              src={src}
-                              alt={name}
-                              width={200}
-                              height={200}
-                              loading="lazy"
-                            />
-                          </span>
-                          <span className="daytake-creator-caption">
-                            <strong>{name}</strong>
-                            <span className="daytake-creator-badge">
-                              {badge} <ArrowUpRight aria-hidden="true" />
-                            </span>
-                          </span>
-                        </span>
-                        <small className="daytake-creator-specialty">
-                          {specialty}
-                        </small>
-                      </button>
-                    </li>
-                  )
-                )}
-              </ul>
-            </div>
-            <div className="flex flex-wrap items-center justify-center gap-6 mt-2">
-              <Link className="daytake-text-link" href="/tentang-kami">
-                Kenali Pembina &amp; Tim{" "}
-                <ArrowUpRight aria-hidden="true" />
-              </Link>
-            </div>
-          </section>
+              </>
+            }
+            subtitle="Alumni Timur Tengah dan praktisi pendidikan yang mendampingi santri dari masa persiapan di Indonesia hingga tiba di asrama Kairo & Amman."
+            actionTag="[ KENALI TIM LENGKAP ↗ ]"
+            actionHref="/tentang-kami#tim"
+            onSelectMember={(member) =>
+              setSelected({
+                title: member.name,
+                description: `${member.credential || member.tag} — ${member.bio}`,
+                src: member.image,
+              })
+            }
+          />
 
           {/* HOMEPAGE INJECTED SECTIONS (PROGRAM SHOWCASE & SELECTION TIMELINE) */}
           {children}

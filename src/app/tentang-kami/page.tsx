@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import SiteShell from "@/components/SiteShell";
 import PageHeader from "@/components/PageHeader";
+import { TeamPhoniSection } from "@/components/TeamPhoniSection";
 import {
   CONTACT_INFO,
   GALLERY_ITEMS,
@@ -154,56 +155,25 @@ export default function TentangKamiPage() {
                 </div>
               </div>
 
-              {/* Pembina & Tim Pengelola (Verified Data) */}
-              <div className="space-y-6">
-                <div className="max-w-2xl">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0F4C45]/10 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#0F4C45]">
-                    <Award className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Pembina &amp; Pengelola</span>
-                  </span>
-                  <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-[#092E2A]">
-                    Tim Pembina &amp; Manajemen El-Kaafie Center
-                  </h2>
-                  <p className="mt-2 text-sm text-[#435B55]">
-                    Dibina langsung oleh alumni Timur Tengah bersama tim pengajaran dan
-                    pengembangan yang mendampingi peserta dari Indonesia hingga kampus tujuan.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {TEAM_MEMBERS.map((member) => (
-                    <article
-                      key={member.id}
-                      className="rounded-3xl bg-white border border-[#0F4C45]/12 overflow-hidden shadow-sm flex flex-col"
-                    >
-                      <div className="relative h-64 w-full bg-[#EAF3F0]">
-                        <Image
-                          src={member.image}
-                          alt={member.name}
-                          fill
-                          className="object-cover object-top"
-                        />
-                      </div>
-                      <div className="p-6 flex-1 flex flex-col justify-between space-y-3">
-                        <div>
-                          <span className="inline-block rounded-full bg-amber-100 text-amber-900 px-2.5 py-0.5 text-[11px] font-bold">
-                            {member.role}
-                          </span>
-                          <h3 className="text-lg font-extrabold text-[#092E2A] mt-2">
-                            {member.name}
-                          </h3>
-                          <p className="text-xs font-bold text-[#0F4C45] mt-0.5">
-                            {member.credential}
-                          </p>
-                          <p className="text-xs sm:text-sm text-[#435B55] mt-3 leading-relaxed">
-                            {member.bio}
-                          </p>
-                        </div>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              </div>
+              {/* Pembina & Tim Pengelola (Phoni Masonry Style) */}
+              <TeamPhoniSection
+                id="tim"
+                tag="TIM PEMBINA & MANAJEMEN"
+                countTag="04"
+                title={
+                  <>
+                    Tim Pembina &amp;{" "}
+                    <span className="font-serif italic font-normal text-[#0F4C45]">
+                      Manajemen.
+                    </span>
+                  </>
+                }
+                subtitle="Dibina langsung oleh alumni Timur Tengah bersama tim pengajaran dan pengembangan yang mendampingi peserta dari Indonesia hingga kampus tujuan."
+                actionTag="[ JADWALKAN KONSULTASI ↗ ]"
+                onActionClick={() => onOpenRegister()}
+                className="bg-transparent border-y-0 py-0"
+                containerClassName="px-0 max-w-full"
+              />
 
               {/* Dokumentasi Kelembagaan */}
               <div className="space-y-5">
