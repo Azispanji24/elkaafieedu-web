@@ -435,7 +435,7 @@ const pageStyles = `:root {
   min-height: 100vh;
   padding-top: 84px;
   overflow: clip;
-  background: var(--page);
+  background: transparent;
   width: 100%;
 }
 .daytake-hero-content {
@@ -700,54 +700,11 @@ const pageStyles = `:root {
   box-shadow: 0 8px 24px -4px rgba(9, 46, 42, 0.12);
   background: var(--surface);
 }
-.daytake-mosaic::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 16%; backdrop-filter: blur(8px); mask-image: linear-gradient(90deg, #000, transparent); }
-
-.daytake-mosaic-fade-top {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 45%;
-  height: 140px;
-  background: linear-gradient(
-    to bottom,
-    #ffffff 0%,
-    rgba(255, 255, 255, 0.88) 35%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  pointer-events: none;
-  z-index: 15;
-}
-
-.daytake-mosaic-fade-bottom {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  left: 45%;
-  height: 160px;
-  background: linear-gradient(
-    to top,
-    #ffffff 0%,
-    rgba(255, 255, 255, 0.9) 35%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  pointer-events: none;
-  z-index: 15;
-}
-
+.daytake-mosaic::after,
+.daytake-mosaic-fade-top,
+.daytake-mosaic-fade-bottom,
 .daytake-mosaic-fade-left {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 48%;
-  width: 140px;
-  background: linear-gradient(
-    to right,
-    #ffffff 0%,
-    rgba(255, 255, 255, 0.85) 35%,
-    transparent 100%
-  );
-  pointer-events: none;
-  z-index: 15;
+  display: none !important;
 }
 
 .daytake-features { padding-block: clamp(54px, 6vw, 88px); }
@@ -989,9 +946,6 @@ const pageStyles = `:root {
   }
   .daytake-mosaic-grid { height: 580px; width: 100%; }
   .daytake-mosaic-tile { aspect-ratio: .94; border-radius: 12px; }
-  .daytake-mosaic-fade-top { left: 0; height: 70px; }
-  .daytake-mosaic-fade-bottom { left: 0; height: 90px; }
-  .daytake-mosaic-fade-left { display: none; }
   .daytake-hero-foot {
     position: static;
     margin-top: 20px;
@@ -1889,11 +1843,6 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
                 ))}
               </div>
             </div>
-
-            {/* Soft white shadow/gradient fade overlays */}
-            <div className="daytake-mosaic-fade-top" aria-hidden="true" />
-            <div className="daytake-mosaic-fade-bottom" aria-hidden="true" />
-            <div className="daytake-mosaic-fade-left" aria-hidden="true" />
 
             <div className="daytake-wrap">
               <div className="daytake-hero-content">
