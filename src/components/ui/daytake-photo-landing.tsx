@@ -35,6 +35,7 @@ import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { useGSAP } from "@gsap/react";
 import "@fontsource-variable/manrope";
 import { GALLERY_ITEMS, PROGRAMS, TEAM_MEMBERS } from "@/data/elkaafieData";
+import { LightGradientBg } from "@/components/ui/elegant-dark-pattern";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
 
@@ -1858,6 +1859,9 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
             ref={hero}
             aria-labelledby="daytake-title"
           >
+            {/* Elegant Light Green Pattern Background */}
+            <LightGradientBg className="absolute inset-0 pointer-events-none z-0" />
+
             <div className="daytake-mosaic" aria-hidden="true">
               <div className="daytake-mosaic-grid">
                 {mosaic.map((column, index) => (
