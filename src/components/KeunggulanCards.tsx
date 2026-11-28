@@ -76,14 +76,14 @@ export default function KeunggulanCards({ onOpenRegister }: KeunggulanCardsProps
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading & Strategic Vision */}
-        <div className="max-w-3xl mb-14 lg:mb-16">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
-            Tiga Fondasi Utama <br />
+        <div className="max-w-3xl mx-auto mb-14 lg:mb-16 text-center flex flex-col items-center">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+            Tiga Fondasi Utama <br className="hidden sm:inline" />
             <span className="font-serif italic font-normal text-emerald-200 tracking-normal">
               Keberhasilan Santri
             </span>
           </h2>
-          <p className="mt-4 text-emerald-50/90 text-sm sm:text-base leading-relaxed max-w-2xl font-normal">
+          <p className="mt-4 text-emerald-50/90 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl font-normal text-center">
             Pendampingan terpadu dari persiapan materi akademik di Indonesia
             hingga kedatangan resmi di asrama Timur Tengah.
           </p>

@@ -458,10 +458,11 @@ const pageStyles = `:root {
   margin-bottom: 16px;
 }
 .daytake-brand-wordmark {
-  font-family: var(--font-calligraphy), "Great Vibes", "Playfair Display", cursive;
-  font-size: clamp(2.2rem, 3.4vw, 2.9rem);
-  font-weight: 500;
-  letter-spacing: 0.01em;
+  font-family: var(--font-serif), "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.5rem, 2.2vw, 2.05rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: #0f4c45;
   line-height: 1.2;
 }
@@ -932,7 +933,7 @@ const pageStyles = `:root {
     margin-bottom: 14px;
   }
   .daytake-brand-wordmark {
-    font-size: 2rem;
+    font-size: 1.5rem;
   }
   .daytake-hero h1 {
     font-size: clamp(1.95rem, 7.5vw, 2.5rem);
@@ -1889,7 +1890,7 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
               <div className="daytake-hero-content">
                 {/* Brand Identity Above Headline */}
                 <div className="daytake-brand-intro" aria-label="El-Kaafie Center">
-                  <span className="daytake-brand-wordmark font-calligraphy">El-Kaafie Center</span>
+                  <span className="daytake-brand-wordmark font-serif italic">El-Kaafie Center</span>
                 </div>
 
                 <h1 id="daytake-title">
