@@ -2181,7 +2181,7 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
           {/* TIM PEMBINA & PENGAJAR - SHADCN TEAM-02 STYLE */}
           <Team
             id="pembina"
-            badgeText="Dewan Pembina"
+            badgeText=""
             title={
               <>
                 Dibimbing langsung

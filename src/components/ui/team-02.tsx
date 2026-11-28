@@ -200,12 +200,14 @@ const Team = ({
               }}
               className="max-w-2xl mx-auto flex flex-col items-center justify-center text-center gap-4"
             >
-              <Badge
-                variant={"outline"}
-                className="px-3.5 py-1 h-auto text-xs sm:text-sm font-medium border-slate-200 text-slate-700 bg-slate-50/80 rounded-full"
-              >
-                {badgeText}
-              </Badge>
+              {badgeText ? (
+                <Badge
+                  variant={"outline"}
+                  className="px-3.5 py-1 h-auto text-xs sm:text-sm font-medium border-slate-200 text-slate-700 bg-slate-50/80 rounded-full"
+                >
+                  {badgeText}
+                </Badge>
+              ) : null}
               <div className="flex flex-col items-center justify-center gap-3">
                 <h2 className="text-3xl md:text-5xl font-semibold text-slate-900 tracking-tight">
                   {title}
