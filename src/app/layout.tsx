@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
+import { Plus_Jakarta_Sans, Playfair_Display, Great_Vibes } from "next/font/google";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -13,6 +13,12 @@ const playfair = Playfair_Display({
   subsets: ["latin"],
   style: ["normal", "italic"],
   weight: ["500", "600", "700"],
+});
+
+const greatVibes = Great_Vibes({
+  variable: "--font-calligraphy",
+  subsets: ["latin"],
+  weight: ["400"],
 });
 
 export const metadata: Metadata = {
@@ -38,7 +44,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${plusJakarta.variable} ${playfair.variable} scroll-smooth antialiased`}
+      className={`${plusJakarta.variable} ${playfair.variable} ${greatVibes.variable} scroll-smooth antialiased`}
     >
       <body className="min-h-screen bg-[#F8FAF9] text-[#0F2421] font-sans selection:bg-[#0F4C45] selection:text-white">
         {children}

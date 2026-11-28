@@ -77,9 +77,6 @@ export default function KeunggulanCards({ onOpenRegister }: KeunggulanCardsProps
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading & Strategic Vision */}
         <div className="max-w-3xl mb-14 lg:mb-16">
-          <div className="text-sm sm:text-base font-bold tracking-wider uppercase text-emerald-200 mb-3">
-            MENGAPA EL-KAAFIE CENTER
-          </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
             Tiga Fondasi Utama <br />
             <span className="font-serif italic font-normal text-emerald-200 tracking-normal">

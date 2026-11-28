@@ -455,23 +455,14 @@ const pageStyles = `:root {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  margin-bottom: 22px;
+  margin-bottom: 16px;
 }
 .daytake-brand-wordmark {
-  font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
-  font-size: clamp(1.35rem, 1.9vw, 1.65rem);
-  font-weight: 850;
-  letter-spacing: -0.025em;
+  font-family: var(--font-calligraphy), "Great Vibes", "Playfair Display", cursive;
+  font-size: clamp(2.2rem, 3.4vw, 2.9rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
   color: #0f4c45;
-  line-height: 1.15;
-}
-.daytake-brand-descriptor {
-  font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: clamp(0.68rem, 0.8vw, 0.74rem);
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #527a71;
   line-height: 1.2;
 }
 .daytake h1 {
@@ -938,14 +929,10 @@ const pageStyles = `:root {
   }
   .daytake-brand-intro {
     gap: 4px;
-    margin-bottom: 18px;
+    margin-bottom: 14px;
   }
   .daytake-brand-wordmark {
-    font-size: 1.35rem;
-  }
-  .daytake-brand-descriptor {
-    font-size: 0.65rem;
-    letter-spacing: 0.14em;
+    font-size: 2rem;
   }
   .daytake-hero h1 {
     font-size: clamp(1.95rem, 7.5vw, 2.5rem);
@@ -1901,9 +1888,8 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
             <div className="daytake-wrap">
               <div className="daytake-hero-content">
                 {/* Brand Identity Above Headline */}
-                <div className="daytake-brand-intro" aria-label="El-Kaafie - Konsultan Pendidikan Timur Tengah">
-                  <span className="daytake-brand-wordmark">El-Kaafie</span>
-                  <span className="daytake-brand-descriptor">KONSULTAN PENDIDIKAN TIMUR TENGAH</span>
+                <div className="daytake-brand-intro" aria-label="El-Kaafie Center">
+                  <span className="daytake-brand-wordmark font-calligraphy">El-Kaafie Center</span>
                 </div>
 
                 <h1 id="daytake-title">

@@ -1,13 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
 @import "tailwindcss";
 
 @theme inline {
   --font-sans: var(--font-sans);
   --font-serif: var(--font-serif);
+  --font-calligraphy: var(--font-calligraphy), "Great Vibes", cursive;
   --color-brand-primary: #0f4c45;
   --color-brand-dark: #092e2a;
   --color-brand-accent: #d97706;
   --color-brand-gold: #f59e0b;
   --color-surface-canvas: #f8faf9;
+}
+
+.font-calligraphy {
+  font-family: var(--font-calligraphy), "Great Vibes", "Playfair Display", cursive;
 }
 
 html {
