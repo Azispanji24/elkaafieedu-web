@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import SiteShell from "@/components/SiteShell";
 import PageHeader from "@/components/PageHeader";
-import { TeamPhoniSection } from "@/components/TeamPhoniSection";
+import Team from "@/components/ui/team-02";
 import {
   CONTACT_INFO,
   GALLERY_ITEMS,
@@ -155,11 +155,10 @@ export default function TentangKamiPage() {
                 </div>
               </div>
 
-              {/* Pembina & Tim Pengelola (Phoni Masonry Style) */}
-              <TeamPhoniSection
+              {/* Pembina & Tim Pengelola (Shadcn Team-02 Style) */}
+              <Team
                 id="tim"
-                tag="TIM PEMBINA & MANAJEMEN"
-                countTag="04"
+                badgeText="Tim Pembina & Manajemen"
                 title={
                   <>
                     Tim Pembina &amp;{" "}
@@ -169,10 +168,8 @@ export default function TentangKamiPage() {
                   </>
                 }
                 subtitle="Dibina langsung oleh alumni Timur Tengah bersama tim pengajaran dan pengembangan yang mendampingi peserta dari Indonesia hingga kampus tujuan."
-                actionTag="[ JADWALKAN KONSULTASI ↗ ]"
-                onActionClick={() => onOpenRegister()}
-                className="bg-transparent border-y-0 py-0"
-                containerClassName="px-0 max-w-full"
+                onOpenRegister={() => onOpenRegister()}
+                className="py-0"
               />
 
               {/* Dokumentasi Kelembagaan */}

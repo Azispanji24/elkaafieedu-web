@@ -36,7 +36,7 @@ import { useGSAP } from "@gsap/react";
 import "@fontsource-variable/manrope";
 import { GALLERY_ITEMS, PROGRAMS, TEAM_MEMBERS } from "@/data/elkaafieData";
 import KeunggulanCards from "@/components/KeunggulanCards";
-import { TeamPhoniSection } from "@/components/TeamPhoniSection";
+import Team from "@/components/ui/team-02";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
 
@@ -2190,11 +2190,10 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
             </div>
           </section>
 
-          {/* TIM PEMBINA & PENGAJAR - PHONI MASONRY STYLE */}
-          <TeamPhoniSection
+          {/* TIM PEMBINA & PENGAJAR - SHADCN TEAM-02 STYLE */}
+          <Team
             id="pembina"
-            tag="THE TEAM"
-            countTag="04"
+            badgeText="Dewan Pembina"
             title={
               <>
                 Dibimbing langsung
@@ -2205,16 +2204,8 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
                 </span>
               </>
             }
-            subtitle="Alumni Timur Tengah dan praktisi pendidikan yang mendampingi santri dari masa persiapan di Indonesia hingga tiba di asrama Kairo & Amman."
-            actionTag="[ KENALI TIM LENGKAP ↗ ]"
-            actionHref="/tentang-kami#tim"
-            onSelectMember={(member) =>
-              setSelected({
-                title: member.name,
-                description: `${member.credential || member.tag} — ${member.bio}`,
-                src: member.image,
-              })
-            }
+            subtitle="Alumni Timur Tengah yang mendampingi santri dari persiapan di Indonesia hingga tiba di asrama Kairo & Amman."
+            onOpenRegister={() => onOpenRegister()}
           />
 
           {/* HOMEPAGE INJECTED SECTIONS (PROGRAM SHOWCASE & SELECTION TIMELINE) */}
