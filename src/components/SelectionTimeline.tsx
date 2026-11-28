@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, CheckCircle2, Lightbulb, ArrowUpRight } from "lucide-react";
 import { SELECTION_STEPS, CONTACT_INFO } from "@/data/elkaafieData";
@@ -27,7 +28,7 @@ const STEP_TIPS: Record<number, { meta: string; tip: string }> = {
     tip: "Konsisten memperkaya kosakata akademik dan aktif berdiskusi kaidah Nahwu-Sharaf bersama pengajar.",
   },
   6: {
-    meta: "99% Kelulusan",
+    meta: "Tahap Seleksi",
     tip: "Ulangi latihan pemahaman teks kitab dan soal-soal Hadatsah Muadalah yang telah dibedah di kelas persiapan.",
   },
   7: {
@@ -47,19 +48,28 @@ export default function SelectionTimeline() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
           <div>
             <span className="inline-block rounded-full bg-[#0F4C45]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#D97706]">
-              Sistematis &amp; Terstruktur
+              Khusus Jalur Al-Azhar Mesir
             </span>
             <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F2421]">
-              7 Tahapan Seleksi Masuk{" "}
+              Perjalanan Menuju{" "}
               <span className="font-serif italic font-semibold text-[#0F4C45]">
                 Universitas Al-Azhar
               </span>
             </h2>
           </div>
-          <p className="text-sm text-[#0F2421]/70 max-w-md">
-            Dari pemetaan kemampuan awal hingga mendarat di Kairo, setiap tahap didampingi
-            pengajar dan tim El-Kaafie Center.
-          </p>
+          <div className="flex flex-col items-start md:items-end gap-2">
+            <p className="text-sm text-[#0F2421]/70 max-w-md md:text-right">
+              Kenali 7 tahapan persiapan dan seleksi menuju studi di Universitas Al-Azhar Kairo,
+              mulai dari persiapan awal hingga proses keberangkatan.
+            </p>
+            <Link
+              href="/program/kuliah-al-azhar"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0F4C45] hover:text-[#D97706] transition-colors"
+            >
+              <span>Pelajari Jalur Al-Azhar</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
 
         {/* Stitch 5:7 Sticky Scrollytelling Split */}
@@ -101,7 +111,9 @@ export default function SelectionTimeline() {
                     <p className="text-sm font-extrabold text-[#0F2421] truncate">
                       {item.shortLabel}
                     </p>
-                    <p className="text-xs text-[#0F2421]/60 truncate">{item.tag}</p>
+                    <p className="text-xs text-[#0F2421]/60 truncate">
+                      {item.step === 6 ? "Tahap Akhir Seleksi" : item.tag}
+                    </p>
                   </div>
                   <ChevronRight
                     className={`w-4 h-4 shrink-0 ${
@@ -126,7 +138,8 @@ export default function SelectionTimeline() {
               >
                 <div className="flex items-center justify-between gap-4">
                   <span className="rounded-full bg-amber-100 text-amber-800 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider">
-                    Langkah {String(current.step).padStart(2, "0")} dari 07 • {current.tag}
+                    Langkah {String(current.step).padStart(2, "0")} dari 07 •{" "}
+                    {current.step === 6 ? "Tahap Akhir Seleksi" : current.tag}
                   </span>
 
                   <div className="flex items-center gap-2">
@@ -156,7 +169,9 @@ export default function SelectionTimeline() {
                     {current.title}
                   </h3>
                   <p className="mt-3 text-sm sm:text-base text-[#0F2421]/75 leading-relaxed">
-                    {current.description}
+                    {current.step === 6
+                      ? "Tahap ujian akhir kelayakan masuk Universitas Al-Azhar Kairo sebagai penentu kelulusan sebelum memasuki proses pemberkasan dan keberangkatan."
+                      : current.description}
                   </p>
                 </div>
 

@@ -96,10 +96,7 @@ export default function ProgramShowcase({ onOpenRegister }: ProgramShowcaseProps
                   </div>
 
                   <div className="text-right">
-                    <span className="text-2xl sm:text-3xl font-extrabold text-[#0F4C45]">
-                      {activeProgram.price}
-                    </span>
-                    <span className="block text-[11px] font-semibold text-[#0F2421]/60">
+                    <span className="inline-flex items-center rounded-full bg-[#0F4C45]/10 px-3 py-1 text-xs font-bold text-[#0F4C45]">
                       {activeProgram.priceNote}
                     </span>
                   </div>
@@ -115,35 +112,19 @@ export default function ProgramShowcase({ onOpenRegister }: ProgramShowcaseProps
                   {activeProgram.description}
                 </p>
 
-                {/* 2-Column Highlights & Facilities */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 pt-6 border-t border-[#0F4C45]/10">
-                  <div>
-                    <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#D97706] mb-3">
-                      Keunggulan Program
-                    </p>
-                    <ul className="space-y-2.5">
-                      {activeProgram.highlights.map((item, i) => (
-                        <li key={i} className="flex items-start gap-2 text-xs sm:text-sm text-[#0F2421]/85">
-                          <CheckCircle2 className="w-4 h-4 text-[#0F4C45] shrink-0 mt-0.5" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div>
-                    <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#D97706] mb-3">
-                      {activeProgram.includesTitle}
-                    </p>
-                    <ul className="space-y-2">
-                      {activeProgram.includes.map((inc, idx) => (
-                        <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-[#0F2421]/80">
-                          <span className="h-1.5 w-1.5 rounded-full bg-[#D97706] mt-1.5 shrink-0" />
-                          <span>{inc}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                {/* Concise Key Highlights (Full details on dedicated page) */}
+                <div className="mt-6 pt-6 border-t border-[#0F4C45]/10">
+                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#D97706] mb-3">
+                    Poin Utama Jalur Studi
+                  </p>
+                  <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {activeProgram.highlights.slice(0, 4).map((item, i) => (
+                      <li key={i} className="flex items-start gap-2 text-xs sm:text-sm text-[#0F2421]/85">
+                        <CheckCircle2 className="w-4 h-4 text-[#0F4C45] shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
 
@@ -236,7 +217,7 @@ export default function ProgramShowcase({ onOpenRegister }: ProgramShowcaseProps
             href="/program"
             className="inline-flex items-center gap-2 rounded-full bg-white border border-[#0F4C45]/18 hover:border-[#0F4C45] px-6 py-3 min-h-[44px] text-sm font-bold text-[#0F4C45] shadow-sm transition-all"
           >
-            <span>Lihat Semua Program &amp; Rincian Lengkap</span>
+            <span>Lihat Semua Program</span>
             <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>

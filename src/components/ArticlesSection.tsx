@@ -47,27 +47,27 @@ export default function ArticlesSection() {
               Informasi &amp; Artikel
             </span>
             <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F2421]">
-              Wawasan Studi{" "}
+              Persiapkan Langkahmu dengan{" "}
               <span className="font-serif italic font-semibold text-[#0F4C45]">
-                Mesir &amp; Timur Tengah
+                Informasi yang Tepat
               </span>
             </h2>
             <p className="mt-2 text-sm sm:text-base text-[#0F2421]/70">
-              Baca panduan resmi seputar Ujian Tahdid Mustawa, Hadatsah Muadalah, dan kehidupan
-              akademik di Universitas Al-Azhar Kairo.
+              Kenali proses seleksi, kehidupan akademik, dan berbagai informasi penting seputar
+              studi di Mesir dan Timur Tengah.
             </p>
           </div>
           <Link
             href="/artikel"
             className="inline-flex items-center gap-2 rounded-full border border-[#0F4C45]/20 bg-white hover:bg-[#0F4C45] hover:text-white text-[#0F4C45] px-5 py-2.5 min-h-[44px] text-xs sm:text-sm font-bold transition-colors shrink-0 self-start sm:self-end"
           >
-            <span>Lihat Semua Artikel</span>
+            <span>Jelajahi Semua Artikel</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {ARTICLES.map((article) => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {ARTICLES.filter((a) => a.id !== "a1").map((article) => (
             <article
               key={article.id}
               className="group rounded-3xl bg-white border border-[#0F4C45]/10 overflow-hidden shadow-sm hover:shadow-lg hover:border-[#0F4C45]/25 transition-all flex flex-col"

@@ -1223,8 +1223,8 @@ export function DaytakeLandingPage({ onOpenRegister }: DaytakeLandingPageProps) 
   ];
 
   const galleryRows = [
-    [p(0), p(1), p(2), p(3), p(4), p(5)],
-    [p(6), p(7), p(8), p(9), p(10), p(11)],
+    [p(0), p(2), p(5)],
+    [p(7), p(9), p(11)],
   ];
 
   const editorialImg = "/images/gallery/IMG-20251020-WA0031-scaled.jpg";
@@ -1240,7 +1240,7 @@ export function DaytakeLandingPage({ onOpenRegister }: DaytakeLandingPageProps) 
       icon: BookOpen,
     },
     {
-      title: "99% Lulus Hadatsah Muadalah.",
+      title: "Persiapan Terstruktur Hadatsah Muadalah.",
       description:
         "Pembinaan intensif bersama pengajar alumni Timur Tengah dengan tryout dan bank soal terstruktur.",
       icon: GraduationCap,
@@ -1919,7 +1919,7 @@ export function DaytakeLandingPage({ onOpenRegister }: DaytakeLandingPageProps) 
                     <ArrowRight aria-hidden="true" />
                   </button>
                   <a href="#program" className="daytake-secondary">
-                    Lihat Rincian Biaya
+                    Jelajahi Program
                   </a>
                 </div>
                 <div className="daytake-counter">
@@ -1940,7 +1940,7 @@ export function DaytakeLandingPage({ onOpenRegister }: DaytakeLandingPageProps) 
                       <Check className="size-3.5 text-emerald-600 inline ml-1.5" aria-hidden="true" />
                     </small>
                     <span className="daytake-counter-desc">
-                      Persiapan seleksi resmi Al-Azhar Mesir &amp; Yordania
+                      Angkatan bimbingan sebelumnya • Persiapan Al-Azhar Mesir
                     </span>
                   </div>
                 </div>
@@ -2022,10 +2022,10 @@ export function DaytakeLandingPage({ onOpenRegister }: DaytakeLandingPageProps) 
               </div>
             </div>
             <div className="daytake-gallery-footer daytake-wrap">
-              <span>Klik foto mana saja untuk melihat keterangan lengkap.</span>
+              <span>Kurasi dokumentasi kegiatan belajar, ujian &amp; keberangkatan.</span>
               <div className="flex flex-wrap items-center gap-4">
                 <Link className="daytake-text-link" href="/galeri">
-                  Lihat Semua Galeri <ArrowUpRight aria-hidden="true" />
+                  Lihat Semua Dokumentasi <ArrowUpRight aria-hidden="true" />
                 </Link>
                 {motionControl}
               </div>
@@ -2135,7 +2135,7 @@ export function DaytakeLandingPage({ onOpenRegister }: DaytakeLandingPageProps) 
                       <BookOpen size={11} aria-hidden="true" /> Kelas Bahasa
                       Online
                     </span>
-                    <span>Rp 400rb/bln</span>
+                    <span>Markaz Tathwir</span>
                   </div>
                   <span className="daytake-audio-progress" aria-hidden="true" />
                 </div>
@@ -2171,7 +2171,7 @@ export function DaytakeLandingPage({ onOpenRegister }: DaytakeLandingPageProps) 
                     </i>
                   </span>
                   <strong>Kuliah Yordania</strong>
-                  <small>Tanpa tes • Rp 26.700.000</small>
+                  <small>Jalur Tanpa Tes Masuk</small>
                 </button>
 
                 <button
@@ -2188,26 +2188,26 @@ export function DaytakeLandingPage({ onOpenRegister }: DaytakeLandingPageProps) 
                     loading="lazy"
                   />
                   <strong>Ma&apos;had (SMA) Al-Azhar</strong>
-                  <small>Full Beasiswa Pendidikan</small>
+                  <small>Pendidikan Formal Kairo</small>
                 </button>
               </div>
               <figcaption>
-                Pilih jalur yang sesuai — dari persiapan bahasa, S1 Al-Azhar,
-                Yordania, hingga Ma&apos;had SMA.
+                Pendampingan terstruktur mulai dari persiapan bahasa hingga
+                keberangkatan ke Kairo &amp; Amman.
               </figcaption>
             </figure>
 
             <div className="daytake-editorial-content">
               <h2 id="daytake-editorial-title">
-                Mulai langkah
+                Pendampingan
                 <br />
-                ke Kampus <span>Impian.</span>
+                Terarah &amp; <span>Menyeluruh.</span>
               </h2>
               <p>
-                Tersedia 4 jalur pembinaan resmi: Kelas Bahasa Arab Online (Rp
-                400.000/bln), Keberangkatan Al-Azhar Mesir (Rp 17.000.000),
-                Kuliah Yordania Tanpa Tes (Rp 26.700.000), dan Ma&apos;had SMA
-                Al-Azhar (Full Beasiswa).
+                El-Kaafie Center membimbing calon mahasiswa secara bertahap:
+                mulai dari pemetaan kemampuan bahasa Arab, pendalaman materi
+                seleksi, hingga asistensi pemberkasan dan penjemputan di negara
+                tujuan.
               </p>
               <div className="daytake-editorial-actions">
                 <button
@@ -2217,18 +2217,18 @@ export function DaytakeLandingPage({ onOpenRegister }: DaytakeLandingPageProps) 
                 >
                   Daftar Program Sekarang <ArrowRight aria-hidden="true" />
                 </button>
-                <a href="#program" className="daytake-watch">
+                <Link href="/program" className="daytake-watch">
                   <span>
                     <ArrowDown aria-hidden="true" />
                   </span>
-                  Lihat Rincian Lengkap
-                </a>
+                  Pelajari Semua Jalur
+                </Link>
               </div>
               <div className="daytake-trust">
                 <div className="daytake-trust-item">
                   <Aperture aria-hidden="true" />
                   <span>
-                    100% Kurikulum
+                    Kurikulum Standar
                     <br />
                     Markaz Tathwir
                   </span>
@@ -2236,17 +2236,17 @@ export function DaytakeLandingPage({ onOpenRegister }: DaytakeLandingPageProps) 
                 <div className="daytake-trust-item">
                   <BadgeCheck aria-hidden="true" />
                   <span>
-                    99% Kelulusan
+                    Pembinaan Pra &amp;
                     <br />
-                    Hadatsah Muadalah
+                    Pasca Keberangkatan
                   </span>
                 </div>
                 <div className="daytake-trust-item">
                   <MessageCircle aria-hidden="true" />
                   <span>
-                    Konsultasi &amp;
+                    Konsultasi Wali
                     <br />
-                    Pendampingan Penuh
+                    &amp; Calon Santri
                   </span>
                 </div>
               </div>
@@ -2348,11 +2348,7 @@ export function DaytakeLandingPage({ onOpenRegister }: DaytakeLandingPageProps) 
             </div>
             <div className="flex flex-wrap items-center justify-center gap-6 mt-2">
               <Link className="daytake-text-link" href="/tentang-kami">
-                Pelajari Profil &amp; Tim Lengkap{" "}
-                <ArrowUpRight aria-hidden="true" />
-              </Link>
-              <Link className="daytake-text-link" href="/program">
-                Lihat semua 4 program &amp; biaya{" "}
+                Kenali Pembina &amp; Tim{" "}
                 <ArrowUpRight aria-hidden="true" />
               </Link>
             </div>

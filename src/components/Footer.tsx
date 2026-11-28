@@ -20,30 +20,29 @@ export default function Footer({ onOpenRegister }: FooterProps) {
             <div className="pointer-events-none absolute -right-16 -bottom-16 h-64 w-64 rounded-full bg-amber-400/15 blur-2xl" />
             <div className="max-w-2xl relative">
               <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                Siap Memulai Perjalanan Keilmuan ke Timur Tengah?
+                Mulai Rencanakan Studi ke Timur Tengah.
               </h2>
               <p className="mt-2 text-sm sm:text-base text-emerald-100/85">
-                Konsultasikan rencana studi Al-Azhar Mesir, Yordania, atau Ma&apos;had SMA bersama
-                tim pembina El-Kaafie Center secara gratis.
+                Masih bingung menentukan jalur studi yang tepat? Diskusikan rencana pendidikanmu
+                bersama tim El-Kaafie Center.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 relative shrink-0">
-              <button
-                onClick={() => onOpenRegister()}
-                className="inline-flex items-center gap-2 rounded-full bg-amber-400 hover:bg-amber-300 text-[#092E2A] px-6 py-3.5 text-sm font-extrabold shadow-md transition-all cursor-pointer"
+              <Link
+                href="/kontak"
+                className="inline-flex items-center gap-2 rounded-full bg-amber-400 hover:bg-amber-300 text-[#092E2A] px-6 py-3.5 min-h-[46px] text-sm font-extrabold shadow-md transition-all"
               >
-                <span>Daftar Sekarang</span>
+                <MessageCircle className="w-4 h-4" />
+                <span>Konsultasi Rencana Studi</span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => onOpenRegister()}
+                className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white px-5 py-3.5 min-h-[46px] text-sm font-bold transition-all cursor-pointer"
+              >
+                <span>Daftar Program</span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
-              <a
-                href={`https://wa.me/${CONTACT_INFO.whatsappPrimary}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white px-5 py-3.5 text-sm font-bold transition-all"
-              >
-                <MessageCircle className="w-4 h-4 text-emerald-300" />
-                <span>Chat Admin WA</span>
-              </a>
             </div>
           </div>
         </div>
