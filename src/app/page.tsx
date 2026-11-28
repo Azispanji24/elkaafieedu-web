@@ -22,11 +22,12 @@ export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col">
       <ScrollProgressBar />
-      <DaytakeLandingPage onOpenRegister={handleOpenRegister} />
-      <ProgramShowcase onOpenRegister={handleOpenRegister} />
-      <SelectionTimeline />
-      <ArticlesSection />
+      <DaytakeLandingPage onOpenRegister={handleOpenRegister}>
+        <ProgramShowcase onOpenRegister={handleOpenRegister} />
+        <SelectionTimeline />
+      </DaytakeLandingPage>
       <TestimonialFaqSection />
+      <ArticlesSection />
       <Footer onOpenRegister={handleOpenRegister} />
       <RegistrationModal
         isOpen={modalOpen}

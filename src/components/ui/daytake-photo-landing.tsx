@@ -1087,9 +1087,10 @@ interface PhotoNote {
 
 interface DaytakeLandingPageProps {
   onOpenRegister: (programId?: string) => void;
+  children?: ReactNode;
 }
 
-export function DaytakeLandingPage({ onOpenRegister }: DaytakeLandingPageProps) {
+export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingPageProps) {
   const photos: PhotoNote[] = [
     {
       id: 1,
@@ -1977,61 +1978,6 @@ export function DaytakeLandingPage({ onOpenRegister }: DaytakeLandingPageProps) 
             </div>
           </section>
 
-          {/* GALERI 2 BARIS MIRING */}
-          <section
-            className="daytake-library"
-            id="galeri"
-            ref={library}
-            aria-labelledby="library-title"
-          >
-            <div className="daytake-library-heading daytake-wrap">
-              <h2 id="library-title">
-                Dokumentasi <span>Kegiatan &amp; Kampus.</span>
-              </h2>
-              <p>
-                Suasana kelas bahasa Arab, ujian Tahdid Mustawa, dauroh, hingga
-                keberangkatan ke Timur Tengah.
-              </p>
-            </div>
-            <div className="daytake-gallery" ref={gallery}>
-              <div className="daytake-gallery-tilt">
-                {galleryRows.map((row, index) => (
-                  <div
-                    className="daytake-gallery-lane"
-                    key={index}
-                    aria-label={
-                      index === 0
-                        ? "Baris galeri pertama"
-                        : "Baris galeri kedua"
-                    }
-                  >
-                    {[0, 1, 2].map((copy) => (
-                      <div
-                        key={copy}
-                        className={
-                          "daytake-gallery-group" +
-                          (copy ? " daytake-gallery-copy" : "")
-                        }
-                        aria-hidden={copy ? "true" : undefined}
-                      >
-                        {row.map((photo) => photoCard(photo, !!copy))}
-                      </div>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="daytake-gallery-footer daytake-wrap">
-              <span>Kurasi dokumentasi kegiatan belajar, ujian &amp; keberangkatan.</span>
-              <div className="flex flex-wrap items-center gap-4">
-                <Link className="daytake-text-link" href="/galeri">
-                  Lihat Semua Dokumentasi <ArrowUpRight aria-hidden="true" />
-                </Link>
-                {motionControl}
-              </div>
-            </div>
-          </section>
-
           {/* EDITORIAL SHOWCASE JALUR STUDI */}
           <section
             className="daytake-editorial daytake-wrap"
@@ -2351,6 +2297,64 @@ export function DaytakeLandingPage({ onOpenRegister }: DaytakeLandingPageProps) 
                 Kenali Pembina &amp; Tim{" "}
                 <ArrowUpRight aria-hidden="true" />
               </Link>
+            </div>
+          </section>
+
+          {/* HOMEPAGE INJECTED SECTIONS (PROGRAM SHOWCASE & SELECTION TIMELINE) */}
+          {children}
+
+          {/* GALERI 2 BARIS MIRING (DOKUMENTASI KEGIATAN & KAMPUS) */}
+          <section
+            className="daytake-library"
+            id="galeri"
+            ref={library}
+            aria-labelledby="library-title"
+          >
+            <div className="daytake-library-heading daytake-wrap">
+              <h2 id="library-title">
+                Dokumentasi <span>Kegiatan &amp; Kampus.</span>
+              </h2>
+              <p>
+                Suasana kelas bahasa Arab, ujian Tahdid Mustawa, dauroh, hingga
+                keberangkatan ke Timur Tengah.
+              </p>
+            </div>
+            <div className="daytake-gallery" ref={gallery}>
+              <div className="daytake-gallery-tilt">
+                {galleryRows.map((row, index) => (
+                  <div
+                    className="daytake-gallery-lane"
+                    key={index}
+                    aria-label={
+                      index === 0
+                        ? "Baris galeri pertama"
+                        : "Baris galeri kedua"
+                    }
+                  >
+                    {[0, 1, 2].map((copy) => (
+                      <div
+                        key={copy}
+                        className={
+                          "daytake-gallery-group" +
+                          (copy ? " daytake-gallery-copy" : "")
+                        }
+                        aria-hidden={copy ? "true" : undefined}
+                      >
+                        {row.map((photo) => photoCard(photo, !!copy))}
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="daytake-gallery-footer daytake-wrap">
+              <span>Kurasi dokumentasi kegiatan belajar, ujian &amp; keberangkatan.</span>
+              <div className="flex flex-wrap items-center gap-4">
+                <Link className="daytake-text-link" href="/galeri">
+                  Lihat Semua Dokumentasi <ArrowUpRight aria-hidden="true" />
+                </Link>
+                {motionControl}
+              </div>
             </div>
           </section>
         </main>
