@@ -35,6 +35,7 @@ import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { useGSAP } from "@gsap/react";
 import "@fontsource-variable/manrope";
 import { GALLERY_ITEMS, PROGRAMS, TEAM_MEMBERS } from "@/data/elkaafieData";
+import KeunggulanCards from "@/components/KeunggulanCards";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
 
@@ -1959,24 +1960,8 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
             </div>
           </section>
 
-          {/* 3 KEUNGGULAN UTAMA */}
-          <section
-            className="daytake-features daytake-wrap"
-            id="tentang"
-            aria-label="Keunggulan El-Kaafie Center"
-          >
-            <div className="daytake-feature-grid">
-              {features.map(({ title, description, icon: Icon }) => (
-                <article className="daytake-feature" key={title}>
-                  <span className="daytake-feature-icon">
-                    <Icon aria-hidden="true" />
-                  </span>
-                  <h2>{title}</h2>
-                  <p>{description}</p>
-                </article>
-              ))}
-            </div>
-          </section>
+          {/* 3 KEUNGGULAN UTAMA (BENTO NOTCHED CARDS) */}
+          <KeunggulanCards onOpenRegister={onOpenRegister} />
 
           {/* EDITORIAL SHOWCASE JALUR STUDI */}
           <section
