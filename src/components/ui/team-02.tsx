@@ -1,192 +1,278 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, MessageCircle, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 
-export interface TeamMemberItem {
+const InstagramIcon = ({ size = 16 }: { size?: number }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <g clipPath="url(#clip-instagram-team02)">
+      <path
+        d="M12 2.162c3.204 0 3.584.012 4.849.07 1.17.054 1.805.249 2.228.413.56.218.96.478 1.38.898s.68.82.898 1.38c.164.423.36 1.058.413 2.228.058 1.265.07 1.645.07 4.849s-.012 3.584-.07 4.849c-.053 1.17-.249 1.805-.413 2.228a3.7 3.7 0 0 1-.898 1.38c-.42.42-.82.68-1.38.898-.423.164-1.058.36-2.228.413-1.265.058-1.645.07-4.849.07s-3.584-.012-4.849-.07c-1.17-.053-1.805-.249-2.228-.413a3.7 3.7 0 0 1-1.38-.898c-.42-.42-.68-.82-.898-1.38-.164-.423-.36-1.058-.413-2.228-.058-1.265-.07-1.645-.07-4.849s.012-3.584.07-4.849c.054-1.17.249-1.805.413-2.228.218-.56.478-.96.898-1.38s.82-.68 1.38-.898c.423-.164 1.058-.36 2.228-.413 1.265-.058 1.645-.07 4.849-.07M12 0C8.741 0 8.332.014 7.052.072 5.775.131 4.902.333 4.14.63a5.9 5.9 0 0 0-2.126 1.384A5.9 5.9 0 0 0 .63 4.14c-.297.763-.5 1.635-.558 2.912C.014 8.332 0 8.741 0 12s.014 3.668.072 4.948c.059 1.277.261 2.15.558 2.912.307.79.717 1.459 1.384 2.126A5.9 5.9 0 0 0 4.14 23.37c.763.297 1.635.5 2.912.558C8.332 23.986 8.741 24 12 24s3.668-.014 4.948-.072c1.277-.059 2.15-.261 2.912-.558a5.9 5.9 0 0 0 2.126-1.384 5.9 5.9 0 0 0 1.384-2.126c.297-.763.5-1.635.558-2.912.058-1.28.072-1.689.072-4.948s-.014-3.668-.072-4.948c-.059-1.277-.261-2.15-.558-2.912a5.9 5.9 0 0 0-1.384-2.126A5.9 5.9 0 0 0 19.86.63c-.763-.297-1.635-.5-2.912-.558C15.668.014 15.259 0 12 0m0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324M12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8m7.846-10.406a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0"
+        fill="currentColor"
+      />
+    </g>
+    <defs>
+      <clipPath id="clip-instagram-team02">
+        <rect width="24" height="24" fill="white" />
+      </clipPath>
+    </defs>
+  </svg>
+);
+
+const LinkedinIcon = ({ size = 16 }: { size?: number }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 16 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <g clipPath="url(#clip-linkedin-team02)">
+      <path
+        d="M13.633 13.633h-2.37V9.92c0-.885-.017-2.025-1.234-2.025-1.235 0-1.424.965-1.424 1.96v3.778h-2.37V5.998H8.51v1.043h.031a2.5 2.5 0 0 1 2.246-1.233c2.403 0 2.846 1.58 2.846 3.637zM3.56 4.954a1.376 1.376 0 1 1 0-2.751 1.376 1.376 0 0 1 0 2.751m1.185 8.679H2.372V5.998h2.373zM14.815.001H1.18A1.17 1.17 0 0 0 0 1.154v13.691A1.17 1.17 0 0 0 1.18 16h13.635A1.17 1.17 0 0 0 16 14.845V1.153A1.17 1.17 0 0 0 14.815 0"
+        fill="currentColor"
+      />
+    </g>
+    <defs>
+      <clipPath id="clip-linkedin-team02">
+        <rect width="16" height="16" fill="white" />
+      </clipPath>
+    </defs>
+  </svg>
+);
+
+const DribbbleIcon = ({ size = 16 }: { size?: number }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 20 20"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <g clipPath="url(#clip-dribbble-team02)">
+      <path
+        d="M15.942 4.242C12.683 7.617 8.333 8.7 1.874 9.117m16.25 1.583c-5.517-1.175-10.117.833-13.65 5.267M7.133 2.292c3.642 5 5 7.85 6.667 14.766M18.333 10a8.333 8.333 0 1 1-16.666 0 8.333 8.333 0 0 1 16.666 0"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </g>
+    <defs>
+      <clipPath id="clip-dribbble-team02">
+        <rect width="20" height="20" fill="white" />
+      </clipPath>
+    </defs>
+  </svg>
+);
+
+export type TeamDataMember = {
   name: string;
   role: string;
-  credential?: string;
-  bio?: string;
   image: string;
-  whatsappText?: string;
-}
+  socials: {
+    icon: React.ReactNode;
+    link: string;
+  }[];
+};
 
-export const ELKAAFIE_TEAM: TeamMemberItem[] = [
+export const teamData: TeamDataMember[] = [
   {
     name: "Dr. H. Rizzaldy S. W., Lc., M.Hum.",
     role: "Direktur & Pembina Utama",
-    credential: "Alumni S3 Mesir & Al-Azhar Kairo",
-    bio: "Membina langsung kurikulum persiapan bahasa Arab, materi seleksi Hadatsah Muadalah, dan legalitas santri ke Al-Azhar Mesir & Yordania.",
-    image: "/images/team-rizzaldy.png",
-    whatsappText: "Halo Admin El-Kaafie, saya ingin konsultasi dengan Dr. H. Rizzaldy Satria Wiwaha.",
+    image:
+      "https://cdn.21st.dev/assets/localized/5792e0cd36852f8f590f0828f9b74895b65838964fbea1ca206b1a439b33bb18.webp",
+    socials: [
+      {
+        icon: <InstagramIcon size={16} />,
+        link: "https://instagram.com/elkaafiecenter",
+      },
+      {
+        icon: <DribbbleIcon size={16} />,
+        link: "#",
+      },
+      {
+        icon: <LinkedinIcon size={16} />,
+        link: "https://linkedin.com",
+      },
+    ],
   },
   {
     name: "Aldi Ramdani, M.Pd.",
     role: "Manager Pengajaran",
-    credential: "Koordinator Kurikulum Markaz Tathwir",
-    bio: "Mengelola standar pengajaran kitab resmi Mesir, tryout berkala, serta pendampingan intensif kaidah Nahwu-Sharaf dan Tahdid Mustawa.",
-    image: "/images/team-aldi.png",
-    whatsappText: "Halo Admin El-Kaafie, saya ingin konsultasi kurikulum pengajaran dengan Ustadz Aldi Ramdani.",
+    image:
+      "https://cdn.21st.dev/assets/localized/a0fe848cd2847e62750ebe64af659b2ff1394864f2aa448104742c90d1f8c0a1.webp",
+    socials: [
+      {
+        icon: <InstagramIcon size={16} />,
+        link: "https://instagram.com/elkaafiecenter",
+      },
+      {
+        icon: <DribbbleIcon size={16} />,
+        link: "#",
+      },
+      {
+        icon: <LinkedinIcon size={16} />,
+        link: "https://linkedin.com",
+      },
+    ],
   },
   {
     name: "Rima Amalia Syafitri, A.Md., APS.",
     role: "Manager Pengembangan",
-    credential: "Administrasi & Layanan Santriwati",
-    bio: "Mengkoordinasikan layanan konsultasi wali santri, administrasi pendaftaran, pemberkasan visa kedutaan, serta asrama santriwati.",
-    image: "/images/team-rima.png",
-    whatsappText: "Halo Admin El-Kaafie, saya ingin konsultasi pendaftaran santriwati dengan Ustadzah Rima Amalia.",
+    image:
+      "https://cdn.21st.dev/assets/localized/3df564d50bb789d99faf9ce48190c23f46a999cc9daf81cfd67378e29d37abb8.webp",
+    socials: [
+      {
+        icon: <InstagramIcon size={16} />,
+        link: "https://instagram.com/elkaafiecenter",
+      },
+      {
+        icon: <DribbbleIcon size={16} />,
+        link: "#",
+      },
+      {
+        icon: <LinkedinIcon size={16} />,
+        link: "https://linkedin.com",
+      },
+    ],
   },
   {
     name: "Tim Kairo & Amman",
     role: "Pendamping Lapangan",
-    credential: "Penjemputan Bandara & Asrama",
-    bio: "Tim resmi El-Kaafie di Timur Tengah yang siaga menjemput santri di bandara kedatangan, mendampingi ke asrama, hingga orientasi kampus.",
-    image: "/images/gallery/IMG-20251020-WA0031-scaled.jpg",
-    whatsappText: "Halo Admin El-Kaafie, saya ingin info terkait tim pendampingan lapangan Kairo & Amman.",
+    image:
+      "https://cdn.21st.dev/assets/localized/5fab15662c7084e46436e597d16bc420c66701a9f05ba1a2e2d76017e75e8881.webp",
+    socials: [
+      {
+        icon: <InstagramIcon size={16} />,
+        link: "https://instagram.com/elkaafiecenter",
+      },
+      {
+        icon: <DribbbleIcon size={16} />,
+        link: "#",
+      },
+      {
+        icon: <LinkedinIcon size={16} />,
+        link: "https://linkedin.com",
+      },
+    ],
   },
 ];
 
-interface TeamProps {
+export interface TeamProps {
   id?: string;
   badgeText?: string;
   title?: React.ReactNode;
   subtitle?: React.ReactNode;
-  members?: TeamMemberItem[];
+  members?: TeamDataMember[];
   className?: string;
   onOpenRegister?: () => void;
-  onSelectMember?: (member: TeamMemberItem) => void;
 }
 
-export default function Team({
+const Team = ({
   id = "pembina",
-  badgeText = "Dewan Pembina",
+  badgeText = "Team",
   title = "Dibimbing langsung oleh Para Pembina.",
   subtitle = "Alumni Timur Tengah yang mendampingi santri dari persiapan di Indonesia hingga tiba di asrama Kairo & Amman.",
-  members = ELKAAFIE_TEAM,
+  members = teamData,
   className = "",
   onOpenRegister,
-  onSelectMember,
-}: TeamProps) {
+}: TeamProps) => {
   return (
-    <section id={id} className={`py-16 sm:py-20 lg:py-24 bg-transparent text-left ${className}`}>
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center justify-center gap-12 sm:gap-16">
-          {/* Section Header */}
-          <motion.div
-            initial={{ y: -30, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 0.7,
-              ease: [0.21, 0.47, 0.32, 0.98],
-            }}
-            className="max-w-2xl mx-auto flex flex-col items-center justify-center text-center gap-3.5"
-          >
-            <Badge
-              variant="outline"
-              className="px-3.5 py-1 text-xs font-bold uppercase tracking-wider border-[#0F4C45]/30 text-[#0F4C45] bg-[#0F4C45]/5 rounded-full"
+    <section id={id} className={`bg-white ${className}`}>
+      <div className="lg:py-20 sm:py-16 py-12">
+        <div className="mx-auto max-w-7xl px-4 lg:px-8 xl:px-16">
+          <div className="flex flex-col items-center justify-center gap-14 sm:gap-16">
+            <motion.div
+              initial={{ y: -40, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{
+                duration: 0.8,
+                ease: [0.21, 0.47, 0.32, 0.98],
+              }}
+              className="max-w-2xl mx-auto flex flex-col items-center justify-center text-center gap-4"
             >
-              {badgeText}
-            </Badge>
+              <Badge
+                variant={"outline"}
+                className="px-3.5 py-1 h-auto text-xs sm:text-sm font-medium border-slate-200 text-slate-700 bg-slate-50/80 rounded-full"
+              >
+                {badgeText}
+              </Badge>
+              <div className="flex flex-col items-center justify-center gap-3">
+                <h2 className="text-3xl md:text-5xl font-semibold text-slate-900 tracking-tight">
+                  {title}
+                </h2>
+                <p className="text-sm sm:text-base font-normal text-slate-500 leading-relaxed max-w-xl">
+                  {subtitle}
+                </p>
+              </div>
+            </motion.div>
 
-            <div className="flex flex-col items-center justify-center gap-3">
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#092E2A] leading-tight">
-                {title}
-              </h2>
-              <p className="text-sm sm:text-base font-normal text-slate-600 max-w-xl leading-relaxed">
-                {subtitle}
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Team Cards Grid wrapped in consistent brand green boxes */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full items-stretch">
-            {members.map((member, index) => {
-              const waLink = `https://wa.me/6281227593377?text=${encodeURIComponent(
-                member.whatsappText || `Halo Admin El-Kaafie, saya ingin konsultasi dengan ${member.name}.`
-              )}`;
-
-              return (
-                <motion.div
-                  key={index}
-                  initial={{ y: 30, opacity: 0 }}
-                  whileInView={{ y: 0, opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: 0.7,
-                    delay: index * 0.1,
-                    ease: [0.21, 0.47, 0.32, 0.98],
-                  }}
-                  className="group flex flex-col justify-between rounded-3xl border-2 border-[#0F4C45]/20 bg-white p-4 sm:p-5 shadow-sm hover:shadow-xl hover:border-[#0F4C45] transition-all duration-300"
-                >
-                  {/* Photo with hover overlay */}
-                  <div>
-                    <div className="relative w-full h-72 sm:h-80 overflow-hidden rounded-2xl bg-[#EAF3F0] border border-[#0F4C45]/10">
-                      <Image
-                        src={member.image}
-                        alt={member.name}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                        className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
+              {members?.map((value, index) => {
+                return (
+                  <motion.div
+                    key={index}
+                    initial={{ y: 40, opacity: 0 }}
+                    whileInView={{ y: 0, opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{
+                      duration: 0.8,
+                      delay: index * 0.1,
+                      ease: [0.21, 0.47, 0.32, 0.98],
+                    }}
+                    className="group flex flex-col items-start gap-6"
+                  >
+                    <div className="relative w-full h-80 overflow-hidden bg-slate-100">
+                      <img
+                        src={value.image}
+                        alt={value.name}
+                        height={325}
+                        width={270}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-[#0F4C45]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-end p-4">
-                        <a
-                          href={waLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-1.5 bg-white text-[#0F4C45] px-3.5 py-2 rounded-full font-bold text-xs shadow-md hover:bg-[#F2F7F5] transition-transform duration-200 active:scale-95"
-                          aria-label={`Konsultasi dengan ${member.name}`}
-                        >
-                          <MessageCircle className="w-3.5 h-3.5 fill-[#0F4C45]" />
-                          <span>Konsultasi</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </a>
+                      <div className="absolute inset-0 bg-gray-950/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-end p-5">
+                        <div className="flex gap-2">
+                          {value.socials.map((social, idx) => (
+                            <a
+                              key={idx}
+                              href={social.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex w-fit bg-white text-slate-900 p-3 rounded-full hover:bg-slate-100 hover:scale-110 transition-all duration-300 shadow-md"
+                              aria-label="Social Link"
+                            >
+                              {social.icon}
+                            </a>
+                          ))}
+                        </div>
                       </div>
                     </div>
-
-                    {/* Member Details */}
-                    <div className="flex flex-col gap-1 mt-4">
-                      <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0F4C45]">
-                        {member.role}
-                      </span>
-                      <h3 className="text-base sm:text-lg font-bold text-[#092E2A] leading-snug">
-                        {member.name}
+                    <div className="flex flex-col gap-1">
+                      <h3 className="text-xl font-medium text-slate-900">
+                        {value.name}
                       </h3>
-                      {member.credential && (
-                        <p className="text-xs font-semibold text-[#527a71]">
-                          {member.credential}
-                        </p>
-                      )}
-                      {member.bio && (
-                        <p className="text-xs sm:text-[13px] font-normal text-slate-600 mt-2 leading-relaxed line-clamp-3">
-                          {member.bio}
-                        </p>
-                      )}
+                      <p className="text-sm font-normal text-slate-500">
+                        {value.role}
+                      </p>
                     </div>
-                  </div>
-
-                  {/* Card Bottom: Quick Consultation Link */}
-                  <div className="pt-4 mt-4 border-t border-[#0F4C45]/10 flex items-center justify-between">
-                    <a
-                      href={waLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F4C45] hover:text-[#092E2A] transition-colors"
-                    >
-                      <span>Tanya via WhatsApp</span>
-                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-                    </a>
-                  </div>
-                </motion.div>
-              );
-            })}
+                  </motion.div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
     </section>
   );
-}
+};
+
+export default Team;
