@@ -12,7 +12,7 @@ export default function TestimonialFaqSection() {
     <section id="faq" className="py-20 sm:py-24 bg-white">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-16 sm:space-y-20">
         {/* Stitch Full-Width Testimonial Spotlight Card */}
-        <div className="rounded-3xl bg-[#092E2A] text-white p-6 sm:p-10 shadow-xl relative overflow-hidden">
+        <div className="rounded-3xl bg-[#0F4C45] text-white p-6 sm:p-10 shadow-xl relative overflow-hidden">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-amber-400/10 blur-3xl"

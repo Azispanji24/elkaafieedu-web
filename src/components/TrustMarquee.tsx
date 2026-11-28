@@ -14,7 +14,7 @@ const PILLARS = [
 
 export default function TrustMarquee() {
   return (
-    <div className="bg-[#092E2A] text-white py-3.5 border-y border-emerald-800/40 overflow-hidden">
+    <div className="bg-[#0F4C45] text-white py-3.5 border-y border-[#186D63] overflow-hidden">
       <div className="animate-marquee flex items-center gap-8">
         {[...PILLARS, ...PILLARS].map((item, idx) => {
           const Icon = item.icon;
