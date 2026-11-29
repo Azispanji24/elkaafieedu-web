@@ -351,3 +351,60 @@ button.rounded-xl[class*="bg-white"][class*="border"]:hover {
   ) !important;
   transform: translateY(-1.5px);
 }
+
+/* Subtle 21st.dev-inspired border shimmer for editorial benefit cards */
+@keyframes editorial-border-sweep {
+  0% {
+    background-position: 180% 0%;
+  }
+  100% {
+    background-position: -80% 0%;
+  }
+}
+
+.editorial-shimmer-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(
+    115deg,
+    rgba(15, 76, 69, 0) 20%,
+    rgba(15, 76, 69, 0.42) 42%,
+    rgba(217, 119, 6, 0.42) 50%,
+    rgba(15, 76, 69, 0.42) 58%,
+    rgba(15, 76, 69, 0) 80%
+  );
+  background-size: 240% 100%;
+  background-position: 180% 0%;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.editorial-shimmer-card:hover,
+.editorial-shimmer-card:focus-within {
+  border-color: rgba(15, 76, 69, 0.24);
+  background-color: #fcfefd;
+  box-shadow: 0 10px 26px -16px rgba(9, 46, 42, 0.16);
+}
+
+.editorial-shimmer-card:hover::before,
+.editorial-shimmer-card:focus-within::before {
+  opacity: 1;
+  animation: editorial-border-sweep 1.25s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-shimmer-card:hover::before,
+  .editorial-shimmer-card:focus-within::before {
+    animation: none;
+    background-position: 50% 0%;
+  }
+}

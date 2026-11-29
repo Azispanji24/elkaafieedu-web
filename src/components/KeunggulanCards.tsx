@@ -1,296 +1,141 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { BookOpen, Zap, Headphones, ArrowRight } from "lucide-react";
+import { ArrowRight, BookOpen, Compass, Laptop, Route } from "lucide-react";
 
 interface KeunggulanCardsProps {
   onOpenRegister?: (programId?: string) => void;
 }
 
+interface BenefitItem {
+  number: string;
+  title: string;
+  description: string;
+  href: string;
+  linkLabel: string;
+  icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
+}
+
+const BENEFITS: BenefitItem[] = [
+  {
+    number: "01",
+    title: "Persiapan Terarah",
+    description:
+      "Pembinaan bahasa Arab berbasis materi Markaz Tathwir disertai latihan pola soal Ujian Tahdid Mustawa dan Hadatsah Muadalah sesuai jenjang tujuan.",
+    href: "/program/persiapan-bahasa-arab",
+    linkLabel: "Lihat Persiapan Bahasa",
+    icon: BookOpen,
+  },
+  {
+    number: "02",
+    title: "Pendampingan Personal",
+    description:
+      "Konsultasi langsung bersama tim pembina untuk memetakan pilihan jalur studi di Mesir maupun Yordania sesuai latar belakang dan target peserta.",
+    href: "/program",
+    linkLabel: "Jelajahi Jalur Studi",
+    icon: Compass,
+  },
+  {
+    number: "03",
+    title: "Pembelajaran Fleksibel",
+    description:
+      "Kelas persiapan bahasa Arab diselenggarakan secara daring melalui Zoom dan Google Meet sebanyak empat pertemuan per pekan dari berbagai daerah.",
+    href: "/program/persiapan-bahasa-arab",
+    linkLabel: "Cek Skema Kelas",
+    icon: Laptop,
+  },
+  {
+    number: "04",
+    title: "Pendampingan Proses Studi",
+    description:
+      "Bantuan administrasi pemberkasan, pengurusan visa, keberangkatan, hingga penjemputan dan penempatan asrama sesuai ketentuan jalur program.",
+    href: "/program/kuliah-al-azhar",
+    linkLabel: "Lihat Alur Proses",
+    icon: Route,
+  },
+];
+
 export default function KeunggulanCards({ onOpenRegister }: KeunggulanCardsProps) {
-  const [mousePos, setMousePos] = useState({ x: 500, y: 300 });
-  const [isHovered, setIsHovered] = useState(false);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setMousePos({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-  };
-
   return (
     <section
       id="tentang"
-      className="relative py-20 sm:py-24 lg:py-28 overflow-hidden bg-[#0F4C45] text-slate-100 antialiased"
-      aria-label="Keunggulan El-Kaafie Center"
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      className="py-16 sm:py-20 lg:py-24 bg-[#F8FAF9] border-y border-[#0F4C45]/10"
+      aria-labelledby="why-elkaafie-heading"
     >
-      {/* 1. Base Static Dot Matrix Pattern */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-25"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.4) 1.2px, transparent 0)",
-          backgroundSize: "28px 28px",
-        }}
-        aria-hidden="true"
-      />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10 sm:mb-12">
+          <div className="max-w-2xl">
+            <h2
+              id="why-elkaafie-heading"
+              className="text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold tracking-tight text-[#092E2A] leading-tight"
+            >
+              Mengapa{" "}
+              <span className="font-serif italic font-normal text-[#0F4C45]">
+                El-Kaafie Center?
+              </span>
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-[#435B55] leading-relaxed">
+              Pendampingan yang terarah untuk membantu Anda mempersiapkan langkah
+              menuju pendidikan di Timur Tengah.
+            </p>
+          </div>
 
-      {/* 2. Interactive Cursor Spotlight (Illuminating the Dot Grid around Cursor) */}
-      <div
-        className="absolute inset-0 pointer-events-none transition-opacity duration-300"
-        style={{
-          opacity: isHovered ? 1 : 0.45,
-          background: `radial-gradient(550px circle at ${mousePos.x}px ${mousePos.y}px, rgba(255, 255, 255, 0.16) 0%, rgba(20, 95, 86, 0.2) 45%, transparent 75%)`,
-        }}
-        aria-hidden="true"
-      />
-
-      {/* 3. High-Intensity Bright Dots Layer Masked to Cursor Radius */}
-      <div
-        className="absolute inset-0 pointer-events-none transition-opacity duration-200"
-        style={{
-          opacity: isHovered ? 0.9 : 0,
-          backgroundImage:
-            "radial-gradient(circle at 1px 1px, #A7F3D0 1.6px, transparent 0)",
-          backgroundSize: "28px 28px",
-          maskImage: `radial-gradient(320px circle at ${mousePos.x}px ${mousePos.y}px, black 0%, transparent 100%)`,
-          WebkitMaskImage: `radial-gradient(320px circle at ${mousePos.x}px ${mousePos.y}px, black 0%, transparent 100%)`,
-        }}
-        aria-hidden="true"
-      />
-
-      {/* 4. Ambient Radial Glows */}
-      <div
-        className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-emerald-400/15 rounded-full blur-[140px] pointer-events-none"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#1B7065]/20 rounded-full blur-[120px] pointer-events-none"
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Heading & Strategic Vision */}
-        <div className="max-w-3xl mx-auto mb-12 lg:mb-14 text-center flex flex-col items-center">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white leading-tight">
-            Tiga Fondasi Utama <br className="hidden sm:inline" />
-            <span className="font-serif italic font-normal text-emerald-200 tracking-normal">
-              Keberhasilan Santri
-            </span>
-          </h2>
-          <p className="mt-3.5 text-emerald-50/90 text-sm sm:text-base leading-relaxed max-w-2xl font-normal text-center">
-            Pendampingan terpadu dari persiapan materi akademik di Indonesia
-            hingga kedatangan resmi di asrama Timur Tengah.
-          </p>
+          {onOpenRegister && (
+            <button
+              type="button"
+              onClick={() => onOpenRegister()}
+              className="self-start lg:self-auto inline-flex items-center gap-2 rounded-full border border-[#0F4C45]/20 bg-white hover:bg-[#F1F7F5] text-[#0F4C45] px-5 py-2.5 min-h-[44px] text-sm font-bold transition-colors cursor-pointer shrink-0"
+            >
+              <span>Konsultasi Jalur Studi</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          )}
         </div>
 
-        {/* 3 Pillars Glass Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
-          {/* CARD 01: Kurikulum Markaz Tathwir */}
-          <article className="rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden group transition-all duration-300 hover:-translate-y-1.5 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.5)] hover:shadow-[0_24px_45px_-12px_rgba(0,0,0,0.6),0_0_25px_-4px_rgba(52,211,153,0.25)] bg-gradient-to-b from-[#0A3D37]/90 to-[#062925]/95 backdrop-blur-xl border border-white/20 hover:border-emerald-300/40">
-            {/* Visual Ambience / Screen Grid Backdrop Representation */}
-            <div className="absolute inset-0 opacity-15 pointer-events-none group-hover:opacity-25 transition duration-500 bg-[radial-gradient(circle_at_50%_30%,rgba(30,90,80,0.6)_0%,rgba(6,35,31,0.95)_85%)]">
-              <div className="w-full h-1/2 border-b border-white/10 grid grid-cols-2">
-                <div className="border-r border-white/10 flex items-center justify-center text-[10px] text-emerald-200/40">
-                  F
-                </div>
-                <div className="flex items-center justify-center text-[10px] text-emerald-200/40">
-                  M
-                </div>
-              </div>
-            </div>
-
-            <div className="relative z-10">
-              {/* Card Header: Number & Badge */}
-              <div className="flex items-center justify-between gap-2 mb-6">
-                <span className="text-3xl font-extrabold tracking-tighter text-white font-serif">
-                  01
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold tracking-wide uppercase bg-[#062E29]/80 border border-white/20 text-emerald-200 backdrop-blur-md">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  KURIKULUM MESIR
-                </span>
-              </div>
-
-              {/* Card Title & Excerpt */}
-              <h3 className="text-2xl font-bold text-white tracking-tight mb-3 group-hover:text-emerald-100 transition">
-                Kurikulum Markaz Tathwir
-              </h3>
-              <p className="text-xs sm:text-sm text-emerald-50/85 leading-relaxed mb-6 font-normal">
-                100% mengadopsi kitab standar resmi Mesir agar santri siap
-                menghadapi ujian Tahdid Mustawa dengan pemahaman kaidah
-                Nahwu–Sharaf mendalam.
-              </p>
-
-              {/* Specific Focus Tags */}
-              <div className="flex flex-wrap gap-2 mb-8">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#062E29]/90 border border-white/15 text-slate-100">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                  Kitab Standar Mesir
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#062E29]/90 border border-white/15 text-slate-100">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  Nahwu &amp; Sharaf
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#062E29]/90 border border-white/15 text-slate-100">
-                  <span className="w-1.5 h-1.5 rounded-full bg-teal-300" />
-                  Tahdid Mustawa
-                </span>
-              </div>
-            </div>
-
-            {/* Action Button */}
-            <div className="relative z-10 pt-2">
-              <Link
-                href="/program/persiapan-bahasa-arab"
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 min-h-[44px] rounded-2xl bg-gradient-to-r from-[#f29913] to-[#e08905] hover:from-[#e08905] hover:to-[#c77a04] text-[#031713] font-bold text-xs sm:text-sm shadow-[0_10px_25px_-5px_rgba(242,153,19,0.35)] transition duration-200 transform active:scale-[0.98]"
+        {/* 4 Editorial Benefit Cards with Subtle Border Shimmer */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 items-stretch">
+          {BENEFITS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <article
+                key={item.number}
+                className="editorial-shimmer-card group relative rounded-2xl bg-white border border-[#0F4C45]/12 p-6 sm:p-7 flex flex-col justify-between transition-[border-color,background-color,box-shadow] duration-300"
               >
-                <BookOpen className="w-4 h-4 stroke-[2.2]" />
-                <span>Pelajari Kurikulum</span>
-                <ArrowRight className="w-4 h-4 stroke-[2.2]" />
-              </Link>
-            </div>
-          </article>
+                <div>
+                  <div className="flex items-center justify-between gap-3 mb-5">
+                    <span className="text-xs font-extrabold tabular-nums tracking-wider text-[#D97706]">
+                      {item.number}
+                    </span>
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F4C45]/[0.06] text-[#0F4C45] transition-colors duration-300 group-hover:bg-[#0F4C45]/10">
+                      <Icon className="w-4 h-4" aria-hidden={true} />
+                    </span>
+                  </div>
 
-          {/* CARD 02: Persiapan Hadatsah Muadalah */}
-          <article className="rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden group transition-all duration-300 hover:-translate-y-1.5 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.5)] hover:shadow-[0_24px_45px_-12px_rgba(0,0,0,0.6),0_0_25px_-4px_rgba(52,211,153,0.25)] bg-gradient-to-b from-[#0A3D37]/90 to-[#062925]/95 backdrop-blur-xl border border-white/20 hover:border-emerald-300/40">
-            {/* Visual Ambience / Video Conference Simulation */}
-            <div className="absolute inset-0 opacity-15 pointer-events-none group-hover:opacity-25 transition duration-500 bg-[radial-gradient(circle_at_50%_30%,rgba(30,90,80,0.6)_0%,rgba(6,35,31,0.95)_85%)]">
-              <div className="w-full h-full p-4 flex flex-col justify-between text-emerald-200/60 text-[10px]">
-                <div className="flex justify-between">
-                  <span>meet.google.com</span>
-                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                  <h3 className="text-lg font-extrabold tracking-tight text-[#092E2A] leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm text-[#435B55] leading-relaxed">
+                    {item.description}
+                  </p>
                 </div>
-              </div>
-            </div>
 
-            <div className="relative z-10">
-              {/* Card Header: Number & Badge */}
-              <div className="flex items-center justify-between gap-2 mb-6">
-                <span className="text-3xl font-extrabold tracking-tighter text-white font-serif">
-                  02
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold tracking-wide uppercase bg-[#062E29]/80 border border-white/20 text-emerald-200 backdrop-blur-md">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  SELEKSI RESMI
-                </span>
-              </div>
-
-              {/* Card Title & Excerpt */}
-              <h3 className="text-2xl font-bold text-white tracking-tight mb-3 group-hover:text-emerald-100 transition">
-                Persiapan Hadatsah Muadalah
-              </h3>
-              <p className="text-xs sm:text-sm text-emerald-50/85 leading-relaxed mb-6 font-normal">
-                Pembinaan intensif bersama pengajar alumni Timur Tengah dengan
-                simulasi berkala, tryout resmi, dan bank soal terstruktur.
-              </p>
-
-              {/* Specific Focus Tags */}
-              <div className="flex flex-wrap gap-2 mb-8">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#062E29]/90 border border-white/15 text-slate-100">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                  Simulasi Berkala
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#062E29]/90 border border-white/15 text-slate-100">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  Tryout Resmi
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#062E29]/90 border border-white/15 text-slate-100">
-                  <span className="w-1.5 h-1.5 rounded-full bg-teal-300" />
-                  Bank Soal Terstruktur
-                </span>
-              </div>
-            </div>
-
-            {/* Action Button */}
-            <div className="relative z-10 pt-2">
-              <Link
-                href="/program/kuliah-al-azhar"
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 min-h-[44px] rounded-2xl bg-gradient-to-r from-[#f29913] to-[#e08905] hover:from-[#e08905] hover:to-[#c77a04] text-[#031713] font-bold text-xs sm:text-sm shadow-[0_10px_25px_-5px_rgba(242,153,19,0.35)] transition duration-200 transform active:scale-[0.98]"
-              >
-                <Zap className="w-4 h-4 stroke-[2.2]" />
-                <span>Simulasi Ujian</span>
-                <ArrowRight className="w-4 h-4 stroke-[2.2]" />
-              </Link>
-            </div>
-          </article>
-
-          {/* CARD 03: Pendampingan Kairo & Amman */}
-          <article className="rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden group transition-all duration-300 hover:-translate-y-1.5 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.5)] hover:shadow-[0_24px_45px_-12px_rgba(0,0,0,0.6),0_0_25px_-4px_rgba(52,211,153,0.25)] bg-gradient-to-b from-[#0A3D37]/90 to-[#062925]/95 backdrop-blur-xl border border-white/20 hover:border-emerald-300/40">
-            {/* Visual Ambience / Campus & Departure Atmosphere */}
-            <div className="absolute inset-0 opacity-15 pointer-events-none group-hover:opacity-25 transition duration-500 bg-[radial-gradient(circle_at_50%_30%,rgba(30,90,80,0.6)_0%,rgba(6,35,31,0.95)_85%)]">
-              <div className="w-full h-full flex items-center justify-center">
-                <svg
-                  className="w-32 h-32 text-emerald-200/20"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="1"
-                  />
-                </svg>
-              </div>
-            </div>
-
-            <div className="relative z-10">
-              {/* Card Header: Number & Badge */}
-              <div className="flex items-center justify-between gap-2 mb-6">
-                <span className="text-3xl font-extrabold tracking-tighter text-white font-serif">
-                  03
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold tracking-wide uppercase bg-[#062E29]/80 border border-white/20 text-emerald-200 backdrop-blur-md">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  KAIRO &amp; AMMAN
-                </span>
-              </div>
-
-              {/* Card Title & Excerpt */}
-              <h3 className="text-2xl font-bold text-white tracking-tight mb-3 group-hover:text-emerald-100 transition">
-                Pendampingan Kairo &amp; Amman
-              </h3>
-              <p className="text-xs sm:text-sm text-emerald-50/85 leading-relaxed mb-6 font-normal">
-                Pengurusan berkas OIAA, legalisasi, visa, tiket pesawat, hingga
-                penjemputan bandara dan asistensi asrama di negara tujuan.
-              </p>
-
-              {/* Specific Focus Tags */}
-              <div className="flex flex-wrap gap-2 mb-8">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#062E29]/90 border border-white/15 text-slate-100">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                  Berkas OIAA &amp; Visa
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#062E29]/90 border border-white/15 text-slate-100">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  Jemput Bandara
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#062E29]/90 border border-white/15 text-slate-100">
-                  <span className="w-1.5 h-1.5 rounded-full bg-teal-300" />
-                  Asrama Mesir &amp; Yordania
-                </span>
-              </div>
-            </div>
-
-            {/* Action Button */}
-            <div className="relative z-10 pt-2">
-              <Link
-                href="/kontak"
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 min-h-[44px] rounded-2xl bg-gradient-to-r from-[#f29913] to-[#e08905] hover:from-[#e08905] hover:to-[#c77a04] text-[#031713] font-bold text-xs sm:text-sm shadow-[0_10px_25px_-5px_rgba(242,153,19,0.35)] transition duration-200 transform active:scale-[0.98]"
-              >
-                <Headphones className="w-4 h-4 stroke-[2.2]" />
-                <span>Info Asrama &amp; Visa</span>
-                <ArrowRight className="w-4 h-4 stroke-[2.2]" />
-              </Link>
-            </div>
-          </article>
+                <div className="mt-5 pt-4 border-t border-[#0F4C45]/8">
+                  <Link
+                    href={item.href}
+                    className="inline-flex items-center gap-1.5 min-h-[44px] text-xs font-bold text-[#0F4C45] hover:text-[#092E2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C45] focus-visible:ring-offset-2 rounded-md transition-colors"
+                  >
+                    <span>{item.linkLabel}</span>
+                    <ArrowRight
+                      className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
