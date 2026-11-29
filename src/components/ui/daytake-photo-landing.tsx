@@ -798,7 +798,7 @@ const pageStyles = `:root {
   height: 100%;
   object-fit: cover;
   object-position: center 40%;
-  opacity: 0.24;
+  opacity: 0.58;
 }
 .daytake-library-bg-photo::after {
   content: "";
@@ -806,9 +806,9 @@ const pageStyles = `:root {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(248, 250, 249, 0.92) 0%,
-    rgba(248, 250, 249, 0.72) 45%,
-    rgba(248, 250, 249, 0.92) 100%
+    rgba(248, 250, 249, 0.74) 0%,
+    rgba(248, 250, 249, 0.36) 48%,
+    rgba(248, 250, 249, 0.78) 100%
   );
 }
 .daytake-library-heading { position: relative; z-index: 1; text-align: center; margin-bottom: 28px; }

@@ -28,7 +28,7 @@ export default function PageHeader({
   imageAlt = "Kawasan Universitas Al-Azhar Kairo",
 }: PageHeaderProps) {
   return (
-    <section className="relative overflow-hidden pt-9 pb-12 sm:pt-14 sm:pb-16 bg-[#092E2A] border-b border-white/10">
+    <section className="relative overflow-hidden pt-9 pb-12 sm:pt-14 sm:pb-16 bg-[#0F4C45] border-b border-white/10">
       {/* Right-side ambient photo with smooth emerald gradient blend */}
       <div
         className="pointer-events-none absolute inset-y-0 right-0 w-full md:w-[64%] lg:w-[58%]"
@@ -47,7 +47,7 @@ export default function PageHeader({
           className="absolute inset-0 md:hidden"
           style={{
             background:
-              "linear-gradient(180deg, rgba(9, 46, 42, 0.94) 0%, rgba(9, 46, 42, 0.86) 55%, rgba(9, 46, 42, 0.78) 100%)",
+              "linear-gradient(180deg, rgba(15, 76, 69, 0.94) 0%, rgba(15, 76, 69, 0.86) 55%, rgba(15, 76, 69, 0.78) 100%)",
           }}
         />
         {/* Desktop & Tablet center-to-right gradient blend */}
@@ -55,11 +55,11 @@ export default function PageHeader({
           className="hidden md:block absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, #092E2A 0%, #092E2A 18%, rgba(9, 46, 42, 0.88) 42%, rgba(9, 46, 42, 0.42) 72%, rgba(9, 46, 42, 0.14) 100%)",
+              "linear-gradient(90deg, #0F4C45 0%, #0F4C45 18%, rgba(15, 76, 69, 0.88) 42%, rgba(15, 76, 69, 0.42) 72%, rgba(15, 76, 69, 0.14) 100%)",
           }}
         />
         {/* Subtle top/bottom vignette */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#092E2A]/60 via-transparent to-[#092E2A]/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0F4C45]/60 via-transparent to-[#0F4C45]/30" />
       </div>
 
       {/* Left content column */}

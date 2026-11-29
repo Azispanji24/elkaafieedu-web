@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Compass, Laptop, Route } from "lucide-react";
 
@@ -57,13 +57,62 @@ const BENEFITS: BenefitItem[] = [
 ];
 
 export default function KeunggulanCards({ onOpenRegister }: KeunggulanCardsProps) {
+  const [mousePos, setMousePos] = useState({ x: 500, y: 300 });
+  const [isHovered, setIsHovered] = useState(false);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setMousePos({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    });
+  };
+
   return (
     <section
       id="tentang"
-      className="py-16 sm:py-20 lg:py-24 bg-[#F8FAF9] border-y border-[#0F4C45]/10"
+      className="relative overflow-hidden py-16 sm:py-20 lg:py-24 bg-[#F8FAF9] border-y border-[#0F4C45]/10"
       aria-labelledby="why-elkaafie-heading"
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* 1. Base Static Dot Matrix Pattern */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-60"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 1px 1px, rgba(15, 76, 69, 0.2) 1.2px, transparent 0)",
+          backgroundSize: "28px 28px",
+        }}
+        aria-hidden="true"
+      />
+
+      {/* 2. Interactive Cursor Spotlight */}
+      <div
+        className="absolute inset-0 pointer-events-none transition-opacity duration-300"
+        style={{
+          opacity: isHovered ? 1 : 0.4,
+          background: `radial-gradient(520px circle at ${mousePos.x}px ${mousePos.y}px, rgba(15, 76, 69, 0.09) 0%, rgba(217, 119, 6, 0.04) 45%, transparent 75%)`,
+        }}
+        aria-hidden="true"
+      />
+
+      {/* 3. High-Intensity Emerald Dots Masked to Cursor Radius */}
+      <div
+        className="absolute inset-0 pointer-events-none transition-opacity duration-200"
+        style={{
+          opacity: isHovered ? 0.85 : 0,
+          backgroundImage:
+            "radial-gradient(circle at 1px 1px, #0F4C45 1.8px, transparent 0)",
+          backgroundSize: "28px 28px",
+          maskImage: `radial-gradient(300px circle at ${mousePos.x}px ${mousePos.y}px, black 0%, transparent 100%)`,
+          WebkitMaskImage: `radial-gradient(300px circle at ${mousePos.x}px ${mousePos.y}px, black 0%, transparent 100%)`,
+        }}
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10 sm:mb-12">
           <div className="max-w-2xl">

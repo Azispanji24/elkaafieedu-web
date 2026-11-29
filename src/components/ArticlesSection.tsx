@@ -39,8 +39,26 @@ export default function ArticlesSection() {
   }, [selectedArticle]);
 
   return (
-    <section id="artikel" className="py-20 sm:py-24 bg-[#F8FAF9] bg-dot-grid">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <section id="artikel" className="relative overflow-hidden py-20 sm:py-24 bg-[#F8FAF9]">
+      {/* Al-Azhar / Cairo Architectural Backdrop */}
+      <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+        <Image
+          src="/images/hero/alazhar-editorial-bg.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-center opacity-28"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(248, 250, 249, 0.88) 0%, rgba(248, 250, 249, 0.62) 48%, rgba(248, 250, 249, 0.90) 100%)",
+          }}
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
           <div className="max-w-3xl">
             <span className="inline-block rounded-full bg-[#0F4C45]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0F4C45]">
