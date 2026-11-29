@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { User } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
 
@@ -295,15 +296,14 @@ const Team = ({
                     }}
                     className="group flex flex-col items-start gap-6"
                   >
-                    <div className="relative w-full h-80 overflow-hidden bg-emerald-950/40">
-                      <img
-                        src={value.image}
-                        alt={value.name}
-                        height={325}
-                        width={270}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gray-950/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-end p-5">
+                    <div className="relative w-full h-80 overflow-hidden rounded-2xl bg-emerald-950/35 border border-white/12 flex items-center justify-center">
+                      <div
+                        className="flex h-28 w-28 items-center justify-center rounded-full bg-white/10 border border-white/15 text-emerald-200/70 transition-transform duration-500 group-hover:scale-105"
+                        aria-hidden="true"
+                      >
+                        <User className="h-14 w-14" strokeWidth={1.5} />
+                      </div>
+                      <div className="absolute inset-0 bg-gray-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-end p-5">
                         <div className="flex gap-2">
                           {value.socials.map((social, idx) => (
                             <a
