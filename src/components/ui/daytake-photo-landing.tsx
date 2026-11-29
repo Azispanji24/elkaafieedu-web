@@ -451,7 +451,7 @@ const pageStyles = `:root {
   height: 100%;
   object-fit: cover;
   object-position: center 40%;
-  opacity: 0.39;
+  opacity: 0.34;
 }
 .daytake-hero-bg-photo::after {
   content: "";
