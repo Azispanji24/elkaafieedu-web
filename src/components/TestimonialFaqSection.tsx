@@ -11,10 +11,10 @@ export default function TestimonialFaqSection() {
 
   return (
     <section id="faq" className="py-20 sm:py-24 bg-white">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-16 sm:space-y-20">
-        {/* Stagger Testimonials Section (21st.dev) */}
-        <div className="space-y-8">
-          <div className="text-center max-w-2xl mx-auto">
+      {/* Full-Width Stagger Testimonials Section (Edge-to-Edge) */}
+      <div className="space-y-8 mb-16 sm:mb-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 text-center">
+          <div className="max-w-2xl mx-auto">
             <span className="inline-block rounded-full bg-[#0F4C45]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0F4C45]">
               Testimoni Peserta &amp; Wali
             </span>
@@ -29,10 +29,12 @@ export default function TestimonialFaqSection() {
               pembinaan di El-Kaafie Center.
             </p>
           </div>
-
-          <StaggerTestimonials />
         </div>
 
+        <StaggerTestimonials />
+      </div>
+
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* 5:7 FAQ Header & Accordion */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-5 space-y-5">

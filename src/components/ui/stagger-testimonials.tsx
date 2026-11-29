@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Star, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const SQRT_5000 = Math.sqrt(5000);
@@ -9,8 +9,9 @@ const SQRT_5000 = Math.sqrt(5000);
 interface StaggerTestimonialItem {
   tempId: number;
   testimonial: string;
-  by: string;
-  imgSrc: string;
+  name: string;
+  role: string;
+  rating: number;
 }
 
 const testimonials: StaggerTestimonialItem[] = [
@@ -18,73 +19,73 @@ const testimonials: StaggerTestimonialItem[] = [
     tempId: 0,
     testimonial:
       "Materi Nahwu-Sharaf dari kitab standar Markaz Tathwir dijelaskan bertahap sehingga saya lebih siap menghadapi pola soal Tahdid Mustawa.",
-    by: "Muhammad Farhan, Peserta Persiapan Bahasa Arab",
-    imgSrc:
-      "https://cdn.21st.dev/assets/mirror/f0/f02fed36023656a5b5df6f247c83c96c53bfa9db5b98085cdee93ffc938a5f37.jpg",
+    name: "Muhammad Farhan",
+    role: "Peserta Persiapan Bahasa Arab",
+    rating: 5.0,
   },
   {
     tempId: 1,
     testimonial:
       "Kelas online via Zoom sangat membantu santri dari luar daerah. Empat kali pertemuan sepekan tetap terasa intensif dan terpantau.",
-    by: "Siti Rahmawati, Alumni Kelas Persiapan Bahasa",
-    imgSrc:
-      "https://cdn.21st.dev/assets/mirror/10/10e2bfa5446e5c116e269b649b5f5e0106d96643f0a903048f3a056e40c35cd8.jpg",
+    name: "Siti Rahmawati",
+    role: "Alumni Kelas Persiapan Bahasa",
+    rating: 5.0,
   },
   {
     tempId: 2,
     testimonial:
       "Sebagai orang tua, kami merasa tenang karena komunikasi dari tim pembina jelas mulai dari pemberkasan hingga informasi keberangkatan.",
-    by: "H. Ahmad Fauzi, Wali Santri Tujuan Kairo",
-    imgSrc:
-      "https://cdn.21st.dev/assets/mirror/5b/5b5b2f3487692d40f629010ea6448d150907f780d8c262c4ca194b7386115c2d.jpg",
+    name: "H. Ahmad Fauzi",
+    role: "Wali Santri Tujuan Kairo",
+    rating: 5.0,
   },
   {
     tempId: 3,
     testimonial:
       "Simulasi dan tryout berkala membuat kami terbiasa dengan manajemen waktu saat menghadapi Ujian Hadatsah Muadalah.",
-    by: "Nadia Khairunnisa, Peserta Bimbingan Al-Azhar",
-    imgSrc:
-      "https://cdn.21st.dev/assets/mirror/fa/fae47bb0faba45d1e0696b6557ca36c551a738c7d6e3950e82bb69dd2f963a72.jpg",
+    name: "Nadia Khairunnisa",
+    role: "Peserta Bimbingan Al-Azhar",
+    rating: 5.0,
   },
   {
     tempId: 4,
     testimonial:
       "Konsultasi awal membantu anak kami memilih jalur Ma'had SMA Al-Azhar sesuai kesiapan usia dan kemampuan bahasanya.",
-    by: "Ustadzah Nurul Hidayah, Wali Murid Ma'had Al-Azhar",
-    imgSrc:
-      "https://cdn.21st.dev/assets/mirror/b2/b2cd3e4ad761fd9954c265df5f86090c4f17c388c07f78332e75edfd7420f66a.jpg",
+    name: "Ustadzah Nurul Hidayah",
+    role: "Wali Murid Ma'had Al-Azhar",
+    rating: 5.0,
   },
   {
     tempId: 5,
     testimonial:
       "Alhamdulillah, pembinaan dan keberangkatan bersama El-Kaafie Center terasa terarah dan terbantu—mulai konsultasi awal hingga administrasi menuju Yordania.",
-    by: "Zafina Putri Mulyana, Mahasiswi Yarmouk University Yordania",
-    imgSrc:
-      "https://cdn.21st.dev/assets/mirror/be/be1b67757a13dfec4386e8627236a7194c6bcfb07502dbd82f727f6ccac46bcd.jpg",
+    name: "Zafina Putri Mulyana",
+    role: "Mahasiswi Yarmouk University, Yordania",
+    rating: 5.0,
   },
   {
     tempId: 6,
     testimonial:
       "Pengurusan visa, tiket, hingga penjemputan di Bandara Kairo berjalan tertib sehingga kami tidak bingung saat pertama kali tiba di Mesir.",
-    by: "Rizky Maulana, Mahasiswa Baru Al-Azhar Kairo",
-    imgSrc:
-      "https://cdn.21st.dev/assets/mirror/a4/a4dd47498f54944edb9cd8095fb751847193faac01d922bae494e68d0cf90f4f.jpg",
+    name: "Rizky Maulana",
+    role: "Mahasiswa Baru Al-Azhar Kairo",
+    rating: 5.0,
   },
   {
     tempId: 7,
     testimonial:
       "Evaluasi langsung dari pengajar alumni Timur Tengah memberi gambaran nyata tentang budaya belajar di kampus tujuan.",
-    by: "Aisyah Azzahra, Peserta Dauroh Lughowy",
-    imgSrc:
-      "https://cdn.21st.dev/assets/mirror/b4/b48ca5758f41e9f512fa264f7fde87a13a6149e94230111e949268b4780279cc.jpg",
+    name: "Aisyah Azzahra",
+    role: "Peserta Dauroh Lughowy",
+    rating: 5.0,
   },
   {
     tempId: 8,
     testimonial:
       "Panduan berkas OIAA dan daftar ulang disusun rapi per tahap, sangat meringankan calon mahasiswa yang masih sekolah di pesantren.",
-    by: "Hafizh Ramadhan, Peserta Jalur Keberangkatan Al-Azhar",
-    imgSrc:
-      "https://cdn.21st.dev/assets/mirror/4f/4fb45af36b546e069b72527fdf4d904855a2b11b301fa738c8bc4d235595c4df.jpg",
+    name: "Hafizh Ramadhan",
+    role: "Peserta Jalur Keberangkatan Al-Azhar",
+    rating: 5.0,
   },
 ];
 
@@ -115,7 +116,7 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({
         }
       }}
       className={cn(
-        "absolute left-1/2 top-1/2 cursor-pointer border-2 p-6 sm:p-8 transition-[transform,background-color,border-color,box-shadow] duration-500 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706]",
+        "absolute left-1/2 top-1/2 cursor-pointer border-2 p-6 sm:p-7 transition-[transform,background-color,border-color,box-shadow] duration-500 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706]",
         isCenter
           ? "z-10 bg-[#0F4C45] text-white border-[#0F4C45]"
           : "z-0 bg-white text-[#092E2A] border-[#0F4C45]/15 hover:border-[#0F4C45]/50"
@@ -128,12 +129,12 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({
         transform: `
           translate(-50%, -50%)
           translateX(${(cardSize / 1.5) * position}px)
-          translateY(${isCenter ? -65 : position % 2 ? 15 : -15}px)
+          translateY(${isCenter ? -58 : position % 2 ? 15 : -15}px)
           rotate(${isCenter ? 0 : position % 2 ? 2.5 : -2.5}deg)
         `,
         boxShadow: isCenter
-          ? "0px 8px 0px 4px rgba(15, 76, 69, 0.22)"
-          : "0px 0px 0px 0px transparent",
+          ? "0px 8px 0px 4px rgba(15, 76, 69, 0.2)"
+          : "0px 4px 18px -8px rgba(9, 46, 42, 0.12)",
       }}
     >
       <span
@@ -149,32 +150,67 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({
         }}
         aria-hidden="true"
       />
-      <img
-        src={testimonial.imgSrc}
-        alt={testimonial.by.split(",")[0]}
-        className="mb-4 h-14 w-12 bg-[#EAF3F0] object-cover object-top"
-        style={{
-          boxShadow: isCenter
-            ? "3px 3px 0px #092E2A"
-            : "3px 3px 0px #F8FAF9",
-        }}
-      />
+
+      {/* Blank Profile Avatar + 5-Star Rating Row */}
+      <div className="mb-3.5 flex items-center justify-between gap-3 pr-6">
+        <div
+          className={cn(
+            "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border",
+            isCenter
+              ? "bg-white/15 border-white/25 text-white/85"
+              : "bg-[#F2F7F5] border-[#0F4C45]/15 text-[#0F4C45]/70"
+          )}
+          aria-hidden="true"
+        >
+          <User className="h-5 w-5" />
+        </div>
+
+        <div className="flex items-center gap-1">
+          {[...Array(5)].map((_, i) => (
+            <Star
+              key={i}
+              className="h-3.5 w-3.5 fill-amber-400 text-amber-400"
+              aria-hidden="true"
+            />
+          ))}
+          <span
+            className={cn(
+              "ml-1 text-xs font-bold tabular-nums",
+              isCenter ? "text-amber-300" : "text-[#D97706]"
+            )}
+          >
+            {testimonial.rating.toFixed(1)}
+          </span>
+        </div>
+      </div>
+
       <h3
         className={cn(
-          "text-[13px] sm:text-base font-medium leading-snug sm:leading-relaxed",
+          "text-[13px] sm:text-[15px] font-medium leading-snug sm:leading-relaxed",
           isCenter ? "text-white" : "text-[#092E2A]"
         )}
       >
         &ldquo;{testimonial.testimonial}&rdquo;
       </h3>
-      <p
-        className={cn(
-          "absolute bottom-6 sm:bottom-8 left-6 sm:left-8 right-6 sm:right-8 mt-2 text-xs sm:text-sm italic line-clamp-2",
-          isCenter ? "text-emerald-200" : "text-[#435B55]"
-        )}
-      >
-        - {testimonial.by}
-      </p>
+
+      <div className="absolute bottom-5 sm:bottom-6 left-6 sm:left-7 right-6 sm:right-7">
+        <p
+          className={cn(
+            "text-xs sm:text-sm font-extrabold",
+            isCenter ? "text-amber-300" : "text-[#D97706]"
+          )}
+        >
+          {testimonial.name}
+        </p>
+        <p
+          className={cn(
+            "text-[11px] sm:text-xs italic mt-0.5 line-clamp-1",
+            isCenter ? "text-emerald-100/80" : "text-[#435B55]"
+          )}
+        >
+          {testimonial.role}
+        </p>
+      </div>
     </div>
   );
 };
@@ -215,9 +251,19 @@ export const StaggerTestimonials: React.FC = () => {
 
   return (
     <div
-      className="relative w-full overflow-hidden rounded-3xl bg-[#F8FAF9] border border-[#0F4C45]/10"
-      style={{ height: 560 }}
+      className="relative w-full overflow-hidden bg-white"
+      style={{ height: 550 }}
     >
+      {/* Left & Right White Edge Fade Shadows */}
+      <div
+        className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-28 lg:w-44 bg-gradient-to-r from-white via-white/85 to-transparent z-20"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-28 lg:w-44 bg-gradient-to-l from-white via-white/85 to-transparent z-20"
+        aria-hidden="true"
+      />
+
       {testimonialsList.map((testimonial, index) => {
         const position =
           testimonialsList.length % 2
@@ -233,7 +279,8 @@ export const StaggerTestimonials: React.FC = () => {
           />
         );
       })}
-      <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2 z-20">
+
+      <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2 z-30">
         <button
           type="button"
           onClick={() => handleMove(-1)}
