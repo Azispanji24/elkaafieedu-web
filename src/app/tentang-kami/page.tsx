@@ -39,6 +39,8 @@ export default function TentangKamiPage() {
             title="Tentang"
             titleAccent="El-Kaafie Center"
             description="Lembaga konseling, pembinaan bahasa Arab, serta pendampingan pra dan pasca keberangkatan studi ke Universitas Al-Azhar Kairo, Ma'had SMA Al-Azhar, dan universitas di Yordania."
+            imageSrc="/images/hero/alazhar-editorial-bg.jpg"
+            imageAlt="Arsitektur bersejarah Universitas Al-Azhar Kairo"
           />
 
           {/* Profil & Pendekatan Lembaga */}
@@ -154,24 +156,27 @@ export default function TentangKamiPage() {
                   </div>
                 </div>
               </div>
+            </div>
+          </section>
 
-              {/* Pembina & Tim Pengelola (Shadcn Team-02 Style) */}
-              <Team
-                id="tim"
-                badgeText="Tim Pembina & Manajemen"
-                title={
-                  <>
-                    Tim Pembina &amp;{" "}
-                    <span className="font-serif italic font-normal text-emerald-200">
-                      Manajemen.
-                    </span>
-                  </>
-                }
-                subtitle="Dibina langsung oleh alumni Timur Tengah bersama tim pengajaran dan pengembangan yang mendampingi peserta dari Indonesia hingga kampus tujuan."
-                onOpenRegister={() => onOpenRegister()}
-                className="rounded-3xl"
-              />
+          {/* Pembina & Tim Pengelola (Full-width seperti Beranda) */}
+          <Team
+            id="tim"
+            badgeText="Tim Pembina & Manajemen"
+            title={
+              <>
+                Tim Pembina &amp;{" "}
+                <span className="font-serif italic font-normal text-emerald-200">
+                  Manajemen.
+                </span>
+              </>
+            }
+            subtitle="Dibina langsung oleh alumni Timur Tengah bersama tim pengajaran dan pengembangan yang mendampingi peserta dari Indonesia hingga kampus tujuan."
+            onOpenRegister={() => onOpenRegister()}
+          />
 
+          <section className="py-14 sm:py-18 bg-[#F8FAF9]">
+            <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-14">
               {/* Dokumentasi Kelembagaan */}
               <div className="space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-4">

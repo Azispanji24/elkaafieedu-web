@@ -22,6 +22,8 @@ export default function ProgramOverviewPage() {
             title="Pilihan Jalur Studi"
             titleAccent="Timur Tengah"
             description="El-Kaafie Center menyediakan empat jalur pembinaan dan pendampingan studi yang disesuaikan dengan jenjang pendidikan serta target kampus di Mesir dan Yordania."
+            imageSrc="/images/hero/alazhar-hero-bg.webp"
+            imageAlt="Pelataran Masjid dan Universitas Al-Azhar Kairo"
           />
 
           {/* Interactive Editorial Pathway Explorer (Desktop Split + Mobile Accordion) */}

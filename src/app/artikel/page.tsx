@@ -22,6 +22,8 @@ export default function ArtikelListingPage() {
             title="Artikel & Panduan"
             titleAccent="Studi Timur Tengah"
             description="Kumpulan informasi resmi seputar persiapan Ujian Tahdid Mustawa, Hadatsah Muadalah, wawasan Universitas Al-Azhar Kairo, serta kabar pembinaan El-Kaafie Center."
+            imageSrc="/images/headers/header-artikel.jpg"
+            imageAlt="Ruang baca dan perpustakaan modern di Mesir"
           />
 
           <section className="py-12 sm:py-16 bg-[#F8FAF9]">

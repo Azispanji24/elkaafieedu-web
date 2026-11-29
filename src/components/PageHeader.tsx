@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
@@ -13,6 +14,8 @@ interface PageHeaderProps {
   title: string;
   titleAccent?: string;
   description: string;
+  imageSrc?: string;
+  imageAlt?: string;
 }
 
 export default function PageHeader({
@@ -21,50 +24,88 @@ export default function PageHeader({
   title,
   titleAccent,
   description,
+  imageSrc = "/images/hero/alazhar-hero-bg.webp",
+  imageAlt = "Kawasan Universitas Al-Azhar Kairo",
 }: PageHeaderProps) {
   return (
-    <section className="pt-8 pb-12 sm:pt-12 sm:pb-14 bg-white border-b border-[#0F4C45]/10">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="mb-5">
-          <ol className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-[#0F2421]/60">
-            {breadcrumbs.map((crumb, idx) => {
-              const isLast = idx === breadcrumbs.length - 1;
-              return (
-                <li key={crumb.label} className="inline-flex items-center gap-1.5">
-                  {idx > 0 && (
-                    <ChevronRight className="w-3.5 h-3.5 opacity-50" aria-hidden="true" />
-                  )}
-                  {crumb.href && !isLast ? (
-                    <Link
-                      href={crumb.href}
-                      className="hover:text-[#0F4C45] transition-colors"
-                    >
-                      {crumb.label}
-                    </Link>
-                  ) : (
-                    <span className="text-[#0F4C45] font-bold" aria-current="page">
-                      {crumb.label}
-                    </span>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
+    <section className="relative overflow-hidden pt-9 pb-12 sm:pt-14 sm:pb-16 bg-[#092E2A] border-b border-white/10">
+      {/* Right-side ambient photo with smooth emerald gradient blend */}
+      <div
+        className="pointer-events-none absolute inset-y-0 right-0 w-full md:w-[64%] lg:w-[58%]"
+        aria-hidden="true"
+      >
+        <Image
+          src={imageSrc}
+          alt={imageAlt}
+          fill
+          priority
+          sizes="(max-width: 768px) 100vw, 60vw"
+          className="object-cover object-center opacity-85 md:opacity-95"
+        />
+        {/* Mobile readability overlay */}
+        <div
+          className="absolute inset-0 md:hidden"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(9, 46, 42, 0.94) 0%, rgba(9, 46, 42, 0.86) 55%, rgba(9, 46, 42, 0.78) 100%)",
+          }}
+        />
+        {/* Desktop & Tablet center-to-right gradient blend */}
+        <div
+          className="hidden md:block absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(90deg, #092E2A 0%, #092E2A 18%, rgba(9, 46, 42, 0.88) 42%, rgba(9, 46, 42, 0.42) 72%, rgba(9, 46, 42, 0.14) 100%)",
+          }}
+        />
+        {/* Subtle top/bottom vignette */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#092E2A]/60 via-transparent to-[#092E2A]/30" />
+      </div>
 
-        <span className="inline-block rounded-full bg-[#0F4C45]/10 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#D97706]">
-          {eyebrow}
-        </span>
-        <h1 className="mt-3 text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-[#092E2A] leading-[1.15]">
-          {title}{" "}
-          {titleAccent && (
-            <span className="text-[#0F4C45]">{titleAccent}</span>
-          )}
-        </h1>
-        <p className="mt-3 max-w-2xl text-sm sm:text-base text-[#435B55] leading-relaxed">
-          {description}
-        </p>
+      {/* Left content column */}
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="max-w-2xl">
+          {/* Breadcrumb */}
+          <nav aria-label="Breadcrumb" className="mb-5">
+            <ol className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-white/70">
+              {breadcrumbs.map((crumb, idx) => {
+                const isLast = idx === breadcrumbs.length - 1;
+                return (
+                  <li key={crumb.label} className="inline-flex items-center gap-1.5">
+                    {idx > 0 && (
+                      <ChevronRight className="w-3.5 h-3.5 opacity-60" aria-hidden="true" />
+                    )}
+                    {crumb.href && !isLast ? (
+                      <Link
+                        href={crumb.href}
+                        className="hover:text-white transition-colors"
+                      >
+                        {crumb.label}
+                      </Link>
+                    ) : (
+                      <span className="text-emerald-200 font-bold" aria-current="page">
+                        {crumb.label}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </nav>
+
+          <span className="inline-block rounded-full bg-white/10 border border-white/15 backdrop-blur-sm px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
+            {eyebrow}
+          </span>
+          <h1 className="mt-3.5 text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-white leading-[1.15]">
+            {title}{" "}
+            {titleAccent && (
+              <span className="text-emerald-200">{titleAccent}</span>
+            )}
+          </h1>
+          <p className="mt-3.5 max-w-xl text-sm sm:text-base text-white/80 leading-relaxed">
+            {description}
+          </p>
+        </div>
       </div>
     </section>
   );

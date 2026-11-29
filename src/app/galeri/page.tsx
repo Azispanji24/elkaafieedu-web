@@ -97,6 +97,8 @@ export default function GaleriPage() {
             title="Galeri Kegiatan"
             titleAccent="El-Kaafie Center"
             description="Dokumentasi resmi kegiatan pembelajaran bahasa Arab, pelaksanaan Ujian Tahdid Mustawa, Dauroh Lughowy, Hadatsah Muadalah, hingga keberangkatan santri ke Kairo."
+            imageSrc="/images/headers/header-galeri.jpg"
+            imageAlt="Pelataran luas kawasan Al-Azhar Kairo"
           />
 
           <section className="py-12 sm:py-16 bg-[#F8FAF9]">

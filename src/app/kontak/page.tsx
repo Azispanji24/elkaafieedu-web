@@ -41,6 +41,8 @@ export default function KontakPage() {
             title="Kontak &"
             titleAccent="Konsultasi Resmi"
             description="Tim admin dan pembina El-Kaafie Center siap melayani konsultasi calon mahasiswa maupun orang tua/wali terkait jalur masuk Al-Azhar Mesir, Yordania, dan Ma'had SMA."
+            imageSrc="/images/headers/header-kontak.jpg"
+            imageAlt="Serambi masjid dan kampus Al-Azhar Kairo"
           />
 
           <section className="py-12 sm:py-16 bg-[#F8FAF9]">
