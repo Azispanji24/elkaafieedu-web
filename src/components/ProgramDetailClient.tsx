@@ -186,8 +186,39 @@ export default function ProgramDetailClient({ program }: ProgramDetailClientProp
             description={program.subtitle}
           />
 
-          <section className="py-12 sm:py-16 bg-[#F8FAF9]">
-            <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-12">
+          <section className="py-10 sm:py-14 bg-[#F8FAF9]">
+            <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
+              {/* Quick 4-Program Switcher Bar */}
+              <nav
+                aria-label="Pindah langsung ke program lain"
+                className="flex flex-wrap items-center gap-2.5 pb-6 border-b border-[#0F4C45]/12"
+              >
+                {PROGRAMS.map((prog, idx) => {
+                  const isCurrent = prog.slug === program.slug;
+                  return (
+                    <Link
+                      key={prog.id}
+                      href={`/program/${prog.slug}`}
+                      aria-current={isCurrent ? "page" : undefined}
+                      className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 min-h-[44px] text-xs sm:text-sm font-bold transition-all ${
+                        isCurrent
+                          ? "bg-[#0F4C45] text-white"
+                          : "bg-white border border-[#0F4C45]/18 text-[#0F4C45] hover:border-[#0F4C45] hover:bg-[#F1F7F5]"
+                      }`}
+                    >
+                      <span
+                        className={`text-[11px] font-extrabold tabular-nums ${
+                          isCurrent ? "text-amber-300" : "text-[#D97706]"
+                        }`}
+                      >
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span>{prog.title}</span>
+                    </Link>
+                  );
+                })}
+              </nav>
+
               {/* Overview & Action Card */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <div className="lg:col-span-7 space-y-6">
