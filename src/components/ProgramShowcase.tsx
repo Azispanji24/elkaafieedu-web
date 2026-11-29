@@ -9,6 +9,7 @@ import { PROGRAMS, type ProgramItem } from "@/data/elkaafieData";
 
 interface ProgramShowcaseProps {
   onOpenRegister: (programId?: string) => void;
+  hideHeader?: boolean;
 }
 
 interface PathwayMeta {
@@ -52,6 +53,7 @@ function getMeta(program: ProgramItem, idx: number): PathwayMeta {
 
 export default function ProgramShowcase({
   onOpenRegister,
+  hideHeader = false,
 }: ProgramShowcaseProps) {
   const [activeId, setActiveId] = useState<string>(PROGRAMS[0].id);
   const prefersReducedMotion = useReducedMotion();
@@ -90,45 +92,56 @@ export default function ProgramShowcase({
   return (
     <section
       id="program"
-      className="py-20 sm:py-28 bg-[#F8FAF9] border-t border-[#0F4C45]/10"
-      aria-labelledby="program-section-title"
+      className={
+        hideHeader
+          ? "py-12 sm:py-16 bg-[#F8FAF9]"
+          : "py-20 sm:py-28 bg-[#F8FAF9] border-t border-[#0F4C45]/10"
+      }
+      aria-labelledby={hideHeader ? undefined : "program-section-title"}
+      aria-label={hideHeader ? "Pilihan Jalur Studi Timur Tengah" : undefined}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Editorial Section Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end pb-10 sm:pb-14 border-b border-[#0F4C45]/12">
-          <div className="lg:col-span-7">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#D97706] mb-3">
-              Jalur Pembinaan Resmi
-            </p>
-            <h2
-              id="program-section-title"
-              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-[#092E2A] leading-[1.12]"
-            >
-              Temukan{" "}
-              <span className="font-serif italic font-normal text-[#0F4C45]">
-                Jalur Studi
-              </span>{" "}
-              Timur Tengah Anda
-            </h2>
-          </div>
+        {!hideHeader && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end pb-10 sm:pb-14 border-b border-[#0F4C45]/12">
+            <div className="lg:col-span-7">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#D97706] mb-3">
+                Jalur Pembinaan Resmi
+              </p>
+              <h2
+                id="program-section-title"
+                className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-[#092E2A] leading-[1.12]"
+              >
+                Temukan{" "}
+                <span className="font-serif italic font-normal text-[#0F4C45]">
+                  Jalur Studi
+                </span>{" "}
+                Timur Tengah Anda
+              </h2>
+            </div>
 
-          <div className="lg:col-span-5 flex flex-col items-start lg:items-end justify-between gap-3">
-            <p className="text-sm sm:text-base text-[#0F2421]/70 leading-relaxed lg:text-right max-w-md">
-              Empat jalur pembinaan terstruktur yang disesuaikan dengan jenjang
-              pendidikan, kesiapan bahasa, dan negara tujuan studi Anda.
-            </p>
-            <Link
-              href="/program"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F4C45] hover:text-[#D97706] transition-colors underline underline-offset-4 decoration-[#0F4C45]/30 hover:decoration-[#D97706]"
-            >
-              <span>Bandingkan semua program</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
+            <div className="lg:col-span-5 flex flex-col items-start lg:items-end justify-between gap-3">
+              <p className="text-sm sm:text-base text-[#0F2421]/70 leading-relaxed lg:text-right max-w-md">
+                Empat jalur pembinaan terstruktur yang disesuaikan dengan jenjang
+                pendidikan, kesiapan bahasa, dan negara tujuan studi Anda.
+              </p>
+              <Link
+                href="/program"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F4C45] hover:text-[#D97706] transition-colors underline underline-offset-4 decoration-[#0F4C45]/30 hover:decoration-[#D97706]"
+              >
+                <span>Bandingkan semua program</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Desktop: Asymmetric Editorial Split Selector (lg+) */}
-        <div className="hidden lg:grid lg:grid-cols-12 lg:gap-12 xl:gap-16 pt-10 items-start">
+        <div
+          className={`hidden lg:grid lg:grid-cols-12 lg:gap-12 xl:gap-16 items-start ${
+            hideHeader ? "pt-2" : "pt-10"
+          }`}
+        >
           {/* Left 5-Col: Numbered Editorial Pathway Index */}
           <div
             role="tablist"
