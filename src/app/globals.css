@@ -459,3 +459,32 @@ button.rounded-xl[class*="bg-white"][class*="border"]:hover {
     display: none;
   }
 }
+
+/* =================================================================
+   CONTINUOUS HORIZONTAL MARQUEE (RIGHT-TO-LEFT)
+================================================================= */
+@keyframes marquee-scroll-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll-left 36s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation-duration: 90s;
+  }
+}

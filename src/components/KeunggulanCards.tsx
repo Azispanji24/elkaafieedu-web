@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Compass, Laptop, Route } from "lucide-react";
+import MarqueeText from "@/components/ui/marquee-text";
+import { WHY_ELKAAFIE_MARQUEE_ITEMS } from "@/data/elkaafieData";
 
 interface KeunggulanCardsProps {
   onOpenRegister?: (programId?: string) => void;
@@ -186,6 +188,16 @@ export default function KeunggulanCards({ onOpenRegister }: KeunggulanCardsProps
             );
           })}
         </div>
+      </div>
+
+      {/* Continuous Marquee Ticker */}
+      <div className="relative z-10 mt-10 sm:mt-12 w-full">
+        <MarqueeText
+          items={WHY_ELKAAFIE_MARQUEE_ITEMS}
+          variant="section"
+          speedSec={36}
+          ariaLabel="Keunggulan Utama El-Kaafie Center"
+        />
       </div>
     </section>
   );

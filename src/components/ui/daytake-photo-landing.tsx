@@ -34,8 +34,9 @@ import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { useGSAP } from "@gsap/react";
 import "@fontsource-variable/manrope";
-import { GALLERY_ITEMS, PROGRAMS, TEAM_MEMBERS } from "@/data/elkaafieData";
+import { GALLERY_ITEMS, HERO_MARQUEE_ITEMS, PROGRAMS, TEAM_MEMBERS } from "@/data/elkaafieData";
 import KeunggulanCards from "@/components/KeunggulanCards";
+import MarqueeText from "@/components/ui/marquee-text";
 import Team from "@/components/ui/team-02";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
@@ -666,31 +667,13 @@ const pageStyles = `:root {
   line-height: 1.3;
 }
 
-.daytake-hero-foot {
+.daytake-hero-marquee-wrap {
   position: absolute;
   z-index: 25;
   left: 0;
   right: 0;
-  bottom: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  pointer-events: none;
-}
-.daytake-hero-foot-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: #526e67;
-  letter-spacing: 0.03em;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(15, 76, 69, 0.1);
-  box-shadow: 0 2px 10px rgba(9, 46, 42, 0.04);
+  bottom: 0;
+  width: 100%;
 }
 
 .daytake-mosaic {
@@ -1060,15 +1043,12 @@ const pageStyles = `:root {
   .daytake-mosaic-fade-top { left: 0; height: 70px; }
   .daytake-mosaic-fade-bottom { left: 0; height: 90px; }
   .daytake-mosaic-fade-left { display: none; }
-  .daytake-hero-foot {
+  .daytake-hero-marquee-wrap {
     order: 2;
     position: static;
-    margin-top: 14px;
-    justify-content: center;
-  }
-  .daytake-hero-foot-badge {
-    font-size: 0.68rem;
-    padding: 5px 12px;
+    margin-top: 18px;
+    margin-bottom: 6px;
+    width: 100%;
   }
   .daytake-features { padding-block: 38px 42px; }
   .daytake-feature-grid { grid-template-columns: 1fr; gap: 26px; }
@@ -2030,14 +2010,14 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
               </div>
             </div>
 
-            <div className="daytake-hero-foot daytake-wrap">
-              <div className="daytake-hero-foot-badge">
-                <span>Mesir (Al-Azhar)</span>
-                <span className="opacity-30">•</span>
-                <span>Yordania</span>
-                <span className="opacity-30">•</span>
-                <span>Kelas Online Indonesia</span>
-              </div>
+            {/* Hero Continuous Marquee Text Ticker */}
+            <div className="daytake-hero-marquee-wrap w-full">
+              <MarqueeText
+                items={HERO_MARQUEE_ITEMS}
+                variant="hero"
+                speedSec={34}
+                ariaLabel="Jalur dan Program Studi Timur Tengah"
+              />
             </div>
           </section>
 

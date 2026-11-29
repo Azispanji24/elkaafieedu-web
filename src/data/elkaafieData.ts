@@ -576,3 +576,27 @@ export const VALIDATION_NOTES = {
   institutionalPending:
     "Naskah resmi Visi & Misi, tahun berdiri, dan nomor legalitas/SK Yayasan sedang menunggu konfirmasi dari pimpinan El-Kaafie Center.",
 };
+
+export const HERO_MARQUEE_ITEMS = [
+  "Universitas Al-Azhar Kairo",
+  "Ma'had SMA Al-Azhar Mesir",
+  "Yarmouk & Mutah University Yordania",
+  "Kelas Persiapan Bahasa Arab Markaz Tathwir",
+  "Simulasi Ujian Tahdid Mustawa",
+  "Bimbingan Hadatsah Muadalah",
+  "Pemberkasan Resmi, Visa & Tiket Pesawat",
+  "Fasilitas Penjemputan & Asrama Kairo",
+  "Konsultasi Pemetaan Jalur Studi Timur Tengah",
+];
+
+export const WHY_ELKAAFIE_MARQUEE_ITEMS = [
+  "Kurikulum Resmi Standar Markaz Tathwir Mesir",
+  "Tingkat Kelulusan 99% Hadatsah Muadalah",
+  "Konsultasi Personal Pemetaan Jalur Studi",
+  "Pembelajaran Fleksibel Online via Zoom & Meet",
+  "Pendampingan Lengkap hingga Tiba di Asrama",
+  "Dibina Langsung oleh Alumni Timur Tengah",
+  "Simulasi & Bedah Pola Soal Ujian Berkala",
+  "Pengurusan Berkas OIAA, Visa & Legalisasi",
+  "Layanan Konsultasi Terbuka untuk Wali & Santri",
+];
