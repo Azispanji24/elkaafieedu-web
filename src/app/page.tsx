@@ -24,8 +24,8 @@ export default function HomePage() {
       <ScrollProgressBar />
       <DaytakeLandingPage onOpenRegister={handleOpenRegister}>
         <ProgramShowcase onOpenRegister={handleOpenRegister} />
-        <SelectionTimeline />
       </DaytakeLandingPage>
+      <SelectionTimeline />
       <TestimonialFaqSection />
       <ArticlesSection />
       <Footer onOpenRegister={handleOpenRegister} />
