@@ -1,228 +1,375 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, CheckCircle2, Lightbulb, ArrowUpRight } from "lucide-react";
-import { SELECTION_STEPS, CONTACT_INFO } from "@/data/elkaafieData";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
+import { CONTACT_INFO } from "@/data/elkaafieData";
 
-const STEP_TIPS: Record<number, { meta: string; tip: string }> = {
-  1: {
-    meta: "Tahap Awal",
-    tip: "Siapkan scan ijazah/SKL dan transkrip nilai asli agar proses konsultasi peminatan fakultas berjalan cepat.",
+interface GeneralStage {
+  step: number;
+  index: string;
+  shortTitle: string;
+  title: string;
+  summary: string;
+  pathwayNote: string;
+  relevantLinks: { label: string; href: string }[];
+}
+
+const GENERAL_STAGES: GeneralStage[] = [
+  {
+    step: 1,
+    index: "01",
+    shortTitle: "Konsultasi & Pemetaan",
+    title: "Konsultasi Awal & Pemetaan Kesiapan",
+    summary:
+      "Kami membantu meninjau latar belakang pendidikan (SMA/MA/pesantren), target negara tujuan, serta kemampuan dasar bahasa Arab calon peserta.",
+    pathwayNote:
+      "Berlaku fleksibel untuk seluruh calon peserta, baik yang masih di tahap persiapan bahasa maupun yang sudah siap pemberkasan.",
+    relevantLinks: [
+      { label: "Lihat Semua Program", href: "/program" },
+      { label: "Persiapan Bahasa Arab", href: "/program/persiapan-bahasa-arab" },
+    ],
   },
-  2: {
-    meta: "Evaluasi Awal",
-    tip: "Jangan khawatir dengan nilai awal; asesmen ini bertujuan memetakan level kelas persiapan agar belajar lebih efektif.",
+  {
+    step: 2,
+    index: "02",
+    shortTitle: "Menentukan Jalur Studi",
+    title: "Memilih Jalur Studi yang Tepat",
+    summary:
+      "Peserta menentukan jalur pembinaan yang paling sesuai: kelas bahasa online, program S1 Al-Azhar Mesir, kuliah di Yordania, atau Ma'had (SMA) Al-Azhar.",
+    pathwayNote:
+      "Setiap jalur memiliki alur berbeda—misalnya jalur Yordania langsung tanpa tes masuk, sedangkan jalur Al-Azhar menempuh ujian bahasa.",
+    relevantLinks: [
+      { label: "Kuliah Al-Azhar Mesir", href: "/program/kuliah-al-azhar" },
+      { label: "Kuliah Yordania", href: "/program/kuliah-yordania" },
+      { label: "Ma'had (SMA) Al-Azhar", href: "/program/mahad-al-azhar" },
+    ],
   },
-  3: {
-    meta: "3–4 Bulan",
-    tip: "Ikuti seluruh sesi online Zoom & Google Meet menggunakan kitab standar Markaz Tathwir dan kerjakan bank soal berkala.",
+  {
+    step: 3,
+    index: "03",
+    shortTitle: "Persiapan Akademik",
+    title: "Persiapan Bahasa & Pembekalan Materi",
+    summary:
+      "Bagi jalur yang memerlukan penguatan bahasa atau ujian seleksi, peserta mengikuti kelas intensif daring berbasis kurikulum Markaz Tathwir dan latihan soal.",
+    pathwayNote:
+      "Wajib/relevan untuk target Ujian Tahdid Mustawa & Al-Azhar. Peserta jalur langsung Yordania atau yang telah lulus tes dapat langsung ke tahap administrasi.",
+    relevantLinks: [
+      { label: "Kelas Persiapan Bahasa Arab", href: "/program/persiapan-bahasa-arab" },
+      { label: "Ma'had (SMA) Al-Azhar", href: "/program/mahad-al-azhar" },
+    ],
   },
-  4: {
-    meta: "Ujian Resmi",
-    tip: "Pastikan koneksi internet stabil dan gunakan headset yang jelas saat mengikuti sesi Istima' (mendengar).",
+  {
+    step: 4,
+    index: "04",
+    shortTitle: "Seleksi & Administrasi",
+    title: "Ujian Jalur Terkait & Penyiapan Berkas",
+    summary:
+      "Menjalani tahapan ujian resmi bagi jalur tes (seperti Tahdid Mustawa & Hadatsah Muadalah), atau langsung penerjemahan, legalisasi, dan penyetaraan dokumen.",
+    pathwayNote:
+      "Detail urutan seleksi, syarat dokumen, serta jadwal pembukaan mengikuti ketentuan masing-masing negara dan lembaga tujuan.",
+    relevantLinks: [
+      { label: "Alur 7 Tahap Al-Azhar", href: "/program/kuliah-al-azhar" },
+      { label: "Alur Jalur Yordania", href: "/program/kuliah-yordania" },
+    ],
   },
-  5: {
-    meta: "Pemantapan",
-    tip: "Konsisten memperkaya kosakata akademik dan aktif berdiskusi kaidah Nahwu-Sharaf bersama pengajar.",
+  {
+    step: 5,
+    index: "05",
+    shortTitle: "Keberangkatan & Tahap Lanjutan",
+    title: "Pengurusan Visa, Keberangkatan & Adaptasi",
+    summary:
+      "Pendampingan pengurusan visa, tiket pesawat, penjemputan di bandara negara tujuan (Kairo atau Amman), hingga penempatan asrama awal dan daftar ulang.",
+    pathwayNote:
+      "Peserta kelas bahasa online dapat melanjutkan ke tahap ini setelah dinyatakan siap berangkat sesuai jalur kampus yang dipilih.",
+    relevantLinks: [
+      { label: "Keberangkatan Al-Azhar", href: "/program/kuliah-al-azhar" },
+      { label: "Kuliah di Yordania", href: "/program/kuliah-yordania" },
+    ],
   },
-  6: {
-    meta: "Tahap Seleksi",
-    tip: "Ulangi latihan pemahaman teks kitab dan soal-soal Hadatsah Muadalah yang telah dibedah di kelas persiapan.",
-  },
-  7: {
-    meta: "Keberangkatan",
-    tip: "Pastikan paspor masih berlaku panjang dan seluruh berkas asli siap diserahkan untuk penerjemahan serta pengurusan OIAA & visa.",
-  },
-};
+];
 
 export default function SelectionTimeline() {
   const [activeStep, setActiveStep] = useState<number>(1);
-  const current = SELECTION_STEPS.find((s) => s.step === activeStep) ?? SELECTION_STEPS[0];
-  const tipInfo = STEP_TIPS[current.step];
+  const prefersReducedMotion = useReducedMotion();
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const activeIndex = Math.max(
+    0,
+    GENERAL_STAGES.findIndex((s) => s.step === activeStep)
+  );
+  const current = GENERAL_STAGES[activeIndex] ?? GENERAL_STAGES[0];
+
+  const handleKeyDown = (
+    e: React.KeyboardEvent<HTMLButtonElement>,
+    idx: number
+  ) => {
+    let nextIdx: number | null = null;
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+      nextIdx = (idx + 1) % GENERAL_STAGES.length;
+    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+      nextIdx = (idx - 1 + GENERAL_STAGES.length) % GENERAL_STAGES.length;
+    } else if (e.key === "Home") {
+      nextIdx = 0;
+    } else if (e.key === "End") {
+      nextIdx = GENERAL_STAGES.length - 1;
+    }
+
+    if (nextIdx !== null) {
+      e.preventDefault();
+      const target = GENERAL_STAGES[nextIdx];
+      setActiveStep(target.step);
+      tabRefs.current[nextIdx]?.focus();
+    }
+  };
 
   return (
-    <section id="alur-seleksi" className="py-20 sm:py-24 bg-[#F8FAF9] bg-dot-grid">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
-          <div>
-            <span className="inline-block rounded-full bg-[#0F4C45]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#D97706]">
-              Khusus Jalur Al-Azhar Mesir
-            </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F2421]">
-              Perjalanan Menuju{" "}
-              <span className="font-serif italic font-semibold text-[#0F4C45]">
-                Universitas Al-Azhar
-              </span>
+    <section
+      id="alur-seleksi"
+      className="scroll-mt-20 py-14 sm:py-16 lg:py-20 bg-[#F8FAF9] border-t border-[#0F4C45]/10"
+      aria-labelledby="journey-overview-title"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Compact Editorial Section Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-end pb-7 sm:pb-8 border-b border-[#0F4C45]/12">
+          <div className="lg:col-span-7">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D97706] mb-2">
+              Gambaran Proses Pendampingan
+            </p>
+            <h2
+              id="journey-overview-title"
+              className="text-2xl sm:text-3xl lg:text-[2.35rem] font-extrabold tracking-tight text-[#092E2A] leading-[1.14]"
+            >
+              Perjalanan Anda{" "}
+              <span className="font-serif italic font-normal text-[#0F4C45]">
+                Menuju Studi
+              </span>{" "}
+              di Timur Tengah
             </h2>
           </div>
-          <div className="flex flex-col items-start md:items-end gap-2">
-            <p className="text-sm text-[#0F2421]/70 max-w-md md:text-right">
-              Kenali 7 tahapan persiapan dan seleksi menuju studi di Universitas Al-Azhar Kairo,
-              mulai dari persiapan awal hingga proses keberangkatan.
+
+          <div className="lg:col-span-5 flex flex-col items-start lg:items-end justify-between gap-2">
+            <p className="text-sm text-[#0F2421]/70 leading-relaxed lg:text-right max-w-md">
+              Setiap perjalanan memiliki tujuan yang berbeda. Kami membantu Anda
+              mengenali pilihan studi, mempersiapkan kebutuhan, dan menjalani
+              proses sesuai jalur yang Anda pilih.
             </p>
-            <Link
-              href="/program/kuliah-al-azhar"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0F4C45] hover:text-[#D97706] transition-colors"
-            >
-              <span>Pelajari Jalur Al-Azhar</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
           </div>
         </div>
 
-        {/* Stitch 5:7 Sticky Scrollytelling Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          {/* Left: 7 Clickable Step Cards */}
-          <div className="lg:col-span-5 flex flex-col gap-2.5">
-            {SELECTION_STEPS.map((item) => {
-              const isActive = item.step === activeStep;
-              const isPast = item.step < activeStep;
+        {/* Desktop: Compact Editorial Split Overview (lg+) */}
+        <div className="hidden lg:grid lg:grid-cols-12 lg:gap-10 xl:gap-12 pt-7 lg:pt-8 items-start">
+          {/* Left 5-Col: 5 Conceptual Stages */}
+          <div
+            role="tablist"
+            aria-orientation="vertical"
+            aria-label="Tahapan Umum Pendampingan El-Kaafie Center"
+            className="lg:col-span-5 flex flex-col divide-y divide-[#0F4C45]/12 border-b border-[#0F4C45]/12"
+          >
+            {GENERAL_STAGES.map((stage, idx) => {
+              const isActive = stage.step === activeStep;
               return (
                 <button
-                  key={item.step}
+                  key={stage.step}
+                  ref={(el) => {
+                    tabRefs.current[idx] = el;
+                  }}
+                  id={`journey-tab-${stage.step}`}
+                  role="tab"
                   type="button"
-                  onClick={() => setActiveStep(item.step)}
-                  className={`w-full text-left rounded-2xl p-3.5 sm:p-4 min-h-[44px] border transition-all flex items-center gap-3.5 cursor-pointer ${
-                    isActive
-                      ? "bg-white border-[#0F4C45] shadow-md ring-2 ring-[#0F4C45]/15"
-                      : isPast
-                      ? "bg-emerald-50/70 border-[#0F4C45]/20 hover:bg-white"
-                      : "bg-white/75 border-[#0F4C45]/10 hover:bg-white hover:border-[#0F4C45]/25"
+                  aria-selected={isActive}
+                  aria-controls={`journey-panel-${stage.step}`}
+                  tabIndex={isActive ? 0 : -1}
+                  onClick={() => setActiveStep(stage.step)}
+                  onKeyDown={(e) => handleKeyDown(e, idx)}
+                  className={`group relative w-full text-left py-3.5 pl-4 pr-3 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F4C45] ${
+                    isActive ? "bg-white/80" : "hover:bg-white/45"
                   }`}
                 >
                   <span
-                    className={`h-9 w-9 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 ${
+                    aria-hidden="true"
+                    className={`absolute left-0 top-2.5 bottom-2.5 w-[3px] rounded-full transition-colors ${
                       isActive
-                        ? "bg-[#0F4C45] text-white"
-                        : isPast
-                        ? "bg-[#0F4C45]/15 text-[#0F4C45]"
-                        : "bg-[#F2F6F5] text-[#0F4C45]"
-                    }`}
-                  >
-                    {isPast ? (
-                      <CheckCircle2 className="w-4 h-4" />
-                    ) : (
-                      String(item.step).padStart(2, "0")
-                    )}
-                  </span>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-extrabold text-[#0F2421] truncate">
-                      {item.shortLabel}
-                    </p>
-                    <p className="text-xs text-[#0F2421]/60 truncate">
-                      {item.step === 6 ? "Tahap Akhir Seleksi" : item.tag}
-                    </p>
-                  </div>
-                  <ChevronRight
-                    className={`w-4 h-4 shrink-0 ${
-                      isActive ? "text-[#0F4C45]" : "text-[#0F2421]/35"
+                        ? "bg-[#0F4C45]"
+                        : "bg-transparent group-hover:bg-[#0F4C45]/25"
                     }`}
                   />
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-baseline gap-3.5 min-w-0">
+                      <span
+                        className={`text-xs font-extrabold tabular-nums shrink-0 ${
+                          isActive
+                            ? "text-[#D97706]"
+                            : "text-[#0F4C45]/45 group-hover:text-[#0F4C45]"
+                        }`}
+                      >
+                        {stage.index}
+                      </span>
+                      <span
+                        className={`text-base font-extrabold tracking-tight truncate ${
+                          isActive
+                            ? "text-[#092E2A]"
+                            : "text-[#0F2421]/70 group-hover:text-[#092E2A]"
+                        }`}
+                      >
+                        {stage.shortTitle}
+                      </span>
+                    </div>
+                    <ArrowRight
+                      aria-hidden="true"
+                      className={`w-4 h-4 shrink-0 transition-all ${
+                        isActive
+                          ? "text-[#0F4C45] opacity-100 translate-x-0"
+                          : "text-[#0F4C45]/40 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0"
+                      }`}
+                    />
+                  </div>
                 </button>
               );
             })}
           </div>
 
-          {/* Right: Sticky Detail Panel */}
-          <div className="lg:col-span-7 lg:sticky lg:top-28">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current.step}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.2 }}
-                className="rounded-3xl bg-white border border-[#0F4C45]/12 p-6 sm:p-8 shadow-lg space-y-6"
-              >
-                <div className="flex items-center justify-between gap-4">
-                  <span className="rounded-full bg-amber-100 text-amber-800 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider">
-                    Langkah {String(current.step).padStart(2, "0")} dari 07 •{" "}
-                    {current.step === 6 ? "Tahap Akhir Seleksi" : current.tag}
-                  </span>
+          {/* Right 7-Col: Clean Editorial Stage Detail */}
+          <div className="lg:col-span-7">
+            <motion.div
+              key={current.step}
+              id={`journey-panel-${current.step}`}
+              role="tabpanel"
+              aria-labelledby={`journey-tab-${current.step}`}
+              initial={
+                prefersReducedMotion ? { opacity: 1 } : { opacity: 0.25, y: 4 }
+              }
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.16,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="flex flex-col"
+            >
+              <div className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0F4C45]/75">
+                <span className="text-[#D97706]">Tahap {current.index}</span>
+                <span aria-hidden="true">/</span>
+                <span>Menyesuaikan Jalur Pilihan</span>
+              </div>
 
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setActiveStep((prev) => Math.max(1, prev - 1))}
-                      disabled={activeStep === 1}
-                      aria-label="Tahap Sebelumnya"
-                      className="h-11 w-11 rounded-full border border-[#0F4C45]/20 flex items-center justify-center text-[#0F4C45] disabled:opacity-35 hover:bg-[#F2F6F5] transition-colors cursor-pointer disabled:cursor-not-allowed"
+              <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-[#092E2A]">
+                {current.title}
+              </h3>
+
+              <p className="mt-2.5 text-sm sm:text-[15px] text-[#0F2421]/75 leading-relaxed max-w-2xl">
+                {current.summary}
+              </p>
+
+              {/* Pathway Variation Callout */}
+              <div className="mt-5 py-4 border-y border-[#0F4C45]/12">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#0F4C45]">
+                  Penyesuaian per Jalur Studi
+                </p>
+                <p className="mt-1 text-sm text-[#0F2421]/75 leading-relaxed">
+                  {current.pathwayNote}
+                </p>
+              </div>
+
+              {/* Relevant Program Links & Inquiry */}
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                  {current.relevantLinks.map((lnk) => (
+                    <Link
+                      key={lnk.href}
+                      href={lnk.href}
+                      className="inline-flex items-center gap-1 text-sm font-bold text-[#0F4C45] hover:text-[#D97706] transition-colors underline underline-offset-4 decoration-[#0F4C45]/30 hover:decoration-[#D97706]"
                     >
-                      <ChevronLeft className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setActiveStep((prev) => Math.min(7, prev + 1))}
-                      disabled={activeStep === 7}
-                      aria-label="Tahap Berikutnya"
-                      className="h-11 w-11 rounded-full bg-[#0F4C45] text-white flex items-center justify-center disabled:opacity-35 hover:bg-[#092E2A] transition-colors cursor-pointer disabled:cursor-not-allowed"
-                    >
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
+                      <span>{lnk.label}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </Link>
+                  ))}
                 </div>
 
-                <div>
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0F2421]">
-                    {current.title}
-                  </h3>
-                  <p className="mt-3 text-sm sm:text-base text-[#0F2421]/75 leading-relaxed">
-                    {current.step === 6
-                      ? "Tahap ujian akhir kelayakan masuk Universitas Al-Azhar Kairo sebagai penentu kelulusan sebelum memasuki proses pemberkasan dan keberangkatan."
-                      : current.description}
-                  </p>
-                </div>
-
-                {/* Pro Tip Box */}
-                <div className="rounded-2xl bg-[#0F4C45]/6 border border-[#0F4C45]/12 p-4 flex items-start gap-3">
-                  <Lightbulb className="w-5 h-5 text-[#D97706] shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-xs font-extrabold text-[#0F4C45] uppercase tracking-wider">
-                      Catatan Pembina El-Kaafie ({tipInfo.meta})
-                    </p>
-                    <p className="text-xs sm:text-sm text-[#0F2421]/75 mt-1 leading-relaxed">
-                      {tipInfo.tip}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#0F4C45]/10">
-                  <a
-                    href={`https://wa.me/${CONTACT_INFO.whatsappPrimary}?text=${encodeURIComponent(
-                      `Assalamu'alaikum Admin, saya ingin bertanya mengenai Tahap ${current.step}: ${current.title}`
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 min-h-[44px] text-xs sm:text-sm font-bold text-[#0F4C45] hover:text-[#D97706] transition-colors"
-                  >
-                    <span>Tanyakan Detail Tahap Ini</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </a>
-
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setActiveStep((prev) => Math.max(1, prev - 1))}
-                      disabled={activeStep === 1}
-                      className="px-4 py-2 min-h-[44px] rounded-full border border-[#0F4C45]/20 text-xs font-bold text-[#0F4C45] disabled:opacity-35 hover:bg-[#F2F6F5] cursor-pointer disabled:cursor-not-allowed"
-                    >
-                      Sebelumnya
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setActiveStep((prev) => Math.min(7, prev + 1))}
-                      disabled={activeStep === 7}
-                      className="px-4 py-2 min-h-[44px] rounded-full bg-[#0F4C45] text-white text-xs font-bold disabled:opacity-35 hover:bg-[#092E2A] cursor-pointer disabled:cursor-not-allowed"
-                    >
-                      Selanjutnya
-                    </button>
-                  </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
+                <a
+                  href={`https://wa.me/${CONTACT_INFO.whatsappPrimary}?text=${encodeURIComponent(
+                    `Assalamu'alaikum Admin El-Kaafie Center, saya ingin konsultasi mengenai tahap "${current.shortTitle}" untuk jalur studi saya.`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F2421]/70 hover:text-[#0F4C45] transition-colors"
+                >
+                  <span>Tanyakan Tahap Ini</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            </motion.div>
           </div>
+        </div>
+
+        {/* Mobile & Tablet (< lg): Compact Accordion Disclosure */}
+        <div className="lg:hidden mt-4 divide-y divide-[#0F4C45]/12 border-b border-[#0F4C45]/12">
+          {GENERAL_STAGES.map((stage) => {
+            const isOpen = stage.step === activeStep;
+            return (
+              <div key={stage.step} className="py-0.5">
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={`mobile-journey-${stage.step}`}
+                  onClick={() => setActiveStep(isOpen ? 0 : stage.step)}
+                  className="w-full py-3.5 flex items-center justify-between gap-3 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F4C45]"
+                >
+                  <div className="flex items-baseline gap-3 min-w-0">
+                    <span
+                      className={`text-xs font-extrabold tabular-nums shrink-0 ${
+                        isOpen ? "text-[#D97706]" : "text-[#0F4C45]/50"
+                      }`}
+                    >
+                      {stage.index}
+                    </span>
+                    <span
+                      className={`text-base font-extrabold tracking-tight truncate ${
+                        isOpen ? "text-[#092E2A]" : "text-[#0F2421]/80"
+                      }`}
+                    >
+                      {stage.shortTitle}
+                    </span>
+                  </div>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className={`w-4 h-4 shrink-0 text-[#0F4C45] transition-transform duration-200 ${
+                      isOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                {isOpen && (
+                  <div
+                    id={`mobile-journey-${stage.step}`}
+                    className="pb-4 pt-1 space-y-3"
+                  >
+                    <p className="text-sm text-[#0F2421]/75 leading-relaxed">
+                      {stage.summary}
+                    </p>
+                    <p className="text-xs text-[#0F4C45] leading-relaxed border-l-2 border-[#0F4C45]/30 pl-3">
+                      {stage.pathwayNote}
+                    </p>
+                    <div className="flex flex-wrap gap-x-4 gap-y-2 pt-1">
+                      {stage.relevantLinks.map((lnk) => (
+                        <Link
+                          key={lnk.href}
+                          href={lnk.href}
+                          className="inline-flex items-center gap-1 text-xs font-bold text-[#0F4C45] underline underline-offset-4"
+                        >
+                          <span>{lnk.label}</span>
+                          <ArrowUpRight
+                            className="w-3.5 h-3.5"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

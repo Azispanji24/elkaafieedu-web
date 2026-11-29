@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import SiteShell from "@/components/SiteShell";
 import PageHeader from "@/components/PageHeader";
+import AlAzharJourney from "@/components/AlAzharJourney";
 import {
   CONTACT_INFO,
   FAQS,
@@ -30,6 +31,75 @@ import {
 interface ProgramDetailClientProps {
   program: ProgramItem;
 }
+
+interface PathwayStep {
+  step: number;
+  title: string;
+  tag: string;
+  description: string;
+}
+
+const JORDAN_STEPS: PathwayStep[] = [
+  {
+    step: 1,
+    title: "Konsultasi & Pendaftaran Jalur Tanpa Tes",
+    tag: "2x Pembukaan / Tahun",
+    description:
+      "Calon mahasiswa berkonsultasi mengenai pilihan kampus dan jurusan S1 di Yordania melalui jalur langsung tanpa tes seleksi masuk.",
+  },
+  {
+    step: 2,
+    title: "Penyiapan & Legalisir Dokumen Wajib",
+    tag: "Pemberkasan",
+    description:
+      "Menyiapkan paspor asli, fotokopi ijazah dan transkrip nilai yang telah dilegalisir, akte kelahiran, serta pas foto 4×6 untuk proses penyetaraan ijazah.",
+  },
+  {
+    step: 3,
+    title: "Pengurusan Visa Yordania, Asuransi & Tiket",
+    tag: "Pra-Keberangkatan",
+    description:
+      "El-Kaafie Center mengurus visa masuk Yordania, asuransi penerbangan internasional, tiket Jakarta–Amman, serta pembekalan pra-keberangkatan dan seragam.",
+  },
+  {
+    step: 4,
+    title: "Penjemputan, Penyetaraan & Asrama di Yordania",
+    tag: "Kedatangan Amman",
+    description:
+      "Pendampingan keberangkatan dan penjemputan menuju kota tujuan, penyetaraan ijazah di Kementerian Yordania, administrasi universitas, iuran HPMI, dan sewa tempat tinggal 1 bulan pertama.",
+  },
+];
+
+const MAHAD_STEPS: PathwayStep[] = [
+  {
+    step: 1,
+    title: "Konsultasi Kelayakan Jenjang SMP–SMA",
+    tag: "Tahap Awal",
+    description:
+      "Pemetaan latar belakang pendidikan pelajar usia SMP/SMA yang menargetkan sekolah formal di bawah lembaga Al-Azhar Kairo, Mesir.",
+  },
+  {
+    step: 2,
+    title: "Persiapan Bahasa & Pemberkasan Pendaftaran",
+    tag: "Persiapan",
+    description:
+      "Pembinaan penguasaan bahasa Arab dasar bersama pengajar serta penyiapan berkas pendaftaran resmi Ma'had Al-Azhar oleh tim El-Kaafie Center.",
+  },
+  {
+    step: 3,
+    title: "Pendampingan Keberangkatan & Asrama Kairo",
+    tag: "Penempatan",
+    description:
+      "Pengurusan keberangkatan menuju Kairo dan penempatan di asrama khusus pelajar Indonesia dengan lingkungan keilmuan internasional.",
+  },
+  {
+    step: 4,
+    title: "Pendidikan Formal Ma'had & Jalur ke S1",
+    tag: "Full Beasiswa Pendidikan",
+    description:
+      "Menempuh pendidikan formal bersama ulama dan pengajar native dengan beasiswa biaya pendidikan penuh, sebagai jalur akselerasi menuju S1 Al-Azhar tanpa tes.",
+  },
+];
 
 const PATHWAY_META: Record<
   string,
@@ -68,7 +138,7 @@ const PATHWAY_META: Record<
       "Calon mahasiswa yang mencari sistem perkuliahan SKS modern dengan peluang lulus kurang dari 4 tahun melalui semester pendek",
       "Pelajar yang berminat pada lingkungan keislaman klasik, talaqqi bersanad, serta kemudahan akses umrah",
     ],
-    stepRange: [1, 7],
+    stepRange: [],
     galleryCategories: ["Keberangkatan Al-Azhar"],
     faqIndices: [2, 4],
     validationNote: VALIDATION_NOTES.jordanCost,
@@ -79,17 +149,22 @@ const PATHWAY_META: Record<
       "Santri yang menargetkan jalur akselerasi agar dapat melanjutkan ke jenjang S1 Universitas Al-Azhar tanpa tes masuk",
       "Keluarga yang mencari program pendidikan formal Al-Azhar dengan pembinaan ulama & native speaker serta beasiswa pendidikan",
     ],
-    stepRange: [1, 2, 7],
+    stepRange: [],
     galleryCategories: ["Keberangkatan Al-Azhar", "Kelas Persiapan Bahasa"],
     faqIndices: [1, 4],
     validationNote:
-      "Rincian biaya pengurusan keberangkatan dan jadwal pendaftaran Ma'had (SMA) Al-Azhar menunggu konfirmasi final dari tim admin El-Kaafie Center.",
+      "Rincian biaya pengurusan keberangkatan, jadwal seleksi/wawancara, dan tenggat berkas Ma'had (SMA) Al-Azhar menunggu konfirmasi final dari tim admin El-Kaafie Center.",
   },
 };
 
 export default function ProgramDetailClient({ program }: ProgramDetailClientProps) {
   const meta = PATHWAY_META[program.slug] ?? PATHWAY_META["persiapan-bahasa-arab"];
-  const relevantSteps = SELECTION_STEPS.filter((s) => meta.stepRange.includes(s.step));
+  const relevantSteps: PathwayStep[] =
+    program.slug === "kuliah-yordania"
+      ? JORDAN_STEPS
+      : program.slug === "mahad-al-azhar"
+      ? MAHAD_STEPS
+      : SELECTION_STEPS.filter((s) => meta.stepRange.includes(s.step));
   const relevantGallery = GALLERY_ITEMS.filter((g) =>
     meta.galleryCategories.includes(g.category)
   ).slice(0, 3);
@@ -292,6 +367,9 @@ export default function ProgramDetailClient({ program }: ProgramDetailClientProp
                   </div>
                 </div>
               </div>
+
+              {/* Relocated Full 7-Stage Interactive Al-Azhar Journey (Only on /program/kuliah-al-azhar) */}
+              {program.slug === "kuliah-al-azhar" && <AlAzharJourney />}
 
               {/* Dokumentasi Terkait */}
               {relevantGallery.length > 0 && (
