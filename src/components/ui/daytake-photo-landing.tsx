@@ -794,15 +794,35 @@ const pageStyles = `:root {
 .daytake-motion-toggle:hover { color: var(--blue); }
 .daytake-motion-toggle svg { width: 13px; height: 13px; }
 
+.daytake-editorial-bg-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.daytake-editorial-bg-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  opacity: 0.22;
+}
+.daytake-editorial-bg-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0.62) 100%
+  );
+}
 .daytake-editorial {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   align-items: center; column-gap: clamp(32px, 5.5vw, 85px);
-  padding-block: 80px; margin-block: 28px; position: relative;
-}
-.daytake-editorial::before {
-  content: ""; position: absolute; z-index: 0; top: 72px; bottom: 82px; left: 20%; right: -5%;
-  background: linear-gradient(90deg, transparent, var(--about) 45%, var(--about));
-  border-radius: 16px; pointer-events: none;
+  padding-block: 80px; margin-block: 0; position: relative;
 }
 .daytake-editorial-figure { margin: 0; min-width: 0; z-index: 1; }
 .daytake-editorial-stage { position: relative; isolation: isolate; aspect-ratio: 1 / 1.12; }
@@ -1021,8 +1041,7 @@ const pageStyles = `:root {
   .daytake-play-badge { width: 29px; height: 29px; bottom: 8px; right: 8px; }
   .daytake-play-badge svg { width: 11px; height: 11px; }
   .daytake-gallery-footer { margin-top: 8px; font-size: .68rem; }
-  .daytake-editorial { grid-template-columns: 1fr; gap: 34px; padding: 40px 0; margin-block: 10px; }
-  .daytake-editorial::before { inset: 20% -8px 14px; background: linear-gradient(180deg, transparent, var(--about) 62%); }
+  .daytake-editorial { grid-template-columns: 1fr; gap: 34px; padding: 48px 0; margin-block: 0; }
   .daytake-editorial-figure { max-width: 440px; width: 100%; justify-self: center; }
   .daytake-editorial-stage { aspect-ratio: 1 / 1.12; }
   .daytake-editorial-media { width: 76%; }
@@ -1979,10 +1998,20 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
 
           {/* EDITORIAL SHOWCASE JALUR STUDI */}
           <section
-            className="daytake-editorial daytake-wrap"
             id="jalur-studi"
+            className="relative overflow-hidden bg-white"
             aria-labelledby="daytake-editorial-title"
           >
+            {/* Full-bleed Al-Azhar courtyard background with subtle opacity */}
+            <div className="daytake-editorial-bg-photo" aria-hidden="true">
+              <img
+                src="/images/hero/alazhar-editorial-bg.jpg"
+                alt=""
+                loading="lazy"
+              />
+            </div>
+
+            <div className="daytake-editorial daytake-wrap relative z-10">
             <figure className="daytake-editorial-figure">
               <div className="daytake-editorial-stage">
                 <div className="daytake-editorial-media">
@@ -2195,6 +2224,7 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
                   </span>
                 </div>
               </div>
+            </div>
             </div>
           </section>
 
