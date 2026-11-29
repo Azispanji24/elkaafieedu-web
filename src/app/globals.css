@@ -68,3 +68,263 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #092e2a;
 }
+
+/* =================================================================
+   LIQUID GLASS NAVBAR & GLOSSY 3D PILL BUTTONS (IKAPMI Reference)
+================================================================= */
+
+.liquid-glass-wrapper {
+  background: rgba(242, 246, 245, 0.72);
+  -webkit-backdrop-filter: blur(28px) saturate(1.8) brightness(1.06);
+  backdrop-filter: blur(28px) saturate(1.8) brightness(1.06);
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  border-bottom-color: rgba(15, 76, 69, 0.14);
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98),
+    inset 0 -1px 2px rgba(15, 76, 69, 0.06),
+    0 8px 32px -8px rgba(9, 46, 42, 0.2),
+    0 2px 8px rgba(9, 46, 42, 0.08),
+    0 0 0 0.5px rgba(255, 255, 255, 0.52);
+}
+
+.liquid-glass-wrapper.is-scrolled {
+  background: rgba(248, 251, 250, 0.84);
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+    inset 0 -1px 2px rgba(15, 76, 69, 0.08),
+    0 14px 36px -10px rgba(9, 46, 42, 0.28),
+    0 4px 12px rgba(9, 46, 42, 0.1),
+    0 0 0 0.5px rgba(255, 255, 255, 0.6);
+}
+
+.liquid-glass-dock {
+  background: rgba(235, 242, 240, 0.55);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5) brightness(1.03);
+  backdrop-filter: blur(18px) saturate(1.5) brightness(1.03);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-bottom-color: rgba(15, 76, 69, 0.12);
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 2px rgba(15, 76, 69, 0.04),
+    0 2px 10px rgba(15, 76, 69, 0.06),
+    0 0 0 0.5px rgba(255, 255, 255, 0.4);
+}
+
+.liquid-drop-pill {
+  background: radial-gradient(
+      120% 140% at 30% 0%,
+      rgba(255, 255, 255, 0.96),
+      rgba(255, 255, 255, 0.35) 60%
+    ),
+    rgba(15, 76, 69, 0.09);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 1),
+    inset 0 -1.5px 4px rgba(15, 76, 69, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.88),
+    0 4px 14px -3px rgba(15, 76, 69, 0.22);
+}
+
+.btn-glass-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  color: #0f4c45;
+  background: rgba(255, 255, 255, 0.58);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6) brightness(1.08);
+  backdrop-filter: blur(16px) saturate(1.6) brightness(1.08);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-bottom-color: rgba(15, 76, 69, 0.16);
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98),
+    inset 0 -1px 2px rgba(15, 76, 69, 0.08),
+    0 4px 14px -4px rgba(9, 46, 42, 0.18),
+    0 1px 4px rgba(9, 46, 42, 0.08),
+    0 0 0 0.5px rgba(255, 255, 255, 0.45);
+  transition: transform 0.18s cubic-bezier(0.25, 1.4, 0.4, 1),
+    box-shadow 0.18s ease, background 0.15s ease;
+  cursor: pointer;
+}
+
+.btn-glass-cta:hover {
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+    inset 0 -1px 2px rgba(15, 76, 69, 0.08),
+    0 8px 22px -4px rgba(9, 46, 42, 0.22),
+    0 2px 6px rgba(9, 46, 42, 0.1),
+    0 0 0 0.5px rgba(255, 255, 255, 0.55);
+  transform: translateY(-1.5px);
+}
+
+.btn-glass-cta:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.liquid-glass-mobile-menu {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.84),
+    rgba(255, 255, 255, 0.68)
+  ) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(1.9);
+  backdrop-filter: blur(26px) saturate(1.9);
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 22px 48px -14px rgba(9, 46, 42, 0.35) !important;
+}
+
+/* ---- Global Glossy 3D Liquid Glass Pill Buttons (like "Hubungi Pengurus via WhatsApp") ---- */
+.daytake-primary,
+a[class*="bg-[#0F4C45]"],
+button[class*="bg-[#0F4C45]"],
+a[class*="bg-[#092E2A]"],
+button[class*="bg-[#092E2A]"],
+a[class*="from-[#0F4C45]"],
+button[class*="from-[#0F4C45]"],
+a[class*="bg-[#D97706]"],
+button[class*="bg-[#D97706]"],
+a[class*="bg-[#F59E0B]"],
+button[class*="bg-[#F59E0B]"],
+a[class*="from-[#f29913]"],
+button[class*="from-[#f29913]"],
+a[class*="bg-[#f29913]"],
+button[class*="bg-[#f29913]"],
+a[class*="bg-amber-"],
+button[class*="bg-amber-"],
+a[class*="bg-emerald-6"],
+button[class*="bg-emerald-6"],
+a[class*="bg-emerald-5"],
+button[class*="bg-emerald-5"],
+button[type="submit"] {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 9999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.34) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 10px 22px -10px rgba(9, 46, 42, 0.62) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease !important;
+}
+
+.daytake-primary::before,
+a[class*="bg-[#0F4C45]"]::before,
+button[class*="bg-[#0F4C45]"]::before,
+a[class*="bg-[#092E2A]"]::before,
+button[class*="bg-[#092E2A]"]::before,
+a[class*="from-[#0F4C45]"]::before,
+button[class*="from-[#0F4C45]"]::before,
+a[class*="bg-[#D97706]"]::before,
+button[class*="bg-[#D97706]"]::before,
+a[class*="bg-[#F59E0B]"]::before,
+button[class*="bg-[#F59E0B]"]::before,
+a[class*="from-[#f29913]"]::before,
+button[class*="from-[#f29913]"]::before,
+a[class*="bg-[#f29913]"]::before,
+button[class*="bg-[#f29913]"]::before,
+a[class*="bg-amber-"]::before,
+button[class*="bg-amber-"]::before,
+a[class*="bg-emerald-6"]::before,
+button[class*="bg-emerald-6"]::before,
+a[class*="bg-emerald-5"]::before,
+button[class*="bg-emerald-5"]::before,
+button[type="submit"]::before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 1px;
+  height: 46%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.36),
+    rgba(255, 255, 255, 0)
+  );
+  border-radius: 9999px;
+}
+
+.daytake-primary > *,
+a[class*="bg-[#0F4C45]"] > *,
+button[class*="bg-[#0F4C45]"] > *,
+a[class*="from-[#0F4C45]"] > *,
+button[class*="from-[#0F4C45]"] > *,
+a[class*="from-[#f29913]"] > *,
+button[class*="from-[#f29913]"] > *,
+a[class*="bg-amber-"] > *,
+button[class*="bg-amber-"] > *,
+a[class*="bg-emerald-6"] > *,
+button[class*="bg-emerald-6"] > *,
+button[type="submit"] > * {
+  position: relative;
+  z-index: 1;
+}
+
+.daytake-primary:hover,
+a[class*="bg-[#0F4C45]"]:hover,
+button[class*="bg-[#0F4C45]"]:hover,
+a[class*="bg-[#092E2A]"]:hover,
+button[class*="bg-[#092E2A]"]:hover,
+a[class*="from-[#0F4C45]"]:hover,
+button[class*="from-[#0F4C45]"]:hover,
+a[class*="bg-[#D97706]"]:hover,
+button[class*="bg-[#D97706]"]:hover,
+a[class*="bg-[#F59E0B]"]:hover,
+button[class*="bg-[#F59E0B]"]:hover,
+a[class*="from-[#f29913]"]:hover,
+button[class*="from-[#f29913]"]:hover,
+a[class*="bg-[#f29913]"]:hover,
+button[class*="bg-[#f29913]"]:hover,
+a[class*="bg-amber-"]:hover,
+button[class*="bg-amber-"]:hover,
+a[class*="bg-emerald-6"]:hover,
+button[class*="bg-emerald-6"]:hover,
+a[class*="bg-emerald-5"]:hover,
+button[class*="bg-emerald-5"]:hover,
+button[type="submit"]:hover {
+  filter: brightness(1.08) saturate(1.05);
+  transform: translateY(-1.5px);
+}
+
+/* Secondary / Frosted Glass Pill Buttons */
+.daytake-secondary,
+a.rounded-xl[class*="bg-white"][class*="border"],
+button.rounded-xl[class*="bg-white"][class*="border"],
+a.rounded-lg[class*="bg-white"][class*="border"] {
+  border-radius: 9999px !important;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.88),
+    rgba(255, 255, 255, 0.62)
+  ) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  backdrop-filter: blur(14px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, 0.82) !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -1px 0 rgba(9, 46, 42, 0.06),
+    0 8px 20px -10px rgba(9, 46, 42, 0.32) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+
+.daytake-secondary:hover,
+a.rounded-xl[class*="bg-white"][class*="border"]:hover,
+button.rounded-xl[class*="bg-white"][class*="border"]:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96),
+    rgba(255, 255, 255, 0.78)
+  ) !important;
+  transform: translateY(-1.5px);
+}

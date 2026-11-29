@@ -122,11 +122,11 @@ export default function SiteNavbar({ onOpenRegister }: SiteNavbarProps) {
       }`}
     >
       <div
-        className={`pointer-events-auto mx-auto max-w-[1180px] rounded-full border transition-all duration-300 flex items-center justify-between gap-2 sm:gap-3 ${
+        className={`pointer-events-auto mx-auto max-w-[1180px] rounded-full transition-all duration-300 flex items-center justify-between gap-2 sm:gap-3 liquid-glass-wrapper ${
           scrolled
-            ? "bg-white/95 border-[#0F4C45]/18 shadow-[0_12px_36px_-6px_rgba(9,46,42,0.14)] px-3 py-1.5 sm:pl-4 sm:pr-2.5"
-            : "bg-white/92 border-[#0F4C45]/14 shadow-[0_8px_32px_-4px_rgba(9,46,42,0.10)] px-3.5 py-2 sm:pl-4 sm:pr-2.5"
-        } backdrop-blur-xl`}
+            ? "is-scrolled px-3 py-1.5 sm:pl-4 sm:pr-2.5"
+            : "px-3.5 py-2 sm:pl-4 sm:pr-2.5"
+        }`}
       >
         {/* Left: Brand Logo */}
         <Link
@@ -143,9 +143,9 @@ export default function SiteNavbar({ onOpenRegister }: SiteNavbarProps) {
           />
         </Link>
 
-        {/* Center: Sliding Magnetic Hover Pill Nav (Desktop) */}
+        {/* Center: Liquid Glass Navigation Dock (Desktop) */}
         <nav
-          className="hidden lg:flex items-center gap-0.5 relative"
+          className="hidden lg:flex items-center gap-0.5 relative liquid-glass-dock p-1 rounded-full isolate"
           aria-label="Navigasi utama"
           onMouseLeave={() => setHoveredNav(null)}
         >
@@ -168,16 +168,16 @@ export default function SiteNavbar({ onOpenRegister }: SiteNavbarProps) {
                     <Link
                       href={item.href}
                       onFocus={() => setHoveredNav(idx)}
-                      className={`relative px-3.5 py-2 rounded-full text-[0.84rem] font-bold whitespace-nowrap transition-colors inline-flex items-center gap-1 ${
+                      className={`relative px-3.5 py-1.5 rounded-full text-[0.84rem] font-bold whitespace-nowrap transition-colors inline-flex items-center gap-1 ${
                         active
-                          ? "text-[#0F4C45] bg-[#0F4C45]/[0.08]"
+                          ? "text-[#0F4C45] liquid-drop-pill"
                           : "text-[#112420]/85 hover:text-[#0F4C45]"
                       }`}
                     >
                       {hoveredNav === idx && !active && (
                         <motion.span
                           layoutId="site-nav-hover-pill"
-                          className="absolute inset-0 rounded-full bg-[#0F4C45]/[0.08]"
+                          className="absolute inset-0 rounded-full liquid-drop-pill"
                           transition={{
                             type: "spring",
                             stiffness: 400,
@@ -263,16 +263,16 @@ export default function SiteNavbar({ onOpenRegister }: SiteNavbarProps) {
                   setProgramDropdownOpen(false);
                 }}
                 onFocus={() => setHoveredNav(idx)}
-                className={`relative px-3.5 py-2 rounded-full text-[0.84rem] font-bold whitespace-nowrap transition-colors ${
+                className={`relative px-3.5 py-1.5 rounded-full text-[0.84rem] font-bold whitespace-nowrap transition-colors ${
                   active
-                    ? "text-[#0F4C45] bg-[#0F4C45]/[0.08]"
+                    ? "text-[#0F4C45] liquid-drop-pill"
                     : "text-[#112420]/85 hover:text-[#0F4C45]"
                 }`}
               >
                 {hoveredNav === idx && !active && (
                   <motion.span
                     layoutId="site-nav-hover-pill"
-                    className="absolute inset-0 rounded-full bg-[#0F4C45]/[0.08]"
+                    className="absolute inset-0 rounded-full liquid-drop-pill"
                     transition={{
                       type: "spring",
                       stiffness: 400,
@@ -292,7 +292,7 @@ export default function SiteNavbar({ onOpenRegister }: SiteNavbarProps) {
             href={`https://wa.me/${CONTACT_INFO.whatsappPrimary}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden xl:inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[0.78rem] font-bold text-[#0F4C45] bg-[#F1F7F5] border border-[#0F4C45]/12 hover:bg-[#E3EFEA] transition-all whitespace-nowrap"
+            className="hidden xl:inline-flex btn-glass-cta"
             aria-label="Konsultasi WhatsApp"
           >
             <span className="relative flex h-2 w-2" aria-hidden="true">
@@ -337,7 +337,7 @@ export default function SiteNavbar({ onOpenRegister }: SiteNavbarProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.97 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="lg:hidden pointer-events-auto mx-auto max-w-[1180px] mt-2 p-4 rounded-3xl bg-white/96 backdrop-blur-2xl border border-[#0F4C45]/14 shadow-[0_16px_40px_-8px_rgba(9,46,42,0.18)] max-h-[82vh] overflow-y-auto"
+            className="lg:hidden pointer-events-auto mx-auto max-w-[1180px] mt-2 p-4 rounded-3xl liquid-glass-mobile-menu max-h-[82vh] overflow-y-auto"
           >
             <nav className="flex flex-col gap-1" aria-label="Navigasi mobile">
               {NAV_ITEMS.map((item) => {

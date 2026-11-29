@@ -519,28 +519,39 @@ const pageStyles = `:root {
   gap: 14px;
 }
 .daytake-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
   min-height: 52px;
   padding: 13px 28px;
-  border: 0;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #e5890f 0%, #d97706 48%, #b45309 100%);
   color: #ffffff;
   font-size: 0.92rem;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(217, 119, 6, 0.28), 0 1px 2px rgba(0, 0, 0, 0.08);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 10px 22px -10px rgba(9, 46, 42, 0.62);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 .daytake-primary:hover {
-  box-shadow: 0 8px 22px rgba(217, 119, 6, 0.38);
-  transform: translateY(-2px);
+  filter: brightness(1.08) saturate(1.05);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.22),
+    0 12px 26px -8px rgba(9, 46, 42, 0.68);
+  transform: translateY(-1.5px);
 }
 .daytake-primary:active {
-  transform: translateY(0);
+  transform: translateY(0) scale(0.98);
 }
 .daytake-primary svg {
   width: 16px;
@@ -557,22 +568,29 @@ const pageStyles = `:root {
   gap: 8px;
   min-height: 52px;
   padding: 13px 26px;
-  border: 1.5px solid #cfe0db;
-  border-radius: 999px;
-  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.62));
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  backdrop-filter: blur(14px) saturate(1.6);
   color: #0f4c45;
   font-size: 0.9rem;
   font-weight: 750;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(15, 76, 69, 0.04);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -1px 0 rgba(9, 46, 42, 0.06),
+    0 8px 20px -10px rgba(9, 46, 42, 0.32);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 .daytake-secondary:hover {
-  background: #f7faf9;
-  border-color: #0f4c45;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.78));
   color: #092e2a;
   transform: translateY(-1.5px);
-  box-shadow: 0 4px 12px rgba(15, 76, 69, 0.08);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -1px 0 rgba(9, 46, 42, 0.08),
+    0 10px 24px -8px rgba(9, 46, 42, 0.38);
 }
 .daytake-secondary:active {
   transform: translateY(0);
