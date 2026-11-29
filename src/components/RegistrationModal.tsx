@@ -89,16 +89,16 @@ export default function RegistrationModal({
               type="button"
               onClick={onClose}
               aria-label="Tutup Form Pendaftaran"
-              className="absolute top-4 right-4 h-11 w-11 rounded-full bg-[#F2F6F5] text-[#0F2421] flex items-center justify-center hover:bg-[#0F4C45] hover:text-white transition-colors cursor-pointer"
+              className="absolute top-5 right-5 h-10 w-10 rounded-full bg-[#F2F6F5] text-[#0F2421] flex items-center justify-center hover:bg-[#0F4C45] hover:text-white transition-colors cursor-pointer"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
 
-            <div className="mb-6 pr-12">
+            <div className="mb-5 pr-12">
               <span className="inline-block rounded-full bg-[#0F4C45]/10 px-3 py-1 text-xs font-bold text-[#0F4C45]">
                 Pendaftaran Online
               </span>
-              <h3 className="text-2xl font-extrabold text-[#0F2421] mt-2">
+              <h3 className="text-2xl font-extrabold text-[#092E2A] mt-2">
                 Pilih Program yang Anda Minati
               </h3>
               <p className="text-xs sm:text-sm text-[#0F2421]/70 mt-1">
@@ -108,7 +108,7 @@ export default function RegistrationModal({
             </div>
 
             {/* Step 1: Program Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
               {PROGRAMS.map((prog) => {
                 const active = prog.id === selectedProgramId;
                 return (
@@ -116,21 +116,30 @@ export default function RegistrationModal({
                     type="button"
                     key={prog.id}
                     onClick={() => setSelectedProgramId(prog.id)}
-                    className={`text-left rounded-2xl p-3.5 min-h-[44px] border transition-all cursor-pointer ${
+                    className={`text-left rounded-2xl p-4 min-h-[44px] border flex flex-col justify-between transition-all cursor-pointer ${
                       active
-                        ? "border-[#0F4C45] bg-[#0F4C45]/5 ring-2 ring-[#0F4C45]/20"
-                        : "border-[#0F4C45]/12 hover:border-[#0F4C45]/35"
+                        ? "border-[#0F4C45] bg-[#F1F7F5] ring-2 ring-[#0F4C45]/18"
+                        : "border-[#0F4C45]/12 bg-white hover:border-[#0F4C45]/35 hover:bg-[#F8FAF9]"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-extrabold text-[#0F4C45]">
-                        {prog.country}
-                      </span>
-                      {active && <CheckCircle2 className="w-4 h-4 text-[#0F4C45]" />}
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0F4C45]">
+                          {prog.country}
+                        </span>
+                        {active && (
+                          <CheckCircle2 className="w-4 h-4 text-[#0F4C45] shrink-0" />
+                        )}
+                      </div>
+                      <p className="text-sm font-bold text-[#092E2A] mt-1 leading-snug">
+                        {prog.title}
+                      </p>
                     </div>
-                    <p className="text-sm font-bold text-[#0F2421] mt-1">{prog.title}</p>
-                    <p className="text-xs font-semibold text-[#D97706] mt-0.5">
-                      {prog.price} <span className="text-[#0F2421]/55 font-normal">({prog.priceNote})</span>
+                    <p className="text-xs font-bold text-[#D97706] mt-2">
+                      {prog.price}{" "}
+                      <span className="text-[#0F2421]/55 font-normal">
+                        ({prog.priceNote})
+                      </span>
                     </p>
                   </button>
                 );
