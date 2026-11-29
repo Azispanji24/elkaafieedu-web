@@ -60,7 +60,7 @@ export default function KeunggulanCards({ onOpenRegister }: KeunggulanCardsProps
   return (
     <section
       id="tentang"
-      className="py-16 sm:py-20 lg:py-24 bg-[#F8FAF9] border-y border-[#0F4C45]/10"
+      className="py-16 sm:py-20 lg:py-24 bg-[#0F4C45] text-slate-100 border-y border-white/10 antialiased"
       aria-labelledby="why-elkaafie-heading"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -69,14 +69,14 @@ export default function KeunggulanCards({ onOpenRegister }: KeunggulanCardsProps
           <div className="max-w-2xl">
             <h2
               id="why-elkaafie-heading"
-              className="text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold tracking-tight text-[#092E2A] leading-tight"
+              className="text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold tracking-tight text-white leading-tight"
             >
               Mengapa{" "}
-              <span className="font-serif italic font-normal text-[#0F4C45]">
+              <span className="font-serif italic font-normal text-emerald-200">
                 El-Kaafie Center?
               </span>
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#435B55] leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-emerald-50/85 leading-relaxed">
               Pendampingan yang terarah untuk membantu Anda mempersiapkan langkah
               menuju pendidikan di Timur Tengah.
             </p>
@@ -86,7 +86,7 @@ export default function KeunggulanCards({ onOpenRegister }: KeunggulanCardsProps
             <button
               type="button"
               onClick={() => onOpenRegister()}
-              className="self-start lg:self-auto inline-flex items-center gap-2 rounded-full border border-[#0F4C45]/20 bg-white hover:bg-[#F1F7F5] text-[#0F4C45] px-5 py-2.5 min-h-[44px] text-sm font-bold transition-colors cursor-pointer shrink-0"
+              className="self-start lg:self-auto inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 hover:bg-white/18 text-white px-5 py-2.5 min-h-[44px] text-sm font-bold transition-colors cursor-pointer shrink-0 backdrop-blur-sm"
             >
               <span>Konsultasi Jalur Studi</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -101,7 +101,7 @@ export default function KeunggulanCards({ onOpenRegister }: KeunggulanCardsProps
             return (
               <article
                 key={item.number}
-                className="editorial-shimmer-card group relative rounded-2xl bg-white border border-[#0F4C45]/12 p-6 sm:p-7 flex flex-col justify-between transition-[border-color,background-color,box-shadow] duration-300"
+                className="editorial-shimmer-card group relative rounded-2xl bg-white border border-white/20 p-6 sm:p-7 flex flex-col justify-between transition-[border-color,background-color,box-shadow] duration-300"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-5">
