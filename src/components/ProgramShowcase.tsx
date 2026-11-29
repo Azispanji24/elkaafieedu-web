@@ -94,23 +94,23 @@ export default function ProgramShowcase({
       id="program"
       className={
         hideHeader
-          ? "py-12 sm:py-16 bg-[#F8FAF9]"
-          : "py-20 sm:py-28 bg-[#F8FAF9] border-t border-[#0F4C45]/10"
+          ? "scroll-mt-20 py-10 sm:py-12 bg-[#F8FAF9]"
+          : "scroll-mt-20 py-14 sm:py-16 lg:py-20 bg-[#F8FAF9] border-t border-[#0F4C45]/10"
       }
       aria-labelledby={hideHeader ? undefined : "program-section-title"}
       aria-label={hideHeader ? "Pilihan Jalur Studi Timur Tengah" : undefined}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Editorial Section Header */}
+        {/* Editorial Section Header (Refined Compact Proportions) */}
         {!hideHeader && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end pb-10 sm:pb-14 border-b border-[#0F4C45]/12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-end pb-7 sm:pb-8 border-b border-[#0F4C45]/12">
             <div className="lg:col-span-7">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#D97706] mb-3">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D97706] mb-2">
                 Jalur Pembinaan Resmi
               </p>
               <h2
                 id="program-section-title"
-                className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-[#092E2A] leading-[1.12]"
+                className="text-2xl sm:text-3xl lg:text-[2.35rem] font-extrabold tracking-tight text-[#092E2A] leading-[1.14]"
               >
                 Temukan{" "}
                 <span className="font-serif italic font-normal text-[#0F4C45]">
@@ -120,10 +120,10 @@ export default function ProgramShowcase({
               </h2>
             </div>
 
-            <div className="lg:col-span-5 flex flex-col items-start lg:items-end justify-between gap-3">
-              <p className="text-sm sm:text-base text-[#0F2421]/70 leading-relaxed lg:text-right max-w-md">
-                Empat jalur pembinaan terstruktur yang disesuaikan dengan jenjang
-                pendidikan, kesiapan bahasa, dan negara tujuan studi Anda.
+            <div className="lg:col-span-5 flex flex-col items-start lg:items-end justify-between gap-2">
+              <p className="text-sm text-[#0F2421]/70 leading-relaxed lg:text-right max-w-md">
+                Empat jalur pembinaan terstruktur sesuai jenjang pendidikan,
+                kesiapan bahasa, dan negara tujuan studi Anda.
               </p>
               <Link
                 href="/program"
@@ -138,8 +138,8 @@ export default function ProgramShowcase({
 
         {/* Desktop: Asymmetric Editorial Split Selector (lg+) */}
         <div
-          className={`hidden lg:grid lg:grid-cols-12 lg:gap-12 xl:gap-16 items-start ${
-            hideHeader ? "pt-2" : "pt-10"
+          className={`hidden lg:grid lg:grid-cols-12 lg:gap-10 xl:gap-12 items-start ${
+            hideHeader ? "pt-2" : "pt-7 lg:pt-8"
           }`}
         >
           {/* Left 5-Col: Numbered Editorial Pathway Index */}
@@ -167,24 +167,22 @@ export default function ProgramShowcase({
                   tabIndex={isActive ? 0 : -1}
                   onClick={() => setActiveId(prog.id)}
                   onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                  className={`group relative w-full text-left py-6 pl-5 pr-4 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F4C45] ${
-                    isActive
-                      ? "bg-white/75"
-                      : "hover:bg-white/45"
+                  className={`group relative w-full text-left py-4 xl:py-4.5 pl-4 pr-3 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F4C45] ${
+                    isActive ? "bg-white/80" : "hover:bg-white/45"
                   }`}
                 >
                   {/* Active Left Accent Rule */}
                   <span
                     aria-hidden="true"
-                    className={`absolute left-0 top-4 bottom-4 w-[3px] rounded-full transition-colors ${
+                    className={`absolute left-0 top-3 bottom-3 w-[3px] rounded-full transition-colors ${
                       isActive
                         ? "bg-[#0F4C45]"
                         : "bg-transparent group-hover:bg-[#0F4C45]/25"
                     }`}
                   />
 
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex items-baseline gap-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-baseline gap-3.5">
                       <span
                         className={`text-xs font-extrabold tabular-nums tracking-wider transition-colors ${
                           isActive
@@ -196,7 +194,7 @@ export default function ProgramShowcase({
                       </span>
                       <div>
                         <h3
-                          className={`text-lg font-extrabold tracking-tight transition-colors ${
+                          className={`text-base xl:text-[1.06rem] font-extrabold tracking-tight transition-colors ${
                             isActive
                               ? "text-[#092E2A]"
                               : "text-[#0F2421]/70 group-hover:text-[#092E2A]"
@@ -204,7 +202,7 @@ export default function ProgramShowcase({
                         >
                           {prog.title}
                         </h3>
-                        <p className="mt-1 text-xs sm:text-[13px] text-[#0F2421]/60 leading-snug">
+                        <p className="mt-0.5 text-xs text-[#0F2421]/60 leading-snug">
                           {prog.country} · {meta.format}
                         </p>
                       </div>
@@ -224,67 +222,66 @@ export default function ProgramShowcase({
             })}
           </div>
 
-          {/* Right 7-Col: Editorial Feature Stage */}
+          {/* Right 7-Col: Balanced Information-First Feature Stage */}
           <div className="lg:col-span-7">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeProgram.id}
-                id={`pathway-panel-${activeProgram.id}`}
-                role="tabpanel"
-                aria-labelledby={`pathway-tab-${activeProgram.id}`}
-                initial={
-                  prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }
-                }
-                animate={{ opacity: 1, y: 0 }}
-                exit={
-                  prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -6 }
-                }
-                transition={{
-                  duration: prefersReducedMotion ? 0 : 0.22,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="flex flex-col"
-              >
-                {/* Clean Authentic Photography (No overlay text) */}
-                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-[#092E2A]/10">
-                  <Image
-                    src={activeProgram.image}
-                    alt={`${activeProgram.title} — El-Kaafie Center`}
-                    fill
-                    sizes="(min-width: 1024px) 58vw, 100vw"
-                    className="object-cover"
-                    priority={activeIndex === 0}
-                  />
-                </div>
+            <motion.div
+              key={activeProgram.id}
+              id={`pathway-panel-${activeProgram.id}`}
+              role="tabpanel"
+              aria-labelledby={`pathway-tab-${activeProgram.id}`}
+              initial={
+                prefersReducedMotion ? { opacity: 1 } : { opacity: 0.25, y: 4 }
+              }
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.16,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="flex flex-col"
+            >
+                {/* Top Split: Primary Program Info (Left) + Controlled Authentic Image (Right) */}
+                <div className="grid grid-cols-12 gap-6 items-start">
+                  <div className="col-span-7">
+                    <div className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0F4C45]/75">
+                      <span className="text-[#D97706]">{activeMeta.index}</span>
+                      <span aria-hidden="true">/</span>
+                      <span>{activeProgram.country}</span>
+                    </div>
 
-                {/* Primary Hierarchy: Title, Audience, Description */}
-                <div className="mt-7">
-                  <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-[#0F4C45]/75">
-                    <span className="text-[#D97706]">{activeMeta.index}</span>
-                    <span aria-hidden="true">/</span>
-                    <span>{activeProgram.country}</span>
+                    <h3 className="mt-2 text-2xl xl:text-[1.75rem] font-extrabold tracking-tight text-[#092E2A] leading-tight">
+                      {activeProgram.title}
+                    </h3>
+
+                    <p className="mt-2 text-[13px] font-semibold text-[#0F4C45] leading-snug">
+                      Cocok untuk: {activeMeta.audience}
+                    </p>
+
+                    <p className="mt-2.5 text-sm text-[#0F2421]/75 leading-relaxed">
+                      {activeProgram.description}
+                    </p>
                   </div>
 
-                  <h3 className="mt-2.5 text-2xl xl:text-3xl font-extrabold tracking-tight text-[#092E2A]">
-                    {activeProgram.title}
-                  </h3>
-
-                  <p className="mt-2 text-sm font-semibold text-[#0F4C45]">
-                    Cocok untuk: {activeMeta.audience}
-                  </p>
-
-                  <p className="mt-3 text-[15px] text-[#0F2421]/75 leading-relaxed max-w-2xl">
-                    {activeProgram.description}
-                  </p>
+                  <div className="col-span-5">
+                    <div className="relative aspect-[4/3] w-full max-h-[210px] overflow-hidden rounded-xl bg-[#092E2A]/10">
+                      <Image
+                        src={activeProgram.image}
+                        alt={`${activeProgram.title} — El-Kaafie Center`}
+                        fill
+                        sizes="(min-width: 1024px) 24vw, 100vw"
+                        className="object-cover"
+                        priority={activeIndex === 0}
+                      />
+                    </div>
+                  </div>
                 </div>
 
                 {/* Secondary Hierarchy: Concise 3-Column Editorial Spec Strip */}
-                <dl className="mt-7 py-5 border-y border-[#0F4C45]/12 grid grid-cols-3 gap-6">
+                <dl className="mt-5 py-4 border-y border-[#0F4C45]/12 grid grid-cols-3 gap-5">
                   <div>
                     <dt className="text-[11px] font-bold uppercase tracking-wider text-[#0F2421]/50">
                       Tujuan
                     </dt>
-                    <dd className="mt-1 text-sm font-bold text-[#092E2A]">
+                    <dd className="mt-0.5 text-sm font-bold text-[#092E2A]">
                       {activeProgram.country}
                     </dd>
                   </div>
@@ -292,7 +289,7 @@ export default function ProgramShowcase({
                     <dt className="text-[11px] font-bold uppercase tracking-wider text-[#0F2421]/50">
                       Format &amp; Durasi
                     </dt>
-                    <dd className="mt-1 text-sm font-bold text-[#092E2A]">
+                    <dd className="mt-0.5 text-sm font-bold text-[#092E2A]">
                       {activeMeta.format}
                     </dd>
                   </div>
@@ -300,7 +297,7 @@ export default function ProgramShowcase({
                     <dt className="text-[11px] font-bold uppercase tracking-wider text-[#0F2421]/50">
                       Estimasi Biaya
                     </dt>
-                    <dd className="mt-1 text-sm font-bold text-[#092E2A]">
+                    <dd className="mt-0.5 text-sm font-bold text-[#092E2A]">
                       {activeProgram.price}
                       <span className="block text-[11px] font-medium text-[#0F2421]/60">
                         {activeProgram.priceNote}
@@ -310,11 +307,11 @@ export default function ProgramShowcase({
                 </dl>
 
                 {/* Clear Action Hierarchy: 1 Primary + 1 Secondary */}
-                <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                <div className="mt-5 flex flex-wrap items-center gap-3">
                   <button
                     type="button"
                     onClick={() => onOpenRegister(activeProgram.id)}
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0F4C45] hover:bg-[#092E2A] text-white px-6 py-3 min-h-[46px] text-sm font-bold transition-all cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0F4C45] hover:bg-[#092E2A] text-white px-6 py-2.5 min-h-[44px] text-sm font-bold transition-all cursor-pointer"
                   >
                     <span>Konsultasi Program</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -322,33 +319,32 @@ export default function ProgramShowcase({
 
                   <Link
                     href={`/program/${activeProgram.slug}`}
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-white border border-[#0F4C45]/20 text-[#0F4C45] px-5 py-3 min-h-[46px] text-sm font-bold transition-all"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-white border border-[#0F4C45]/20 text-[#0F4C45] px-5 py-2.5 min-h-[44px] text-sm font-bold transition-all"
                   >
                     <span>Pelajari Detail Program</span>
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </Link>
                 </div>
               </motion.div>
-            </AnimatePresence>
           </div>
         </div>
 
-        {/* Mobile & Tablet (< lg): Editorial Accordion Disclosure */}
-        <div className="lg:hidden mt-6 divide-y divide-[#0F4C45]/12 border-b border-[#0F4C45]/12">
+        {/* Mobile & Tablet (< lg): Content-First Editorial Accordion Disclosure */}
+        <div className="lg:hidden mt-4 divide-y divide-[#0F4C45]/12 border-b border-[#0F4C45]/12">
           {PROGRAMS.map((prog, idx) => {
             const isOpen = prog.id === activeId;
             const meta = getMeta(prog, idx);
 
             return (
-              <div key={prog.id} className="py-1">
+              <div key={prog.id} className="py-0.5">
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={`mobile-pathway-${prog.id}`}
                   onClick={() => setActiveId(isOpen ? "" : prog.id)}
-                  className="w-full py-4 flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F4C45]"
+                  className="w-full py-3.5 flex items-center justify-between gap-3 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F4C45]"
                 >
-                  <div className="flex items-baseline gap-3.5 min-w-0">
+                  <div className="flex items-baseline gap-3 min-w-0">
                     <span
                       className={`text-xs font-extrabold tabular-nums shrink-0 ${
                         isOpen ? "text-[#D97706]" : "text-[#0F4C45]/50"
@@ -394,23 +390,14 @@ export default function ProgramShowcase({
                           : { opacity: 0, height: 0 }
                       }
                       transition={{
-                        duration: prefersReducedMotion ? 0 : 0.22,
+                        duration: prefersReducedMotion ? 0 : 0.2,
                         ease: [0.22, 1, 0.36, 1],
                       }}
                       className="overflow-hidden"
                     >
-                      <div className="pb-6 pt-2 space-y-4">
-                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#092E2A]/10">
-                          <Image
-                            src={prog.image}
-                            alt={`${prog.title} — El-Kaafie Center`}
-                            fill
-                            sizes="100vw"
-                            className="object-cover"
-                          />
-                        </div>
-
-                        <p className="text-xs font-semibold text-[#0F4C45]">
+                      {/* Content-First Ordering on Mobile */}
+                      <div className="pb-5 pt-1 space-y-3.5">
+                        <p className="text-xs font-semibold text-[#0F4C45] leading-snug">
                           Cocok untuk: {meta.audience}
                         </p>
 
@@ -418,7 +405,7 @@ export default function ProgramShowcase({
                           {prog.description}
                         </p>
 
-                        <dl className="py-3.5 border-y border-[#0F4C45]/12 grid grid-cols-2 gap-4">
+                        <dl className="py-3 border-y border-[#0F4C45]/12 grid grid-cols-2 gap-3.5">
                           <div>
                             <dt className="text-[10px] font-bold uppercase tracking-wider text-[#0F2421]/50">
                               Format &amp; Durasi
@@ -437,11 +424,21 @@ export default function ProgramShowcase({
                           </div>
                         </dl>
 
-                        <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+                        <div className="relative h-36 sm:h-44 w-full overflow-hidden rounded-xl bg-[#092E2A]/10">
+                          <Image
+                            src={prog.image}
+                            alt={`${prog.title} — El-Kaafie Center`}
+                            fill
+                            sizes="100vw"
+                            className="object-cover"
+                          />
+                        </div>
+
+                        <div className="flex flex-col sm:flex-row gap-2.5 pt-0.5">
                           <button
                             type="button"
                             onClick={() => onOpenRegister(prog.id)}
-                            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#0F4C45] text-white px-5 py-3 min-h-[44px] text-sm font-bold cursor-pointer"
+                            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#0F4C45] text-white px-5 py-2.5 min-h-[44px] text-sm font-bold cursor-pointer"
                           >
                             <span>Konsultasi Program</span>
                             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -449,7 +446,7 @@ export default function ProgramShowcase({
 
                           <Link
                             href={`/program/${prog.slug}`}
-                            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white border border-[#0F4C45]/20 text-[#0F4C45] px-5 py-3 min-h-[44px] text-sm font-bold"
+                            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white border border-[#0F4C45]/20 text-[#0F4C45] px-5 py-2.5 min-h-[44px] text-sm font-bold"
                           >
                             <span>Pelajari Detail Program</span>
                             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
