@@ -786,12 +786,17 @@ const pageStyles = `:root {
 .daytake-editorial {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   align-items: center; column-gap: clamp(32px, 5.5vw, 85px);
-  padding-block: 80px; margin-block: 0; position: relative;
+  padding-block: 80px; margin-block: 28px; position: relative;
+}
+.daytake-editorial::before {
+  content: ""; position: absolute; z-index: 0; top: 72px; bottom: 82px; left: 20%; right: -5%;
+  background: linear-gradient(90deg, transparent, var(--about) 45%, var(--about));
+  border-radius: 16px; pointer-events: none;
 }
 .daytake-editorial-figure { margin: 0; min-width: 0; z-index: 1; }
 .daytake-editorial-stage { position: relative; isolation: isolate; aspect-ratio: 1 / 1.12; }
 .daytake-editorial-media { position: absolute; inset: 0 auto auto 7%; width: 76%; height: 93%; transform-origin: center bottom; }
-.daytake-editorial-photo { display: block; padding: 0; border: 1px solid rgba(255, 255, 255, 0.18); width: 100%; height: 100%; border-radius: 24px; overflow: hidden; background: #143631; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35); cursor: pointer; }
+.daytake-editorial-photo { display: block; padding: 0; border: 0; width: 100%; height: 100%; border-radius: 24px; overflow: hidden; background: #143631; cursor: pointer; }
 .daytake-editorial-photo img { width: 100%; height: 100%; object-fit: cover; }
 .daytake-editorial-photo[data-full-frame="true"] img { object-fit: contain; }
 .daytake-editorial-open { position: absolute; right: -18px; top: 14px; width: 56px; height: 56px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--accent); color: var(--accent-ink); box-shadow: 0 8px 20px rgb(217 119 6 / .25); cursor: pointer; }
@@ -808,7 +813,7 @@ const pageStyles = `:root {
 .daytake-audio-meta > span:first-child { display: flex; gap: 5px; align-items: center; }
 .daytake-audio-progress { position: absolute; left: 0; bottom: 0; width: 62%; height: 3px; background: #1d7a6f; border-radius: 0 0 0 11px; }
 .daytake-editorial-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.daytake-editorial-line path { fill: none; stroke: #a7f3d0; stroke-width: .4; stroke-linecap: round; stroke-linejoin: round; }
+.daytake-editorial-line path { fill: none; stroke: var(--blue); stroke-width: .35; stroke-linecap: round; stroke-linejoin: round; }
 .daytake-editorial-card { position: absolute; z-index: 2; width: 31%; left: 67%; text-align: left; padding: 7px; border: 1px solid var(--line); border-radius: 12px; background: var(--page); color: var(--ink); box-shadow: 0 10px 26px rgb(9 46 42 / .14); cursor: pointer; font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif; }
 .daytake-editorial-question { top: 47%; }
 .daytake-editorial-result { top: 75%; left: 52%; width: 29%; }
@@ -818,21 +823,21 @@ const pageStyles = `:root {
 .daytake-mini-image { position: relative; display: block; }
 .daytake-mini-image i { position: absolute; display: grid; place-items: center; width: 23px; height: 23px; right: -8px; top: 4px; border-radius: 50%; color: #fff; background: #d97706; }
 .daytake-mini-image svg { width: 10px; height: 10px; }
-.daytake-editorial-figure figcaption { margin: 28px 7% 0; max-width: 76%; font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif; font-size: .78rem; line-height: 1.5; font-weight: 500; color: rgba(236, 253, 245, 0.82); position: relative; z-index: 4; }
+.daytake-editorial-figure figcaption { margin: 28px 7% 0; max-width: 76%; font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif; font-size: .78rem; line-height: 1.5; font-weight: 500; color: #527a71; position: relative; z-index: 4; }
 .daytake-editorial-content { position: relative; z-index: 1; }
-.daytake-editorial-content h2 { font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif; font-size: clamp(2rem, 3.5vw, 3.35rem); line-height: 1.1; letter-spacing: -0.035em; font-weight: 850; color: #ffffff; margin: 0; }
-.daytake-editorial-content h2 span { font-family: var(--font-serif), "Playfair Display", Georgia, serif; font-style: italic; font-weight: 500; color: #a7f3d0; display: inline-block; }
-.daytake-editorial-content > p { max-width: 42ch; margin: 20px 0 28px; font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif; font-size: clamp(0.95rem, 1.1vw, 1.05rem); line-height: 1.68; color: rgba(236, 253, 245, 0.9); font-weight: 500; }
+.daytake-editorial-content h2 { font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif; font-size: clamp(2rem, 3.5vw, 3.35rem); line-height: 1.1; letter-spacing: -0.035em; font-weight: 850; color: #092e2a; margin: 0; }
+.daytake-editorial-content h2 span { font-family: var(--font-serif), "Playfair Display", Georgia, serif; font-style: italic; font-weight: 500; color: #0f4c45; display: inline-block; }
+.daytake-editorial-content > p { max-width: 42ch; margin: 20px 0 28px; font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif; font-size: clamp(0.95rem, 1.1vw, 1.05rem); line-height: 1.68; color: #425e57; font-weight: 500; }
 .daytake-editorial-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-.daytake-watch { display: inline-flex; align-items: center; gap: 9px; padding: 0; border: 0; background: transparent; color: #ffffff; font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif; font-size: .86rem; font-weight: 700; min-height: 48px; cursor: pointer; transition: color 0.2s ease; }
-.daytake-watch > span { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 50%; background: rgba(255, 255, 255, 0.1); }
-.daytake-watch svg { width: 12px; height: 12px; color: #a7f3d0; }
-.daytake-watch:hover { color: #a7f3d0; }
-.daytake-trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; border-top: 1px solid rgba(255, 255, 255, 0.16); margin-top: 32px; padding-top: 20px; }
-.daytake-trust-item { display: flex; align-items: center; gap: 8px; font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif; font-size: .74rem; line-height: 1.45; color: rgba(236, 253, 245, 0.88); font-weight: 600; }
-.daytake-trust-item svg { width: 18px; height: 18px; flex: none; color: #6ee7b7; }
-.daytake-trust-item:nth-child(2) svg { color: #fbbf24; }
-.daytake-trust-item:nth-child(3) svg { color: #a7f3d0; }
+.daytake-watch { display: inline-flex; align-items: center; gap: 9px; padding: 0; border: 0; background: transparent; color: #092e2a; font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif; font-size: .86rem; font-weight: 700; min-height: 48px; cursor: pointer; }
+.daytake-watch > span { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; background: var(--page); }
+.daytake-watch svg { width: 12px; height: 12px; color: var(--blue); }
+.daytake-watch:hover { color: var(--blue); }
+.daytake-trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; border-top: 1px solid var(--line); margin-top: 32px; padding-top: 20px; }
+.daytake-trust-item { display: flex; align-items: center; gap: 8px; font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif; font-size: .74rem; line-height: 1.45; color: #425e57; font-weight: 600; }
+.daytake-trust-item svg { width: 18px; height: 18px; flex: none; color: var(--blue); }
+.daytake-trust-item:nth-child(2) svg { color: var(--accent); }
+.daytake-trust-item:nth-child(3) svg { color: #1d7a6f; }
 
 .daytake-people { padding: 36px 0 72px; text-align: center; overflow: clip; }
 .daytake-people h2 { font-size: clamp(1.9rem, 3.3vw, 3.2rem); }
@@ -1005,7 +1010,8 @@ const pageStyles = `:root {
   .daytake-play-badge { width: 29px; height: 29px; bottom: 8px; right: 8px; }
   .daytake-play-badge svg { width: 11px; height: 11px; }
   .daytake-gallery-footer { margin-top: 8px; font-size: .68rem; }
-  .daytake-editorial { grid-template-columns: 1fr; gap: 34px; padding: 48px 0; margin-block: 0; }
+  .daytake-editorial { grid-template-columns: 1fr; gap: 34px; padding: 40px 0; margin-block: 10px; }
+  .daytake-editorial::before { inset: 20% -8px 14px; background: linear-gradient(180deg, transparent, var(--about) 62%); }
   .daytake-editorial-figure { max-width: 440px; width: 100%; justify-self: center; }
   .daytake-editorial-stage { aspect-ratio: 1 / 1.12; }
   .daytake-editorial-media { width: 76%; }
@@ -1311,16 +1317,6 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [hoveredNav, setHoveredNav] = useState<number | null>(null);
-  const [editorialMousePos, setEditorialMousePos] = useState({ x: 500, y: 300 });
-  const [editorialHovered, setEditorialHovered] = useState(false);
-
-  const handleEditorialMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setEditorialMousePos({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -1963,59 +1959,10 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
 
           {/* EDITORIAL SHOWCASE JALUR STUDI */}
           <section
+            className="daytake-editorial daytake-wrap"
             id="jalur-studi"
-            className="relative overflow-hidden bg-[#0F4C45] text-slate-100 antialiased border-t border-white/10"
             aria-labelledby="daytake-editorial-title"
-            onMouseMove={handleEditorialMouseMove}
-            onMouseEnter={() => setEditorialHovered(true)}
-            onMouseLeave={() => setEditorialHovered(false)}
           >
-            {/* 1. Base Static Dot Matrix Pattern */}
-            <div
-              className="absolute inset-0 pointer-events-none opacity-25"
-              style={{
-                backgroundImage:
-                  "radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.4) 1.2px, transparent 0)",
-                backgroundSize: "28px 28px",
-              }}
-              aria-hidden="true"
-            />
-
-            {/* 2. Interactive Cursor Spotlight */}
-            <div
-              className="absolute inset-0 pointer-events-none transition-opacity duration-300"
-              style={{
-                opacity: editorialHovered ? 1 : 0.45,
-                background: `radial-gradient(550px circle at ${editorialMousePos.x}px ${editorialMousePos.y}px, rgba(255, 255, 255, 0.16) 0%, rgba(20, 95, 86, 0.2) 45%, transparent 75%)`,
-              }}
-              aria-hidden="true"
-            />
-
-            {/* 3. High-Intensity Bright Dots Layer Masked to Cursor Radius */}
-            <div
-              className="absolute inset-0 pointer-events-none transition-opacity duration-200"
-              style={{
-                opacity: editorialHovered ? 0.9 : 0,
-                backgroundImage:
-                  "radial-gradient(circle at 1px 1px, #A7F3D0 1.6px, transparent 0)",
-                backgroundSize: "28px 28px",
-                maskImage: `radial-gradient(320px circle at ${editorialMousePos.x}px ${editorialMousePos.y}px, black 0%, transparent 100%)`,
-                WebkitMaskImage: `radial-gradient(320px circle at ${editorialMousePos.x}px ${editorialMousePos.y}px, black 0%, transparent 100%)`,
-              }}
-              aria-hidden="true"
-            />
-
-            {/* 4. Ambient Radial Glows */}
-            <div
-              className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-emerald-400/15 rounded-full blur-[140px] pointer-events-none"
-              aria-hidden="true"
-            />
-            <div
-              className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#1B7065]/20 rounded-full blur-[120px] pointer-events-none"
-              aria-hidden="true"
-            />
-
-            <div className="daytake-editorial daytake-wrap relative z-10">
             <figure className="daytake-editorial-figure">
               <div className="daytake-editorial-stage">
                 <div className="daytake-editorial-media">
@@ -2229,7 +2176,6 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
                 </div>
               </div>
             </div>
-            </div>
           </section>
 
           {/* TIM PEMBINA & PENGAJAR - SHADCN TEAM-02 STYLE */}
@@ -2241,7 +2187,7 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
                 Dibimbing langsung
                 <br />
                 oleh{" "}
-                <span className="font-serif italic font-normal text-[#0F4C45]">
+                <span className="font-serif italic font-normal text-emerald-200">
                   Para Pembina.
                 </span>
               </>

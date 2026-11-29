@@ -162,14 +162,14 @@ export default function TentangKamiPage() {
                 title={
                   <>
                     Tim Pembina &amp;{" "}
-                    <span className="font-serif italic font-normal text-[#0F4C45]">
+                    <span className="font-serif italic font-normal text-emerald-200">
                       Manajemen.
                     </span>
                   </>
                 }
                 subtitle="Dibina langsung oleh alumni Timur Tengah bersama tim pengajaran dan pengembangan yang mendampingi peserta dari Indonesia hingga kampus tujuan."
                 onOpenRegister={() => onOpenRegister()}
-                className="py-0"
+                className="rounded-3xl"
               />
 
               {/* Dokumentasi Kelembagaan */}

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
 
@@ -185,9 +185,71 @@ const Team = ({
   className = "",
   onOpenRegister,
 }: TeamProps) => {
+  const [mousePos, setMousePos] = useState({ x: 500, y: 300 });
+  const [isHovered, setIsHovered] = useState(false);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setMousePos({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    });
+  };
+
   return (
-    <section id={id} className={`bg-white ${className}`}>
-      <div className="lg:py-20 sm:py-16 py-12">
+    <section
+      id={id}
+      className={`relative overflow-hidden bg-[#0F4C45] text-slate-100 antialiased ${className}`}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      {/* 1. Base Static Dot Matrix Pattern */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-25"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.4) 1.2px, transparent 0)",
+          backgroundSize: "28px 28px",
+        }}
+        aria-hidden="true"
+      />
+
+      {/* 2. Interactive Cursor Spotlight (Illuminating the Dot Grid around Cursor) */}
+      <div
+        className="absolute inset-0 pointer-events-none transition-opacity duration-300"
+        style={{
+          opacity: isHovered ? 1 : 0.45,
+          background: `radial-gradient(550px circle at ${mousePos.x}px ${mousePos.y}px, rgba(255, 255, 255, 0.16) 0%, rgba(20, 95, 86, 0.2) 45%, transparent 75%)`,
+        }}
+        aria-hidden="true"
+      />
+
+      {/* 3. High-Intensity Bright Dots Layer Masked to Cursor Radius */}
+      <div
+        className="absolute inset-0 pointer-events-none transition-opacity duration-200"
+        style={{
+          opacity: isHovered ? 0.9 : 0,
+          backgroundImage:
+            "radial-gradient(circle at 1px 1px, #A7F3D0 1.6px, transparent 0)",
+          backgroundSize: "28px 28px",
+          maskImage: `radial-gradient(320px circle at ${mousePos.x}px ${mousePos.y}px, black 0%, transparent 100%)`,
+          WebkitMaskImage: `radial-gradient(320px circle at ${mousePos.x}px ${mousePos.y}px, black 0%, transparent 100%)`,
+        }}
+        aria-hidden="true"
+      />
+
+      {/* 4. Ambient Radial Glows */}
+      <div
+        className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-emerald-400/15 rounded-full blur-[140px] pointer-events-none"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#1B7065]/20 rounded-full blur-[120px] pointer-events-none"
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 lg:py-20 sm:py-16 py-12">
         <div className="mx-auto max-w-7xl px-4 lg:px-8 xl:px-16">
           <div className="flex flex-col items-center justify-center gap-14 sm:gap-16">
             <motion.div
@@ -203,16 +265,16 @@ const Team = ({
               {badgeText ? (
                 <Badge
                   variant={"outline"}
-                  className="px-3.5 py-1 h-auto text-xs sm:text-sm font-medium border-slate-200 text-slate-700 bg-slate-50/80 rounded-full"
+                  className="px-3.5 py-1 h-auto text-xs sm:text-sm font-medium border-emerald-300/30 text-emerald-100 bg-emerald-900/40 rounded-full"
                 >
                   {badgeText}
                 </Badge>
               ) : null}
               <div className="flex flex-col items-center justify-center gap-3">
-                <h2 className="text-3xl md:text-5xl font-semibold text-slate-900 tracking-tight">
+                <h2 className="text-3xl md:text-5xl font-semibold text-white tracking-tight">
                   {title}
                 </h2>
-                <p className="text-sm sm:text-base font-normal text-slate-500 leading-relaxed max-w-xl">
+                <p className="text-sm sm:text-base font-normal text-emerald-50/90 leading-relaxed max-w-xl">
                   {subtitle}
                 </p>
               </div>
@@ -233,7 +295,7 @@ const Team = ({
                     }}
                     className="group flex flex-col items-start gap-6"
                   >
-                    <div className="relative w-full h-80 overflow-hidden bg-slate-100">
+                    <div className="relative w-full h-80 overflow-hidden bg-emerald-950/40">
                       <img
                         src={value.image}
                         alt={value.name}
@@ -259,10 +321,10 @@ const Team = ({
                       </div>
                     </div>
                     <div className="flex flex-col gap-1">
-                      <h3 className="text-xl font-medium text-slate-900">
+                      <h3 className="text-xl font-medium text-white">
                         {value.name}
                       </h3>
-                      <p className="text-sm font-normal text-slate-500">
+                      <p className="text-sm font-normal text-emerald-200/80">
                         {value.role}
                       </p>
                     </div>
