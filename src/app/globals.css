@@ -183,6 +183,31 @@ body {
 
 /* ---- Global Glossy 3D Liquid Glass Pill Buttons (like "Hubungi Pengurus via WhatsApp") ---- */
 .daytake-primary,
+a[class*="bg-[#0F4C45]"]:not(.fixed):not(.absolute),
+button[class*="bg-[#0F4C45]"]:not(.fixed):not(.absolute),
+a[class*="bg-[#092E2A]"]:not(.fixed):not(.absolute),
+button[class*="bg-[#092E2A]"]:not(.fixed):not(.absolute),
+a[class*="from-[#0F4C45]"]:not(.fixed):not(.absolute),
+button[class*="from-[#0F4C45]"]:not(.fixed):not(.absolute),
+a[class*="bg-[#D97706]"]:not(.fixed):not(.absolute),
+button[class*="bg-[#D97706]"]:not(.fixed):not(.absolute),
+a[class*="bg-[#F59E0B]"]:not(.fixed):not(.absolute),
+button[class*="bg-[#F59E0B]"]:not(.fixed):not(.absolute),
+a[class*="from-[#f29913]"]:not(.fixed):not(.absolute),
+button[class*="from-[#f29913]"]:not(.fixed):not(.absolute),
+a[class*="bg-[#f29913]"]:not(.fixed):not(.absolute),
+button[class*="bg-[#f29913]"]:not(.fixed):not(.absolute),
+a[class*="bg-amber-"]:not(.fixed):not(.absolute),
+button[class*="bg-amber-"]:not(.fixed):not(.absolute),
+a[class*="bg-emerald-6"]:not(.fixed):not(.absolute),
+button[class*="bg-emerald-6"]:not(.fixed):not(.absolute),
+a[class*="bg-emerald-5"]:not(.fixed):not(.absolute),
+button[class*="bg-emerald-5"]:not(.fixed):not(.absolute),
+button[type="submit"]:not(.fixed):not(.absolute) {
+  position: relative;
+}
+
+.daytake-primary,
 a[class*="bg-[#0F4C45]"],
 button[class*="bg-[#0F4C45]"],
 a[class*="bg-[#092E2A]"],
@@ -204,7 +229,6 @@ button[class*="bg-emerald-6"],
 a[class*="bg-emerald-5"],
 button[class*="bg-emerald-5"],
 button[type="submit"] {
-  position: relative;
   overflow: hidden;
   isolation: isolate;
   border-radius: 9999px !important;
