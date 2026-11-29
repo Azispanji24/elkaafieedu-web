@@ -945,9 +945,9 @@ const pageStyles = `:root {
   .daytake-logo img { height: 42px; }
   .daytake-nav-item { padding: 6px 12px; font-size: 0.82rem; }
   .daytake-hero { min-height: 520px; }
-  .daytake-hero h1 { font-size: 2.8rem; }
-  .daytake-hero-content { padding-bottom: 70px; max-width: 480px; }
-  .daytake-mosaic { inset: 0 0 0 48%; width: 52%; }
+  .daytake-hero h1 { font-size: 2.35rem; }
+  .daytake-hero-content { padding-bottom: 56px; max-width: 52%; }
+  .daytake-mosaic { inset: 0 0 0 56%; width: 44%; }
   .daytake-mosaic-grid { height: 680px; }
   .daytake-editorial { column-gap: 32px; }
   .daytake-editorial-content h2 { font-size: 2.2rem; }
@@ -969,34 +969,37 @@ const pageStyles = `:root {
     display: flex;
     flex-direction: column;
     min-height: 0;
-    padding-top: 86px;
-    padding-bottom: 40px;
+    padding-top: 76px;
+    padding-bottom: 24px;
     width: 100%;
     overflow: clip;
   }
+  .daytake-hero > .daytake-wrap {
+    order: 1;
+  }
   .daytake-hero-content {
-    padding: 16px 0 28px;
+    padding: 8px 0 12px;
     max-width: 100%;
   }
   .daytake-brand-intro {
     gap: 4px;
-    margin-bottom: 14px;
+    margin-bottom: 8px;
   }
   .daytake-brand-wordmark {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
   }
   .daytake-hero h1 {
-    font-size: clamp(1.95rem, 7.5vw, 2.5rem);
+    font-size: clamp(1.78rem, 7.2vw, 2.35rem);
     line-height: 1.12;
   }
   .daytake-hero h1 span {
     white-space: normal;
   }
   .daytake-hero p {
-    font-size: 0.92rem;
-    margin: 16px 0 24px;
+    font-size: 0.94rem;
+    margin: 12px 0 18px;
     max-width: 100%;
-    line-height: 1.62;
+    line-height: 1.6;
   }
   .daytake-hero-buttons {
     flex-direction: column;
@@ -1007,23 +1010,24 @@ const pageStyles = `:root {
   .daytake-primary,
   .daytake-secondary {
     width: 100%;
-    min-height: 48px;
+    min-height: 46px;
   }
   .daytake-counter {
-    margin-top: 24px;
+    margin-top: 16px;
     width: 100%;
     padding: 10px 14px;
     gap: 12px;
   }
   .daytake-counter strong {
-    font-size: 1.4rem;
+    font-size: 1.35rem;
   }
   .daytake-mosaic {
+    order: 3;
     position: relative;
     inset: auto;
-    height: 310px;
+    height: 210px;
     width: 100%;
-    margin-top: 8px;
+    margin-top: 18px;
     overflow: hidden;
   }
   .daytake-mosaic-grid { height: 580px; width: 100%; }
@@ -1032,8 +1036,9 @@ const pageStyles = `:root {
   .daytake-mosaic-fade-bottom { left: 0; height: 90px; }
   .daytake-mosaic-fade-left { display: none; }
   .daytake-hero-foot {
+    order: 2;
     position: static;
-    margin-top: 20px;
+    margin-top: 14px;
     justify-content: center;
   }
   .daytake-hero-foot-badge {

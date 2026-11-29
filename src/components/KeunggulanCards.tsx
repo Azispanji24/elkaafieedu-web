@@ -148,7 +148,7 @@ export default function KeunggulanCards({ onOpenRegister }: KeunggulanCardsProps
             <div className="relative z-10 pt-2">
               <Link
                 href="/program/persiapan-bahasa-arab"
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-2xl bg-gradient-to-r from-[#f29913] to-[#e08905] hover:from-[#e08905] hover:to-[#c77a04] text-[#031713] font-bold text-xs sm:text-sm shadow-[0_10px_25px_-5px_rgba(242,153,19,0.35)] transition duration-200 transform active:scale-[0.98]"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 min-h-[44px] rounded-2xl bg-gradient-to-r from-[#f29913] to-[#e08905] hover:from-[#e08905] hover:to-[#c77a04] text-[#031713] font-bold text-xs sm:text-sm shadow-[0_10px_25px_-5px_rgba(242,153,19,0.35)] transition duration-200 transform active:scale-[0.98]"
               >
                 <BookOpen className="w-4 h-4 stroke-[2.2]" />
                 <span>Pelajari Kurikulum</span>
@@ -211,7 +211,7 @@ export default function KeunggulanCards({ onOpenRegister }: KeunggulanCardsProps
             <div className="relative z-10 pt-2">
               <Link
                 href="/program/kuliah-al-azhar"
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-2xl bg-gradient-to-r from-[#f29913] to-[#e08905] hover:from-[#e08905] hover:to-[#c77a04] text-[#031713] font-bold text-xs sm:text-sm shadow-[0_10px_25px_-5px_rgba(242,153,19,0.35)] transition duration-200 transform active:scale-[0.98]"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 min-h-[44px] rounded-2xl bg-gradient-to-r from-[#f29913] to-[#e08905] hover:from-[#e08905] hover:to-[#c77a04] text-[#031713] font-bold text-xs sm:text-sm shadow-[0_10px_25px_-5px_rgba(242,153,19,0.35)] transition duration-200 transform active:scale-[0.98]"
               >
                 <Zap className="w-4 h-4 stroke-[2.2]" />
                 <span>Simulasi Ujian</span>
@@ -283,7 +283,7 @@ export default function KeunggulanCards({ onOpenRegister }: KeunggulanCardsProps
             <div className="relative z-10 pt-2">
               <Link
                 href="/kontak"
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-2xl bg-gradient-to-r from-[#f29913] to-[#e08905] hover:from-[#e08905] hover:to-[#c77a04] text-[#031713] font-bold text-xs sm:text-sm shadow-[0_10px_25px_-5px_rgba(242,153,19,0.35)] transition duration-200 transform active:scale-[0.98]"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 min-h-[44px] rounded-2xl bg-gradient-to-r from-[#f29913] to-[#e08905] hover:from-[#e08905] hover:to-[#c77a04] text-[#031713] font-bold text-xs sm:text-sm shadow-[0_10px_25px_-5px_rgba(242,153,19,0.35)] transition duration-200 transform active:scale-[0.98]"
               >
                 <Headphones className="w-4 h-4 stroke-[2.2]" />
                 <span>Info Asrama &amp; Visa</span>

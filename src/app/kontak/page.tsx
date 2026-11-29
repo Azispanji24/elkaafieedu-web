@@ -215,7 +215,7 @@ export default function KontakPage() {
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           placeholder="Contoh: Ahmad Fauzan"
-                          className="w-full rounded-xl border border-[#0F4C45]/20 bg-[#F8FAF9] px-4 py-3 text-sm text-[#092E2A] focus:outline-none focus:ring-2 focus:ring-[#0F4C45]"
+                          className="w-full rounded-xl border border-[#0F4C45]/20 bg-[#F8FAF9] px-4 py-3 text-base sm:text-sm text-[#092E2A] focus:outline-none focus:ring-2 focus:ring-[#0F4C45]"
                         />
                       </div>
 
@@ -234,7 +234,7 @@ export default function KontakPage() {
                             value={whatsapp}
                             onChange={(e) => setWhatsapp(e.target.value)}
                             placeholder="08xx-xxxx-xxxx"
-                            className="w-full rounded-xl border border-[#0F4C45]/20 bg-[#F8FAF9] px-4 py-3 text-sm text-[#092E2A] focus:outline-none focus:ring-2 focus:ring-[#0F4C45]"
+                            className="w-full rounded-xl border border-[#0F4C45]/20 bg-[#F8FAF9] px-4 py-3 text-base sm:text-sm text-[#092E2A] focus:outline-none focus:ring-2 focus:ring-[#0F4C45]"
                           />
                         </div>
 
@@ -249,7 +249,7 @@ export default function KontakPage() {
                             id="contact-program"
                             value={program}
                             onChange={(e) => setProgram(e.target.value)}
-                            className="w-full rounded-xl border border-[#0F4C45]/20 bg-[#F8FAF9] px-4 py-3 text-sm text-[#092E2A] focus:outline-none focus:ring-2 focus:ring-[#0F4C45]"
+                            className="w-full rounded-xl border border-[#0F4C45]/20 bg-[#F8FAF9] px-4 py-3 text-base sm:text-sm text-[#092E2A] focus:outline-none focus:ring-2 focus:ring-[#0F4C45]"
                           >
                             {PROGRAMS.map((p) => (
                               <option key={p.id} value={p.title}>
@@ -273,7 +273,7 @@ export default function KontakPage() {
                           value={message}
                           onChange={(e) => setMessage(e.target.value)}
                           placeholder="Tuliskan jenjang pendidikan saat ini atau pertanyaan seputar jadwal/persyaratan..."
-                          className="w-full rounded-xl border border-[#0F4C45]/20 bg-[#F8FAF9] px-4 py-3 text-sm text-[#092E2A] focus:outline-none focus:ring-2 focus:ring-[#0F4C45]"
+                          className="w-full rounded-xl border border-[#0F4C45]/20 bg-[#F8FAF9] px-4 py-3 text-base sm:text-sm text-[#092E2A] focus:outline-none focus:ring-2 focus:ring-[#0F4C45]"
                         />
                       </div>
 

@@ -89,9 +89,9 @@ export default function RegistrationModal({
               type="button"
               onClick={onClose}
               aria-label="Tutup Form Pendaftaran"
-              className="absolute top-5 right-5 h-10 w-10 rounded-full bg-[#F2F6F5] text-[#0F2421] flex items-center justify-center hover:bg-[#0F4C45] hover:text-white transition-colors cursor-pointer"
+              className="absolute top-4 right-4 h-11 w-11 rounded-full bg-[#F2F6F5] text-[#0F2421] flex items-center justify-center hover:bg-[#0F4C45] hover:text-white transition-colors cursor-pointer"
             >
-              <X className="w-4 h-4" />
+              <X className="w-5 h-5" />
             </button>
 
             <div className="mb-5 pr-12">
@@ -160,7 +160,7 @@ export default function RegistrationModal({
                     value={nama}
                     onChange={(e) => setNama(e.target.value)}
                     placeholder="Contoh: Ahmad Fauzan"
-                    className="w-full rounded-xl border border-[#0F4C45]/20 px-3.5 py-2.5 min-h-[44px] text-sm focus:outline-none focus:border-[#0F4C45]"
+                    className="w-full rounded-xl border border-[#0F4C45]/20 px-3.5 py-2.5 min-h-[44px] text-base sm:text-sm focus:outline-none focus:border-[#0F4C45]"
                   />
                 </div>
                 <div>
@@ -174,7 +174,7 @@ export default function RegistrationModal({
                     value={noWa}
                     onChange={(e) => setNoWa(e.target.value)}
                     placeholder="0812-xxxx-xxxx"
-                    className="w-full rounded-xl border border-[#0F4C45]/20 px-3.5 py-2.5 min-h-[44px] text-sm focus:outline-none focus:border-[#0F4C45]"
+                    className="w-full rounded-xl border border-[#0F4C45]/20 px-3.5 py-2.5 min-h-[44px] text-base sm:text-sm focus:outline-none focus:border-[#0F4C45]"
                   />
                 </div>
               </div>
@@ -190,7 +190,7 @@ export default function RegistrationModal({
                   value={asalSekolah}
                   onChange={(e) => setAsalSekolah(e.target.value)}
                   placeholder="Contoh: Pondok Pesantren ... / MAN ..."
-                  className="w-full rounded-xl border border-[#0F4C45]/20 px-3.5 py-2.5 min-h-[44px] text-sm focus:outline-none focus:border-[#0F4C45]"
+                  className="w-full rounded-xl border border-[#0F4C45]/20 px-3.5 py-2.5 min-h-[44px] text-base sm:text-sm focus:outline-none focus:border-[#0F4C45]"
                 />
               </div>
 

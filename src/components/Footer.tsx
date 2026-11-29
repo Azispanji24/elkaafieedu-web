@@ -150,7 +150,7 @@ export default function Footer({ onOpenRegister }: FooterProps) {
             </div>
           </div>
 
-          <div className="pt-6 lg:pr-56 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-emerald-200/60">
+          <div className="pt-6 pb-16 sm:pb-12 lg:pb-0 lg:pr-56 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-emerald-200/60">
             <p>© 2026 El-Kaafie Center. Seluruh hak cipta dilindungi.</p>
             <p>Konsultan Pendidikan Timur Tengah — Bandung, Jawa Barat</p>
           </div>
@@ -165,10 +165,10 @@ export default function Footer({ onOpenRegister }: FooterProps) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat WhatsApp El-Kaafie Center"
-        className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white pl-4 pr-4 py-3 shadow-[0_12px_30px_-6px_rgba(5,150,105,0.6)] hover:scale-105 transition-all"
+        className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex items-center justify-center gap-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white h-12 w-12 lg:h-auto lg:w-auto lg:px-4 lg:py-3 shadow-[0_12px_30px_-6px_rgba(5,150,105,0.6)] hover:scale-105 transition-all"
       >
-        <MessageCircle className="w-5 h-5 fill-white/15" />
-        <span className="hidden sm:inline text-xs font-bold">Butuh Bantuan? Chat Admin</span>
+        <MessageCircle className="w-5 h-5 fill-white/15 shrink-0" />
+        <span className="hidden lg:inline text-xs font-bold">Butuh Bantuan? Chat Admin</span>
       </a>
     </>
   );

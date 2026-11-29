@@ -142,7 +142,7 @@ export default function AlAzharJourney() {
                   onClick={() => setActiveStep((prev) => Math.max(1, prev - 1))}
                   disabled={activeStep === 1}
                   aria-label="Tahap Sebelumnya"
-                  className="h-9 w-9 rounded-full border border-[#0F4C45]/20 bg-white flex items-center justify-center text-[#0F4C45] disabled:opacity-35 hover:bg-[#F2F6F5] transition-colors cursor-pointer disabled:cursor-not-allowed"
+                  className="h-11 w-11 rounded-full border border-[#0F4C45]/20 bg-white flex items-center justify-center text-[#0F4C45] disabled:opacity-35 hover:bg-[#F2F6F5] transition-colors cursor-pointer disabled:cursor-not-allowed"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -151,7 +151,7 @@ export default function AlAzharJourney() {
                   onClick={() => setActiveStep((prev) => Math.min(7, prev + 1))}
                   disabled={activeStep === 7}
                   aria-label="Tahap Berikutnya"
-                  className="h-9 w-9 rounded-full bg-[#0F4C45] text-white flex items-center justify-center disabled:opacity-35 hover:bg-[#092E2A] transition-colors cursor-pointer disabled:cursor-not-allowed"
+                  className="h-11 w-11 rounded-full bg-[#0F4C45] text-white flex items-center justify-center disabled:opacity-35 hover:bg-[#092E2A] transition-colors cursor-pointer disabled:cursor-not-allowed"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>

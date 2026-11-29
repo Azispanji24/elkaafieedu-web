@@ -122,16 +122,16 @@ export default function SiteNavbar({ onOpenRegister }: SiteNavbarProps) {
       }`}
     >
       <div
-        className={`pointer-events-auto mx-auto max-w-[1180px] rounded-full transition-all duration-300 flex items-center justify-between gap-2 sm:gap-3 liquid-glass-wrapper ${
+        className={`pointer-events-auto mx-auto max-w-[1180px] rounded-full transition-all duration-300 flex items-center justify-between gap-1.5 sm:gap-3 liquid-glass-wrapper ${
           scrolled
-            ? "is-scrolled px-3 py-1.5 sm:pl-4 sm:pr-2.5"
-            : "px-3.5 py-2 sm:pl-4 sm:pr-2.5"
+            ? "is-scrolled px-2.5 py-1.5 sm:pl-4 sm:pr-2.5"
+            : "px-2.5 py-1.5 sm:px-3.5 sm:py-2 sm:pl-4 sm:pr-2.5"
         }`}
       >
         {/* Left: Brand Logo */}
         <Link
           href="/"
-          className="inline-flex items-center shrink-0 transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0F4C45] rounded-full"
+          className="inline-flex items-center shrink-0 min-h-[44px] transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0F4C45] rounded-full"
           aria-label="El-Kaafie Center Beranda"
         >
           <img
@@ -139,7 +139,7 @@ export default function SiteNavbar({ onOpenRegister }: SiteNavbarProps) {
             alt="El-Kaafie Center"
             width={220}
             height={54}
-            className="h-9 sm:h-11 lg:h-12 w-auto max-w-[200px] object-contain"
+            className="h-7 sm:h-11 lg:h-12 w-auto max-w-[118px] sm:max-w-[200px] object-contain"
           />
         </Link>
 
@@ -306,9 +306,10 @@ export default function SiteNavbar({ onOpenRegister }: SiteNavbarProps) {
           <button
             type="button"
             onClick={() => onOpenRegister()}
-            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 sm:px-5 rounded-full bg-gradient-to-br from-[#0F4C45] to-[#092E2A] hover:from-[#135D54] hover:to-[#0C3833] text-white text-[0.82rem] font-extrabold shadow-[0_4px_14px_rgba(15,76,69,0.28)] hover:shadow-[0_6px_18px_rgba(15,76,69,0.38)] hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1 sm:gap-1.5 min-h-[44px] px-3 sm:px-5 rounded-full bg-gradient-to-br from-[#0F4C45] to-[#092E2A] hover:from-[#135D54] hover:to-[#0C3833] text-white text-xs sm:text-[0.82rem] font-extrabold shadow-[0_4px_14px_rgba(15,76,69,0.28)] hover:shadow-[0_6px_18px_rgba(15,76,69,0.38)] hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap"
           >
-            <span>Daftar Sekarang</span>
+            <span className="sm:hidden">Daftar</span>
+            <span className="hidden sm:inline">Daftar Sekarang</span>
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
 

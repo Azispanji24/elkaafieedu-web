@@ -125,7 +125,6 @@ body {
 }
 
 .btn-glass-cta {
-  display: inline-flex;
   align-items: center;
   gap: 0.45rem;
   height: 38px;
