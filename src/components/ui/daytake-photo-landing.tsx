@@ -439,6 +439,31 @@ const pageStyles = `:root {
   background: var(--page);
   width: 100%;
 }
+.daytake-hero-bg-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.daytake-hero-bg-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  opacity: 0.24;
+}
+.daytake-hero-bg-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.25) 52%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+}
 .daytake-hero-content {
   position: relative;
   z-index: 20;
@@ -699,12 +724,11 @@ const pageStyles = `:root {
   position: absolute;
   top: 0;
   right: 0;
-  left: 45%;
-  height: 140px;
+  left: 0;
+  height: 90px;
   background: linear-gradient(
     to bottom,
-    #ffffff 0%,
-    rgba(255, 255, 255, 0.88) 35%,
+    rgba(255, 255, 255, 0.65) 0%,
     rgba(255, 255, 255, 0) 100%
   );
   pointer-events: none;
@@ -715,12 +739,11 @@ const pageStyles = `:root {
   position: absolute;
   bottom: 0;
   right: 0;
-  left: 45%;
-  height: 160px;
+  left: 0;
+  height: 100px;
   background: linear-gradient(
     to top,
-    #ffffff 0%,
-    rgba(255, 255, 255, 0.9) 35%,
+    rgba(255, 255, 255, 0.75) 0%,
     rgba(255, 255, 255, 0) 100%
   );
   pointer-events: none;
@@ -728,19 +751,7 @@ const pageStyles = `:root {
 }
 
 .daytake-mosaic-fade-left {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 48%;
-  width: 140px;
-  background: linear-gradient(
-    to right,
-    #ffffff 0%,
-    rgba(255, 255, 255, 0.85) 35%,
-    transparent 100%
-  );
-  pointer-events: none;
-  z-index: 15;
+  display: none;
 }
 
 .daytake-features { padding-block: clamp(54px, 6vw, 88px); }
@@ -1854,6 +1865,15 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
             ref={hero}
             aria-labelledby="daytake-title"
           >
+            {/* Full-screen Al-Azhar architectural background with subtle opacity */}
+            <div className="daytake-hero-bg-photo" aria-hidden="true">
+              <img
+                src="/images/hero/alazhar-hero-bg.webp"
+                alt=""
+                fetchPriority="high"
+              />
+            </div>
+
             <div className="daytake-mosaic" aria-hidden="true">
               <div className="daytake-mosaic-grid">
                 {mosaic.map((column, index) => (
