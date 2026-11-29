@@ -2,8 +2,9 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Star, Quote, ChevronDown, MessageCircle } from "lucide-react";
-import { TESTIMONIAL, FAQS, CONTACT_INFO } from "@/data/elkaafieData";
+import { ChevronDown, MessageCircle } from "lucide-react";
+import { FAQS, CONTACT_INFO } from "@/data/elkaafieData";
+import { StaggerTestimonials } from "@/components/ui/stagger-testimonials";
 
 export default function TestimonialFaqSection() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
@@ -11,41 +12,25 @@ export default function TestimonialFaqSection() {
   return (
     <section id="faq" className="py-20 sm:py-24 bg-white">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-16 sm:space-y-20">
-        {/* Stitch Full-Width Testimonial Spotlight Card */}
-        <div className="rounded-3xl bg-[#0F4C45] text-white p-6 sm:p-10 shadow-xl relative overflow-hidden">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-amber-400/10 blur-3xl"
-          />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-            <div className="lg:col-span-4 flex flex-col items-center lg:items-start text-center lg:text-left">
-              <div className="h-16 w-16 rounded-full bg-amber-400 text-[#092E2A] flex items-center justify-center text-xl font-extrabold mb-3 shadow-md">
-                ZP
-              </div>
-              <h3 className="text-lg font-extrabold text-white">{TESTIMONIAL.name}</h3>
-              <p className="text-xs font-bold uppercase tracking-wider text-amber-300 mt-1">
-                {TESTIMONIAL.affiliation}
-              </p>
-              <div className="flex items-center gap-1 mt-3">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                ))}
-                <span className="ml-2 text-xs font-bold text-amber-300">
-                  {TESTIMONIAL.rating.toFixed(1)}
-                </span>
-              </div>
-            </div>
-
-            <div className="lg:col-span-8 space-y-3">
-              <Quote className="w-9 h-9 text-amber-400/40" />
-              <p className="font-serif italic text-base sm:text-xl text-emerald-50/95 leading-relaxed">
-                &ldquo;{TESTIMONIAL.quote}&rdquo;
-              </p>
-              <p className="text-xs text-emerald-200/75 pt-1">
-                Testimoni Peserta Bimbingan El-Kaafie Center • Terverifikasi
-              </p>
-            </div>
+        {/* Stagger Testimonials Section (21st.dev) */}
+        <div className="space-y-8">
+          <div className="text-center max-w-2xl mx-auto">
+            <span className="inline-block rounded-full bg-[#0F4C45]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0F4C45]">
+              Testimoni Peserta &amp; Wali
+            </span>
+            <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#092E2A]">
+              Pengalaman{" "}
+              <span className="font-serif italic font-semibold text-[#0F4C45]">
+                Santri &amp; Orang Tua
+              </span>
+            </h2>
+            <p className="mt-2.5 text-sm text-[#435B55] leading-relaxed">
+              Geser atau klik kartu untuk membaca cerita peserta dan wali santri selama mengikuti
+              pembinaan di El-Kaafie Center.
+            </p>
           </div>
+
+          <StaggerTestimonials />
         </div>
 
         {/* 5:7 FAQ Header & Accordion */}

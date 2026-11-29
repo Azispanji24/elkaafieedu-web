@@ -785,10 +785,35 @@ const pageStyles = `:root {
 .daytake .daytake-feature h2 { max-width: 20ch; font-size: 1.18rem; line-height: 1.3; letter-spacing: -.025em; }
 .daytake-feature p { max-width: 34ch; font-size: .86rem; line-height: 1.7; color: var(--muted); margin: 10px 0 0; }
 
-.daytake-library { position: relative; padding: 52px 0 28px; overflow: clip; background: var(--page); }
-.daytake-library-heading { text-align: center; margin-bottom: 28px; }
+.daytake-library { position: relative; padding: 56px 0 32px; overflow: clip; background: var(--page); }
+.daytake-library-bg-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.daytake-library-bg-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  opacity: 0.24;
+}
+.daytake-library-bg-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(248, 250, 249, 0.92) 0%,
+    rgba(248, 250, 249, 0.72) 45%,
+    rgba(248, 250, 249, 0.92) 100%
+  );
+}
+.daytake-library-heading { position: relative; z-index: 1; text-align: center; margin-bottom: 28px; }
 .daytake-library-heading p { margin: 12px 0 0; font-size: .95rem; color: var(--muted); }
-.daytake-gallery { --gallery-gap: 18px; --gallery-card: clamp(190px, 20vw, 270px); padding: 20px 0; overflow: clip; }
+.daytake-gallery { position: relative; z-index: 1; --gallery-gap: 18px; --gallery-card: clamp(190px, 20vw, 270px); padding: 20px 0; overflow: clip; }
 .daytake-gallery-tilt { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; rotate: 2deg; margin-inline: -30px; }
 .daytake-gallery-lane { display: flex; overflow-x: auto; overflow-y: hidden; overflow-anchor: none; scrollbar-width: none; padding: 8px 0; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
 .daytake-gallery-lane::-webkit-scrollbar { display: none; }
@@ -807,7 +832,7 @@ const pageStyles = `:root {
 .daytake-play-badge svg { width: 13px; height: 13px; margin-left: 1px; }
 .daytake-photo-caption { position: absolute; left: 12px; bottom: 12px; max-width: 72%; color: #fff; font-size: .75rem; font-weight: 700; opacity: 0; text-shadow: 0 2px 6px rgb(0 0 0 / .75); transition: opacity .25s; text-align: left; }
 .daytake-photo:hover .daytake-photo-caption, .daytake-photo:focus-visible .daytake-photo-caption { opacity: 1; }
-.daytake-gallery-footer { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: .76rem; margin-top: 12px; }
+.daytake-gallery-footer { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: .76rem; margin-top: 12px; }
 .daytake-motion-toggle { display: inline-flex; align-items: center; gap: 7px; min-width: 64px; min-height: 44px; border: 0; background: transparent; color: var(--muted); font-size: .76rem; cursor: pointer; }
 .daytake-motion-toggle:hover { color: var(--blue); }
 .daytake-motion-toggle svg { width: 13px; height: 13px; }
@@ -2279,6 +2304,9 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
             ref={library}
             aria-labelledby="library-title"
           >
+            <div className="daytake-library-bg-photo" aria-hidden="true">
+              <img src="/images/hero/alazhar-hero-bg.webp" alt="" />
+            </div>
             <div className="daytake-library-heading daytake-wrap">
               <h2 id="library-title">
                 Dokumentasi <span>Kegiatan &amp; Kampus.</span>
