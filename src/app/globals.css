@@ -408,3 +408,54 @@ button.rounded-xl[class*="bg-white"][class*="border"]:hover {
     background-position: 50% 0%;
   }
 }
+
+/* Automatic diagonal shimmer / kilat sweep for PageHeader banners */
+@keyframes page-header-kilat {
+  0%, 15% {
+    transform: translateX(-140%) skewX(-20deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  58% {
+    transform: translateX(260%) skewX(-20deg);
+    opacity: 1;
+  }
+  65%, 100% {
+    transform: translateX(260%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.page-header-shimmer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.page-header-shimmer::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.03) 30%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(167, 243, 208, 0.08) 70%,
+    transparent 100%
+  );
+  animation: page-header-kilat 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-header-shimmer {
+    display: none;
+  }
+}

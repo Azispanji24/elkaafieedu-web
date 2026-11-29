@@ -62,6 +62,9 @@ export default function PageHeader({
         <div className="absolute inset-0 bg-gradient-to-t from-[#0F4C45]/60 via-transparent to-[#0F4C45]/30" />
       </div>
 
+      {/* Automatic diagonal shimmer / kilat sweep */}
+      <div className="page-header-shimmer" aria-hidden="true" />
+
       {/* Left content column */}
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
