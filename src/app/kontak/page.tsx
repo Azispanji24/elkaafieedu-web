@@ -45,28 +45,28 @@ export default function KontakPage() {
             imageAlt="Serambi masjid dan kampus Al-Azhar Kairo"
           />
 
-          <section className="py-12 sm:py-16 bg-[#F8FAF9]">
-            <div className="mx-auto max-w-6xl px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <section className="py-8 sm:py-16 bg-[#F8FAF9]">
+            <div className="mx-auto max-w-6xl px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
               {/* Left: Verified Contact Info */}
               <div className="lg:col-span-5 space-y-5">
-                <div className="rounded-3xl bg-white border border-[#0F4C45]/12 p-6 sm:p-8 shadow-sm space-y-6">
-                  <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#092E2A]">
+                <div className="rounded-3xl bg-white border border-[#0F4C45]/12 p-4 sm:p-8 shadow-sm space-y-5 sm:space-y-6">
+                  <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#092E2A] text-center sm:text-left">
                     Informasi Kontak <span className="font-serif italic font-semibold text-[#0F4C45]">Resmi</span>
                   </h2>
 
-                  <div className="space-y-4">
+                  <div className="space-y-3 sm:space-y-4">
                     <a
                       href={`https://wa.me/${CONTACT_INFO.whatsappPrimary}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-[#F4F8F6] hover:bg-[#EAF3F0] border border-[#0F4C45]/10 transition-colors"
+                      className="flex items-start gap-3 p-3 sm:p-3.5 rounded-2xl bg-[#F4F8F6] hover:bg-[#EAF3F0] border border-[#0F4C45]/10 transition-colors"
                     >
-                      <Phone className="w-5 h-5 text-[#0F4C45] shrink-0 mt-0.5" aria-hidden="true" />
+                      <Phone className="w-4 sm:w-5 h-4 sm:h-5 text-[#0F4C45] shrink-0 mt-0.5" aria-hidden="true" />
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-wider text-[#0F4C45]">
+                        <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0F4C45]">
                           WhatsApp Admin Utama
                         </p>
-                        <p className="text-base font-extrabold text-[#092E2A]">
+                        <p className="text-sm sm:text-base font-extrabold text-[#092E2A] mt-0.5">
                           {CONTACT_INFO.whatsappPrimaryDisplay}
                         </p>
                       </div>
@@ -76,47 +76,47 @@ export default function KontakPage() {
                       href={`https://wa.me/${CONTACT_INFO.whatsappSecondary}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-[#F4F8F6] hover:bg-[#EAF3F0] border border-[#0F4C45]/10 transition-colors"
+                      className="flex items-start gap-3 p-3 sm:p-3.5 rounded-2xl bg-[#F4F8F6] hover:bg-[#EAF3F0] border border-[#0F4C45]/10 transition-colors"
                     >
-                      <Phone className="w-5 h-5 text-[#0F4C45] shrink-0 mt-0.5" aria-hidden="true" />
+                      <Phone className="w-4 sm:w-5 h-4 sm:h-5 text-[#0F4C45] shrink-0 mt-0.5" aria-hidden="true" />
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-wider text-[#0F4C45]">
+                        <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0F4C45]">
                           WhatsApp Admin Pendamping
                         </p>
-                        <p className="text-base font-extrabold text-[#092E2A]">
+                        <p className="text-sm sm:text-base font-extrabold text-[#092E2A] mt-0.5">
                           {CONTACT_INFO.whatsappSecondaryDisplay}
                         </p>
                       </div>
                     </a>
 
-                    <div className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-[#F4F8F6] border border-[#0F4C45]/10">
-                      <Mail className="w-5 h-5 text-[#0F4C45] shrink-0 mt-0.5" aria-hidden="true" />
-                      <div className="space-y-1">
-                        <p className="text-xs font-bold uppercase tracking-wider text-[#0F4C45]">
+                    <div className="flex items-start gap-3 p-3 sm:p-3.5 rounded-2xl bg-[#F4F8F6] border border-[#0F4C45]/10">
+                      <Mail className="w-4 sm:w-5 h-4 sm:h-5 text-[#0F4C45] shrink-0 mt-0.5" aria-hidden="true" />
+                      <div className="space-y-0.5 sm:space-y-1">
+                        <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0F4C45]">
                           Email Resmi
                         </p>
                         <a
                           href={`mailto:${CONTACT_INFO.emailPrimary}`}
-                          className="block text-sm font-bold text-[#092E2A] hover:underline break-all"
+                          className="block text-xs sm:text-sm font-bold text-[#092E2A] hover:underline break-all"
                         >
                           {CONTACT_INFO.emailPrimary}
                         </a>
                         <a
                           href={`mailto:${CONTACT_INFO.emailAcademic}`}
-                          className="block text-xs font-semibold text-[#435B55] hover:underline break-all"
+                          className="block text-[11px] sm:text-xs font-semibold text-[#435B55] hover:underline break-all"
                         >
                           {CONTACT_INFO.emailAcademic}
                         </a>
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-[#F4F8F6] border border-[#0F4C45]/10">
-                      <MapPin className="w-5 h-5 text-[#0F4C45] shrink-0 mt-0.5" aria-hidden="true" />
+                    <div className="flex items-start gap-3 p-3 sm:p-3.5 rounded-2xl bg-[#F4F8F6] border border-[#0F4C45]/10">
+                      <MapPin className="w-4 sm:w-5 h-4 sm:h-5 text-[#0F4C45] shrink-0 mt-0.5" aria-hidden="true" />
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-wider text-[#0F4C45]">
+                        <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0F4C45]">
                           Alamat Kantor
                         </p>
-                        <p className="text-sm font-semibold text-[#092E2A] leading-relaxed mt-0.5">
+                        <p className="text-xs sm:text-sm font-semibold text-[#092E2A] leading-relaxed mt-0.5">
                           {CONTACT_INFO.address}
                         </p>
                       </div>
@@ -124,7 +124,7 @@ export default function KontakPage() {
                   </div>
 
                   {/* Conflict Validation Note */}
-                  <div className="rounded-xl bg-amber-50 border border-amber-200 p-3.5 flex items-start gap-2 text-xs text-amber-900 leading-relaxed">
+                  <div className="rounded-xl bg-amber-50 border border-amber-200 p-3 sm:p-3.5 flex items-start gap-2 text-xs text-amber-900 leading-relaxed">
                     <AlertCircle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
                     <span>{VALIDATION_NOTES.whatsappConflict}</span>
                   </div>
@@ -134,7 +134,7 @@ export default function KontakPage() {
                       href={`https://wa.me/${CONTACT_INFO.whatsappPrimary}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#0F4C45] hover:bg-[#092E2A] text-white px-5 py-3.5 min-h-[48px] text-sm font-bold transition-colors"
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#0F4C45] hover:bg-[#092E2A] text-white px-5 py-3 sm:py-3.5 min-h-[44px] sm:min-h-[48px] text-xs sm:text-sm font-bold transition-colors"
                     >
                       <MessageCircle className="w-4 h-4" aria-hidden="true" />
                       <span>Chat Langsung via WhatsApp</span>
@@ -142,7 +142,7 @@ export default function KontakPage() {
                     <button
                       type="button"
                       onClick={() => onOpenRegister()}
-                      className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#0F4C45]/20 bg-white hover:bg-[#F1F7F5] text-[#0F4C45] px-5 py-3 min-h-[46px] text-sm font-bold transition-colors cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#0F4C45]/20 bg-white hover:bg-[#F1F7F5] text-[#0F4C45] px-5 py-2.5 sm:py-3 min-h-[44px] sm:min-h-[46px] text-xs sm:text-sm font-bold transition-colors cursor-pointer"
                     >
                       <span>Buka Formulir Pendaftaran</span>
                       <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -153,9 +153,9 @@ export default function KontakPage() {
 
               {/* Right: Simulated Prototype Consultation Form */}
               <div className="lg:col-span-7">
-                <div className="rounded-3xl bg-white border border-[#0F4C45]/12 p-6 sm:p-8 shadow-sm space-y-6">
+                <div className="rounded-3xl bg-white border border-[#0F4C45]/12 p-4 sm:p-8 shadow-sm space-y-5 sm:space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
+                    <div className="w-full sm:w-auto text-center sm:text-left">
                       <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#092E2A]">
                         Formulir Permohonan <span className="font-serif italic font-semibold text-[#0F4C45]">Konsultasi</span>
                       </h2>

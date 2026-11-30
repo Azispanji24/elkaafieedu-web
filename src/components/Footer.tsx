@@ -15,24 +15,24 @@ export default function Footer({ onOpenRegister }: FooterProps) {
   return (
     <>
       {/* Pre-Footer Conversion Banner */}
-      <section className="py-16 bg-[#F8FAF9]">
+      <section className="py-10 sm:py-16 bg-[#F8FAF9]">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <ScrollReveal direction="up">
-            <div className="rounded-3xl bg-[#0F4C45] text-white p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-xl relative overflow-hidden">
+            <div className="rounded-3xl bg-[#0F4C45] text-white p-6 sm:p-12 flex flex-col lg:flex-row items-center lg:items-center justify-between text-center lg:text-left gap-5 sm:gap-6 shadow-xl relative overflow-hidden">
               <div className="pointer-events-none absolute -right-16 -bottom-16 h-64 w-64 rounded-full bg-amber-400/15 blur-2xl" />
               <div className="max-w-2xl relative">
-                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                <h2 className="text-xl sm:text-3xl font-extrabold tracking-tight leading-tight">
                   Mulai Rencanakan Studi ke Timur Tengah.
                 </h2>
-                <p className="mt-2 text-sm sm:text-base text-emerald-100/85">
+                <p className="mt-2 text-xs sm:text-base text-emerald-100/85 leading-relaxed">
                   Masih bingung menentukan jalur studi yang tepat? Diskusikan rencana pendidikanmu
                   bersama tim El-Kaafie Center.
                 </p>
               </div>
-              <div className="flex flex-col sm:flex-row flex-wrap gap-3 relative shrink-0 w-full lg:w-auto">
+              <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 sm:gap-3 relative shrink-0 w-full lg:w-auto">
                 <Link
                   href="/kontak"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 hover:bg-amber-300 text-[#092E2A] px-6 py-3.5 min-h-[48px] text-sm font-extrabold shadow-md transition-all text-center"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 hover:bg-amber-300 text-[#092E2A] px-5 py-3 min-h-[44px] sm:min-h-[48px] text-xs sm:text-sm font-extrabold shadow-md transition-all text-center"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Konsultasi Rencana Studi</span>
@@ -40,7 +40,7 @@ export default function Footer({ onOpenRegister }: FooterProps) {
                 <button
                   type="button"
                   onClick={() => onOpenRegister()}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white px-5 py-3.5 min-h-[48px] text-sm font-bold transition-all cursor-pointer text-center"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white px-5 py-3 min-h-[44px] sm:min-h-[48px] text-xs sm:text-sm font-bold transition-all cursor-pointer text-center"
                 >
                   <span>Daftar Program</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -52,18 +52,18 @@ export default function Footer({ onOpenRegister }: FooterProps) {
       </section>
 
       {/* Main 4-Column Footer */}
-      <footer className="bg-[#092E2A] text-white pt-16 pb-24 border-t border-emerald-900">
+      <footer className="bg-[#092E2A] text-white pt-10 sm:pt-16 pb-20 sm:pb-24 border-t border-emerald-900">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-7 sm:gap-10 pb-8 sm:pb-12 border-b border-white/10">
             {/* Brand */}
-            <div className="lg:col-span-4 space-y-4">
+            <div className="lg:col-span-4 space-y-3 sm:space-y-4">
               <Link href="/" className="inline-block transition-opacity hover:opacity-90">
                 <Image
                   src="/images/logo-elkaafie-white.png"
                   alt="El-Kaafie Center - Konsultan Pendidikan Timur Tengah"
                   width={260}
                   height={130}
-                  className="h-14 sm:h-16 w-auto object-contain"
+                  className="h-11 sm:h-16 w-auto object-contain"
                 />
               </Link>
               <p className="text-xs sm:text-sm text-emerald-100/75 leading-relaxed">
@@ -73,29 +73,29 @@ export default function Footer({ onOpenRegister }: FooterProps) {
             </div>
 
             {/* Quick Links */}
-            <div className="lg:col-span-2 space-y-3">
+            <div className="lg:col-span-2 space-y-2 sm:space-y-3">
               <p className="text-xs font-extrabold uppercase tracking-wider text-amber-300">
                 Tautan Cepat
               </p>
               <ul className="space-y-1 sm:space-y-2 text-xs sm:text-sm text-emerald-100/80">
-                <li><Link href="/" className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-white transition-colors">Beranda</Link></li>
-                <li><Link href="/program" className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-white transition-colors">Program</Link></li>
-                <li><Link href="/tentang-kami" className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-white transition-colors">Tentang Kami</Link></li>
-                <li><Link href="/galeri" className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-white transition-colors">Galeri</Link></li>
-                <li><Link href="/artikel" className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-white transition-colors">Artikel</Link></li>
-                <li><Link href="/kontak" className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-white transition-colors">Kontak</Link></li>
+                <li><Link href="/" className="inline-flex items-center py-1 sm:py-0 min-h-[32px] sm:min-h-0 hover:text-white transition-colors">Beranda</Link></li>
+                <li><Link href="/program" className="inline-flex items-center py-1 sm:py-0 min-h-[32px] sm:min-h-0 hover:text-white transition-colors">Program</Link></li>
+                <li><Link href="/tentang-kami" className="inline-flex items-center py-1 sm:py-0 min-h-[32px] sm:min-h-0 hover:text-white transition-colors">Tentang Kami</Link></li>
+                <li><Link href="/galeri" className="inline-flex items-center py-1 sm:py-0 min-h-[32px] sm:min-h-0 hover:text-white transition-colors">Galeri</Link></li>
+                <li><Link href="/artikel" className="inline-flex items-center py-1 sm:py-0 min-h-[32px] sm:min-h-0 hover:text-white transition-colors">Artikel</Link></li>
+                <li><Link href="/kontak" className="inline-flex items-center py-1 sm:py-0 min-h-[32px] sm:min-h-0 hover:text-white transition-colors">Kontak</Link></li>
               </ul>
             </div>
 
             {/* Programs */}
-            <div className="lg:col-span-3 space-y-3">
+            <div className="lg:col-span-3 space-y-2 sm:space-y-3">
               <p className="text-xs font-extrabold uppercase tracking-wider text-amber-300">
                 Program Utama
               </p>
               <ul className="space-y-1 sm:space-y-2 text-xs sm:text-sm text-emerald-100/80">
                 {PROGRAMS.map((p) => (
                   <li key={p.id}>
-                    <Link href={`/program/${p.slug}`} className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-white transition-colors">
+                    <Link href={`/program/${p.slug}`} className="inline-flex items-center py-1 sm:py-0 min-h-[32px] sm:min-h-0 hover:text-white transition-colors">
                       {p.title}
                     </Link>
                   </li>
@@ -104,17 +104,17 @@ export default function Footer({ onOpenRegister }: FooterProps) {
             </div>
 
             {/* Contact & Office */}
-            <div className="lg:col-span-3 space-y-3">
+            <div className="lg:col-span-3 space-y-2 sm:space-y-3">
               <p className="text-xs font-extrabold uppercase tracking-wider text-amber-300">
                 Kontak &amp; Kantor
               </p>
-              <ul className="space-y-3 text-xs sm:text-sm text-emerald-100/80">
+              <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm text-emerald-100/80">
                 <li>
                   <a
                     href={`https://wa.me/${CONTACT_INFO.whatsappPrimary}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 hover:text-white transition-colors"
+                    className="flex items-center gap-2 hover:text-white transition-colors py-0.5"
                   >
                     <Phone className="w-4 h-4 text-amber-300 shrink-0" />
                     <span>{CONTACT_INFO.whatsappPrimaryDisplay}</span>
@@ -125,7 +125,7 @@ export default function Footer({ onOpenRegister }: FooterProps) {
                     href={`https://wa.me/${CONTACT_INFO.whatsappSecondary}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 hover:text-white transition-colors"
+                    className="flex items-center gap-2 hover:text-white transition-colors py-0.5"
                   >
                     <Phone className="w-4 h-4 text-amber-300 shrink-0" />
                     <span>{CONTACT_INFO.whatsappSecondaryDisplay}</span>
@@ -134,21 +134,21 @@ export default function Footer({ onOpenRegister }: FooterProps) {
                 <li>
                   <a
                     href={`mailto:${CONTACT_INFO.emailPrimary}`}
-                    className="flex items-center gap-2 hover:text-white transition-colors"
+                    className="flex items-center gap-2 hover:text-white transition-colors py-0.5"
                   >
                     <Mail className="w-4 h-4 text-amber-300 shrink-0" />
                     <span>{CONTACT_INFO.emailPrimary}</span>
                   </a>
                 </li>
-                <li className="flex items-start gap-2">
+                <li className="flex items-start gap-2 pt-0.5">
                   <MapPin className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
-                  <span>{CONTACT_INFO.address}</span>
+                  <span className="leading-snug">{CONTACT_INFO.address}</span>
                 </li>
               </ul>
             </div>
           </div>
 
-          <div className="pt-6 pb-16 sm:pb-12 lg:pb-0 lg:pr-56 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-emerald-200/60">
+          <div className="pt-5 pb-20 sm:pb-12 lg:pb-0 lg:pr-56 flex flex-col sm:flex-row items-center justify-between text-center sm:text-left gap-2 sm:gap-3 text-xs text-emerald-200/60">
             <p>© 2026 El-Kaafie Center. Seluruh hak cipta dilindungi.</p>
             <p>Konsultan Pendidikan Timur Tengah — Bandung, Jawa Barat</p>
           </div>

@@ -74,25 +74,25 @@ export default function ArticlesSection() {
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <ScrollReveal direction="up">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
-            <div className="max-w-3xl">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between items-center sm:items-start text-center sm:text-left gap-4 mb-8 sm:mb-10">
+            <div className="max-w-3xl flex flex-col items-center sm:items-start">
               <span className="inline-block rounded-full bg-[#0F4C45]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0F4C45]">
                 Informasi &amp; Artikel
               </span>
-              <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F2421]">
+              <h2 className="mt-3 text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F2421] text-center sm:text-left">
                 Persiapkan Langkahmu dengan{" "}
                 <span className="font-serif italic font-semibold text-[#0F4C45]">
                   Informasi yang Tepat
                 </span>
               </h2>
-              <p className="mt-2 text-sm sm:text-base text-[#0F2421]/70">
+              <p className="mt-2 text-xs sm:text-base text-[#0F2421]/70 text-center sm:text-left">
                 Kenali proses seleksi, kehidupan akademik, dan berbagai informasi penting seputar
                 studi di Mesir dan Timur Tengah.
               </p>
             </div>
             <Link
               href="/artikel"
-              className="inline-flex items-center gap-2 rounded-full border border-[#0F4C45]/20 bg-white hover:bg-[#0F4C45] hover:text-white text-[#0F4C45] px-5 py-2.5 min-h-[44px] text-xs sm:text-sm font-bold transition-colors shrink-0 self-start sm:self-end"
+              className="inline-flex items-center gap-2 rounded-full border border-[#0F4C45]/20 bg-white hover:bg-[#0F4C45] hover:text-white text-[#0F4C45] px-5 py-2.5 min-h-[44px] text-xs sm:text-sm font-bold transition-colors shrink-0 self-center sm:self-end"
             >
               <span>Jelajahi Semua Artikel</span>
               <ArrowRight className="w-4 h-4" />

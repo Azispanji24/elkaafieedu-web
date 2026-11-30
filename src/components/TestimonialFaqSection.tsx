@@ -42,19 +42,19 @@ export default function TestimonialFaqSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* 5:7 FAQ Header & Accordion */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          <div className="lg:col-span-5 space-y-5">
+          <div className="lg:col-span-5 space-y-5 text-center lg:text-left">
             <ScrollReveal>
-              <div>
+              <div className="flex flex-col items-center lg:items-start">
                 <span className="inline-block rounded-full bg-amber-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-800">
                   Pertanyaan Umum (FAQ)
                 </span>
-                <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0F2421]">
+                <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F2421] text-center lg:text-left">
                   Pertanyaan yang Sering{" "}
                   <span className="font-serif italic font-semibold text-[#0F4C45]">
                     Diajukan Wali &amp; Santri
                   </span>
                 </h2>
-                <p className="mt-3 text-sm text-[#0F2421]/70 leading-relaxed">
+                <p className="mt-2.5 sm:mt-3 text-xs sm:text-sm text-[#0F2421]/70 leading-relaxed text-center lg:text-left">
                   Hal yang paling sering ditanyakan oleh calon mahasiswa dan orang tua sebelum
                   memutuskan bergabung.
                 </p>

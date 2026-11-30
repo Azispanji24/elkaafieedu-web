@@ -42,3 +42,8 @@ next-env.d.ts
 
 # raw archives
 *.zip
+
+# Client presentation screenshots (large files)
+docs/client-presentation/screenshots/
+docs/client-presentation/screenshots_compressed/
+

@@ -67,39 +67,53 @@ export default function PageHeader({
 
       {/* Left content column & Right-side Brand Logo */}
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 flex flex-col md:flex-row md:items-center md:justify-between gap-6 sm:gap-8">
-        <div className="max-w-2xl">
-          {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="mb-5">
-            <ol className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-white/70">
-              {breadcrumbs.map((crumb, idx) => {
-                const isLast = idx === breadcrumbs.length - 1;
-                return (
-                  <li key={crumb.label} className="inline-flex items-center gap-1.5">
-                    {idx > 0 && (
-                      <ChevronRight className="w-3.5 h-3.5 opacity-60" aria-hidden="true" />
-                    )}
-                    {crumb.href && !isLast ? (
-                      <Link
-                        href={crumb.href}
-                        className="hover:text-white transition-colors"
-                      >
-                        {crumb.label}
-                      </Link>
-                    ) : (
-                      <span className="text-emerald-200 font-bold" aria-current="page">
-                        {crumb.label}
-                      </span>
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
-          </nav>
+        <div className="max-w-2xl w-full">
+          {/* Top Row: Breadcrumb on the left, Logo on the top-right aligned with Breadcrumb (Mobile: inline, Desktop: in right column) */}
+          <div className="flex items-center justify-between gap-3 mb-5">
+            <nav aria-label="Breadcrumb">
+              <ol className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-white/70">
+                {breadcrumbs.map((crumb, idx) => {
+                  const isLast = idx === breadcrumbs.length - 1;
+                  return (
+                    <li key={crumb.label} className="inline-flex items-center gap-1.5">
+                      {idx > 0 && (
+                        <ChevronRight className="w-3.5 h-3.5 opacity-60" aria-hidden="true" />
+                      )}
+                      {crumb.href && !isLast ? (
+                        <Link
+                          href={crumb.href}
+                          className="hover:text-white transition-colors"
+                        >
+                          {crumb.label}
+                        </Link>
+                      ) : (
+                        <span className="text-emerald-200 font-bold" aria-current="page">
+                          {crumb.label}
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ol>
+            </nav>
+
+            {/* Mobile-Only Top-Right Logo: Exactly aligned horizontally with "Beranda" breadcrumb */}
+            <div className="md:hidden shrink-0 flex items-center justify-end">
+              <Image
+                src="/images/logo-elkaafie-white.png"
+                alt="Logo El-Kaafie Center"
+                width={120}
+                height={60}
+                priority
+                className="h-9 w-auto object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] filter"
+              />
+            </div>
+          </div>
 
           <span className="inline-block rounded-full bg-white/10 border border-white/15 backdrop-blur-sm px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
             {eyebrow}
           </span>
-          <h1 className="mt-3.5 text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-white leading-[1.15]">
+          <h1 className="mt-3.5 text-2xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-white leading-[1.15]">
             {title}{" "}
             {titleAccent && (
               <span className="font-serif italic font-semibold text-emerald-200">{titleAccent}</span>
@@ -110,8 +124,8 @@ export default function PageHeader({
           </p>
         </div>
 
-        {/* El-Kaafie Brand Logo Putih (Besar, Tanpa background, dengan black drop-shadow) */}
-        <div className="flex shrink-0 self-start md:self-center items-center justify-end mt-2 md:mt-0">
+        {/* Desktop-Only Brand Logo (Besar di kolom kanan, disembunyikan di mobile karena sudah di top-right) */}
+        <div className="hidden md:flex shrink-0 self-center items-center justify-end">
           <div className="relative transition-transform duration-300 hover:scale-105">
             <Image
               src="/images/logo-elkaafie-white.png"
@@ -119,7 +133,7 @@ export default function PageHeader({
               width={340}
               height={170}
               priority
-              className="h-16 sm:h-20 md:h-24 lg:h-28 xl:h-32 w-auto object-contain drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)] drop-shadow-[0_10px_28px_rgba(0,0,0,0.85)] filter"
+              className="h-20 md:h-24 lg:h-28 xl:h-32 w-auto object-contain drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)] drop-shadow-[0_10px_28px_rgba(0,0,0,0.85)] filter"
             />
           </div>
         </div>

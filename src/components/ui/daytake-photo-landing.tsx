@@ -39,6 +39,7 @@ import KeunggulanCards from "@/components/KeunggulanCards";
 import MarqueeText from "@/components/ui/marquee-text";
 import Team from "@/components/ui/team-02";
 import ScrollReveal from "@/components/ScrollReveal";
+import HeroGlossyLogo from "@/components/HeroGlossyLogo";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
 
@@ -1076,20 +1077,22 @@ const pageStyles = `:root {
   .daytake-counter strong {
     font-size: 1.35rem;
   }
-  .daytake-mosaic {
-    order: 3;
-    position: relative;
-    inset: auto;
-    height: 200px;
+  .daytake-hero-mobile-logo {
+    display: flex;
+    justify-content: center;
     width: 100%;
-    margin-top: 16px;
-    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .daytake-mosaic {
+    display: none !important;
+  }
+  .daytake-mosaic-fade-top,
+  .daytake-mosaic-fade-bottom,
+  .daytake-mosaic-fade-left {
+    display: none !important;
   }
   .daytake-mosaic-grid { height: 480px; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .daytake-mosaic-tile { aspect-ratio: .94; border-radius: 12px; }
-  .daytake-mosaic-fade-top { left: 0; height: 70px; }
-  .daytake-mosaic-fade-bottom { left: 0; height: 90px; }
-  .daytake-mosaic-fade-left { display: none; }
   .daytake-hero-marquee-wrap {
     order: 2;
     position: static;
@@ -1116,24 +1119,82 @@ const pageStyles = `:root {
   .daytake-play-badge { width: 29px; height: 29px; bottom: 8px; right: 8px; }
   .daytake-play-badge svg { width: 11px; height: 11px; }
   .daytake-gallery-footer { margin-top: 8px; font-size: .68rem; }
-  .daytake-editorial { grid-template-columns: 1fr; gap: 34px; padding: 48px 0; margin-block: 0; }
-  .daytake-editorial-figure { max-width: 440px; width: 100%; justify-self: center; }
-  .daytake-editorial-stage { aspect-ratio: 1 / 1.12; }
-  .daytake-editorial-media { width: 76%; }
-  .daytake-editorial-photo { border-radius: 20px; }
-  .daytake-editorial-open { width: 47px; height: 47px; right: -14px; }
+  .daytake-photo-caption { display: none !important; }
+  .daytake-editorial { grid-template-columns: 1fr; gap: 28px; padding: 32px 0 40px; margin-block: 0; }
+  .daytake-editorial-figure { max-width: 360px; width: 100%; justify-self: center; margin-inline: auto; }
+  .daytake-editorial-stage { aspect-ratio: 1 / 1.08; width: 100%; position: relative; }
+  .daytake-editorial-media { width: 78%; left: 10%; right: auto; top: 2%; height: 90%; }
+  .daytake-editorial-photo { border-radius: 20px; box-shadow: 0 12px 30px -6px rgba(9, 46, 42, 0.18); }
+  .daytake-editorial-open { width: 44px; height: 44px; right: -12px; top: 8px; z-index: 5; }
   .daytake-editorial-open svg { width: 18px; height: 18px; }
-  .daytake-editorial-toolbar { top: 25%; width: 44px; }
-  .daytake-editorial-toolbar :is(button,a) { width: 44px; height: 44px; }
-  .daytake-editorial-toolbar svg { width: 14px; height: 14px; }
-  .daytake-audio { padding: 8px 10px; width: 49%; }
-  .daytake-waveform { height: 24px; }
-  .daytake-waveform i { max-height: 24px; max-width: 2px; }
-  .daytake-audio-meta { font-size: .5rem; }
-  .daytake-editorial-card { padding: 5px; }
-  .daytake-editorial-card strong { font-size: .6rem; }
-  .daytake-editorial-card small { font-size: .46rem; }
-  .daytake-editorial-content { padding: 0 4px; }
+  .daytake-editorial-toolbar {
+    top: 14%;
+    left: 2px;
+    width: 38px;
+    padding: 4px 0;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 4px 16px rgba(9, 46, 42, 0.12);
+    z-index: 5;
+  }
+  .daytake-editorial-toolbar :is(button,a) { width: 38px; height: 38px; }
+  .daytake-editorial-toolbar svg { width: 13px; height: 13px; }
+  .daytake-audio {
+    position: absolute;
+    left: 4%;
+    bottom: 2%;
+    width: 48%;
+    padding: 8px 10px;
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgba(9, 46, 42, 0.16);
+    z-index: 5;
+  }
+  .daytake-waveform { height: 22px; }
+  .daytake-waveform i { max-height: 22px; max-width: 2.2px; }
+  .daytake-audio-meta { font-size: 0.54rem; font-weight: 700; margin-top: 4px; }
+  .daytake-editorial-line { display: none; }
+  .daytake-editorial-card {
+    position: absolute;
+    z-index: 4;
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgba(9, 46, 42, 0.18);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .daytake-editorial-question {
+    top: 18%;
+    right: 2px;
+    left: auto;
+    width: 38%;
+    padding: 6px;
+  }
+  .daytake-editorial-result {
+    bottom: 4%;
+    right: 2px;
+    left: auto;
+    top: auto;
+    width: 40%;
+    padding: 6px;
+  }
+  .daytake-editorial-card strong {
+    font-size: 0.68rem;
+    padding: 4px 2px 1px;
+    line-height: 1.2;
+  }
+  .daytake-editorial-card small {
+    font-size: 0.52rem;
+    padding: 1px 2px;
+  }
+  .daytake-editorial-figure figcaption {
+    margin: 16px auto 0;
+    max-width: 90%;
+    text-align: center;
+    font-size: 0.8rem;
+  }
+  .daytake-editorial-content { padding: 0 12px; }
   .daytake-editorial-content h2 { font-size: 2rem; }
   .daytake-editorial-content > p { font-size: .86rem; margin: 16px 0 22px; }
   .daytake-editorial-actions { gap: 14px; }
@@ -1997,6 +2058,11 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
 
             <div className="daytake-wrap">
               <div className="daytake-hero-content">
+                {/* Mobile-Only Liquid Glass Logo above brand intro & headline */}
+                <div className="daytake-hero-mobile-logo sm:hidden">
+                  <HeroGlossyLogo className="w-full max-w-[210px] sm:max-w-[240px] mx-auto mb-4" />
+                </div>
+
                 {/* Brand Identity Above Headline */}
                 <div className="daytake-brand-intro" aria-label="El-Kaafie Center">
                   <span className="daytake-brand-wordmark font-serif italic">El-Kaafie Center</span>
@@ -2067,7 +2133,7 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
           {/* EDITORIAL SHOWCASE JALUR STUDI */}
           <section
             id="jalur-studi"
-            className="relative overflow-hidden bg-white"
+            className="relative overflow-hidden bg-white scroll-mt-24 sm:scroll-mt-28"
             aria-labelledby="daytake-editorial-title"
           >
             {/* Full-bleed Al-Azhar courtyard background with subtle opacity */}

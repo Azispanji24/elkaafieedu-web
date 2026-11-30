@@ -134,14 +134,14 @@ export default function SelectionTimeline() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Compact Editorial Section Header */}
         <ScrollReveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-end pb-7 sm:pb-8 border-b border-[#0F4C45]/12">
-            <div className="lg:col-span-7">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-end pb-7 sm:pb-8 border-b border-[#0F4C45]/12 text-center lg:text-left">
+            <div className="lg:col-span-7 flex flex-col items-center lg:items-start">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D97706] mb-2">
                 Gambaran Proses Pendampingan
               </p>
               <h2
                 id="journey-overview-title"
-                className="text-2xl sm:text-3xl lg:text-[2.35rem] font-extrabold tracking-tight text-[#092E2A] leading-[1.14]"
+                className="text-2xl sm:text-3xl lg:text-[2.35rem] font-extrabold tracking-tight text-[#092E2A] leading-[1.14] text-center lg:text-left"
               >
                 Perjalanan Anda{" "}
                 <span className="font-serif italic font-normal text-[#0F4C45]">
@@ -151,8 +151,8 @@ export default function SelectionTimeline() {
               </h2>
             </div>
 
-            <div className="lg:col-span-5 flex flex-col items-start lg:items-end justify-between gap-2">
-              <p className="text-sm text-[#0F2421]/70 leading-relaxed lg:text-right max-w-md">
+            <div className="lg:col-span-5 flex flex-col items-center lg:items-end justify-between gap-2">
+              <p className="text-xs sm:text-sm text-[#0F2421]/70 leading-relaxed text-center lg:text-right max-w-md">
                 Setiap perjalanan memiliki tujuan yang berbeda. Kami membantu Anda
                 mengenali pilihan studi, mempersiapkan kebutuhan, dan menjalani
                 proses sesuai jalur yang Anda pilih.

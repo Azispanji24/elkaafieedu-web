@@ -116,18 +116,18 @@ export default function KeunggulanCards({ onOpenRegister }: KeunggulanCardsProps
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <ScrollReveal>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10 sm:mb-12">
-            <div className="max-w-2xl">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between items-center lg:items-start text-center lg:text-left gap-4 sm:gap-5 mb-8 sm:mb-12">
+            <div className="max-w-2xl w-full text-center lg:text-left">
               <h2
                 id="why-elkaafie-heading"
-                className="text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold tracking-tight text-[#092E2A] leading-tight"
+                className="text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold tracking-tight text-[#092E2A] leading-tight text-center lg:text-left"
               >
                 Mengapa{" "}
                 <span className="font-serif italic font-normal text-[#0F4C45]">
                   El-Kaafie Center?
                 </span>
               </h2>
-              <p className="mt-3 text-sm sm:text-base text-[#435B55] leading-relaxed">
+              <p className="mt-2.5 sm:mt-3 text-xs sm:text-base text-[#435B55] leading-relaxed text-center lg:text-left">
                 Pendampingan yang terarah untuk membantu Anda mempersiapkan langkah
                 menuju pendidikan di Timur Tengah.
               </p>
@@ -137,7 +137,7 @@ export default function KeunggulanCards({ onOpenRegister }: KeunggulanCardsProps
               <button
                 type="button"
                 onClick={() => onOpenRegister()}
-                className="self-start lg:self-auto inline-flex items-center gap-2 rounded-full border border-[#0F4C45]/20 bg-white hover:bg-[#F1F7F5] text-[#0F4C45] px-5 py-2.5 min-h-[44px] text-sm font-bold transition-colors cursor-pointer shrink-0"
+                className="self-center lg:self-auto inline-flex items-center gap-2 rounded-full border border-[#0F4C45]/20 bg-white hover:bg-[#F1F7F5] text-[#0F4C45] px-5 py-2.5 min-h-[44px] text-xs sm:text-sm font-bold transition-colors cursor-pointer shrink-0"
               >
                 <span>Konsultasi Jalur Studi</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -147,34 +147,34 @@ export default function KeunggulanCards({ onOpenRegister }: KeunggulanCardsProps
         </ScrollReveal>
 
         {/* 4 Editorial Benefit Cards with Subtle Border Shimmer */}
-        <ScrollStaggerGroup className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 items-stretch">
+        <ScrollStaggerGroup className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 sm:gap-5 items-stretch">
           {BENEFITS.map((item) => {
             const Icon = item.icon;
             return (
               <ScrollStaggerItem key={item.number} className="h-full">
-                <article className="editorial-shimmer-card group relative h-full rounded-2xl bg-white border border-[#0F4C45]/12 p-6 sm:p-7 flex flex-col justify-between transition-[border-color,background-color,box-shadow] duration-300">
+                <article className="editorial-shimmer-card group relative h-full rounded-2xl bg-white border border-[#0F4C45]/12 p-4 sm:p-7 flex flex-col justify-between transition-[border-color,background-color,box-shadow] duration-300">
                   <div>
-                    <div className="flex items-center justify-between gap-3 mb-5">
+                    <div className="flex items-center justify-between gap-3 mb-2.5 sm:mb-5">
                       <span className="text-xs font-extrabold tabular-nums tracking-wider text-[#D97706]">
                         {item.number}
                       </span>
-                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F4C45]/[0.06] text-[#0F4C45] transition-colors duration-300 group-hover:bg-[#0F4C45]/10">
-                        <Icon className="w-4 h-4" aria-hidden={true} />
+                      <span className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-[#0F4C45]/[0.06] text-[#0F4C45] transition-colors duration-300 group-hover:bg-[#0F4C45]/10">
+                        <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden={true} />
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-extrabold tracking-tight text-[#092E2A] leading-snug">
+                    <h3 className="text-base sm:text-lg font-extrabold tracking-tight text-[#092E2A] leading-snug">
                       {item.title}
                     </h3>
-                    <p className="mt-2.5 text-sm text-[#435B55] leading-relaxed">
+                    <p className="mt-1.5 sm:mt-2.5 text-xs sm:text-sm text-[#435B55] leading-relaxed">
                       {item.description}
                     </p>
                   </div>
 
-                  <div className="mt-5 pt-4 border-t border-[#0F4C45]/8">
+                  <div className="mt-3.5 sm:mt-5 pt-2.5 sm:pt-4 border-t border-[#0F4C45]/8">
                     <Link
                       href={item.href}
-                      className="inline-flex items-center gap-1.5 min-h-[44px] text-xs font-bold text-[#0F4C45] hover:text-[#092E2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C45] focus-visible:ring-offset-2 rounded-md transition-colors"
+                      className="inline-flex items-center gap-1.5 min-h-[36px] sm:min-h-[44px] text-xs font-bold text-[#0F4C45] hover:text-[#092E2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C45] focus-visible:ring-offset-2 rounded-md transition-colors"
                     >
                       <span>{item.linkLabel}</span>
                       <ArrowRight

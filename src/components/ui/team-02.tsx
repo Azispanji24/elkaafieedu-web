@@ -271,17 +271,17 @@ const Team = ({
                   {badgeText}
                 </Badge>
               ) : null}
-              <div className="flex flex-col items-center justify-center gap-3">
-                <h2 className="text-3xl md:text-5xl font-semibold text-white tracking-tight">
+              <div className="flex flex-col items-center justify-center text-center gap-2.5 sm:gap-3">
+                <h2 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-white tracking-tight leading-tight text-center">
                   {title}
                 </h2>
-                <p className="text-sm sm:text-base font-normal text-emerald-50/90 leading-relaxed max-w-xl">
+                <p className="text-xs sm:text-base font-normal text-emerald-50/90 leading-relaxed max-w-xl text-center">
                   {subtitle}
                 </p>
               </div>
             </motion.div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 w-full max-w-sm sm:max-w-none mx-auto">
               {members?.map((value, index) => {
                 return (
                   <motion.div
@@ -294,16 +294,16 @@ const Team = ({
                       delay: index * 0.1,
                       ease: [0.21, 0.47, 0.32, 0.98],
                     }}
-                    className="group flex flex-col items-start gap-6"
+                    className="group flex flex-col items-center sm:items-start text-center sm:text-left gap-3.5 sm:gap-6"
                   >
-                    <div className="relative w-full h-80 overflow-hidden rounded-2xl bg-emerald-950/35 border border-white/12 flex items-center justify-center">
+                    <div className="relative w-full max-w-[220px] sm:max-w-none h-48 sm:h-80 mx-auto overflow-hidden rounded-2xl bg-emerald-950/35 border border-white/12 flex items-center justify-center">
                       <div
-                        className="flex h-28 w-28 items-center justify-center rounded-full bg-white/10 border border-white/15 text-emerald-200/70 transition-transform duration-500 group-hover:scale-105"
+                        className="flex h-20 w-20 sm:h-28 sm:w-28 items-center justify-center rounded-full bg-white/10 border border-white/15 text-emerald-200/70 transition-transform duration-500 group-hover:scale-105"
                         aria-hidden="true"
                       >
-                        <User className="h-14 w-14" strokeWidth={1.5} />
+                        <User className="h-10 w-10 sm:h-14 sm:w-14" strokeWidth={1.5} />
                       </div>
-                      <div className="absolute inset-0 bg-gray-950/40 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-end p-4 sm:p-5">
+                      <div className="absolute inset-0 bg-gray-950/40 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-end p-3 sm:p-5">
                         <div className="flex gap-2">
                           {value.socials.map((social, idx) => (
                             <a
@@ -311,7 +311,7 @@ const Team = ({
                               href={social.link}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="flex items-center justify-center min-w-[44px] min-h-[44px] bg-white text-slate-900 p-2.5 rounded-full hover:bg-slate-100 hover:scale-105 active:scale-95 transition-all duration-200 shadow-md"
+                              className="flex items-center justify-center min-w-[36px] min-h-[36px] sm:min-w-[44px] sm:min-h-[44px] bg-white text-slate-900 p-2 sm:p-2.5 rounded-full hover:bg-slate-100 hover:scale-105 active:scale-95 transition-all duration-200 shadow-md"
                               aria-label={`Tautan media sosial ${value.name}`}
                             >
                               {social.icon}
@@ -320,11 +320,11 @@ const Team = ({
                         </div>
                       </div>
                     </div>
-                    <div className="flex flex-col gap-1">
-                      <h3 className="text-xl font-medium text-white">
+                    <div className="flex flex-col items-center sm:items-start gap-1">
+                      <h3 className="text-base sm:text-xl font-bold text-white">
                         {value.name}
                       </h3>
-                      <p className="text-sm font-normal text-emerald-200/80">
+                      <p className="text-xs sm:text-sm font-medium text-emerald-200/80">
                         {value.role}
                       </p>
                     </div>
