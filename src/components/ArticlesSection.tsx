@@ -5,7 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Calendar, Clock, X } from "lucide-react";
-import { ARTICLES, ArticleItem } from "@/data/elkaafieData";
+import { ARTICLES, ArticleItem, WHY_ELKAAFIE_MARQUEE_ITEMS } from "@/data/elkaafieData";
+import MarqueeText from "@/components/ui/marquee-text";
+import { LazyImage } from "@/components/ui/lazy-image";
+import { ScrollReveal, ScrollStaggerGroup, ScrollStaggerItem } from "@/components/ScrollReveal";
 
 export default function ArticlesSection() {
   const [selectedArticle, setSelectedArticle] = useState<ArticleItem | null>(null);
@@ -39,7 +42,18 @@ export default function ArticlesSection() {
   }, [selectedArticle]);
 
   return (
-    <section id="artikel" className="relative overflow-hidden py-20 sm:py-24 bg-[#F8FAF9]">
+    <>
+      {/* Continuous Marquee Ticker Hijau Auto-Shimmer di Atas Informasi & Artikel */}
+      <div className="w-full relative z-20">
+        <MarqueeText
+          items={WHY_ELKAAFIE_MARQUEE_ITEMS}
+          variant="green-shimmer"
+          speedSec={34}
+          ariaLabel="Panduan dan Informasi Studi Timur Tengah"
+        />
+      </div>
+
+      <section id="artikel" className="relative overflow-hidden py-20 sm:py-24 bg-[#F8FAF9]">
       {/* Al-Azhar / Cairo Architectural Backdrop */}
       <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
         <Image
@@ -59,80 +73,91 @@ export default function ArticlesSection() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
-          <div className="max-w-3xl">
-            <span className="inline-block rounded-full bg-[#0F4C45]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0F4C45]">
-              Informasi &amp; Artikel
-            </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F2421]">
-              Persiapkan Langkahmu dengan{" "}
-              <span className="font-serif italic font-semibold text-[#0F4C45]">
-                Informasi yang Tepat
+        <ScrollReveal direction="up">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+            <div className="max-w-3xl">
+              <span className="inline-block rounded-full bg-[#0F4C45]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0F4C45]">
+                Informasi &amp; Artikel
               </span>
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-[#0F2421]/70">
-              Kenali proses seleksi, kehidupan akademik, dan berbagai informasi penting seputar
-              studi di Mesir dan Timur Tengah.
-            </p>
-          </div>
-          <Link
-            href="/artikel"
-            className="inline-flex items-center gap-2 rounded-full border border-[#0F4C45]/20 bg-white hover:bg-[#0F4C45] hover:text-white text-[#0F4C45] px-5 py-2.5 min-h-[44px] text-xs sm:text-sm font-bold transition-colors shrink-0 self-start sm:self-end"
-          >
-            <span>Jelajahi Semua Artikel</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {ARTICLES.filter((a) => a.id !== "a1").map((article) => (
-            <article
-              key={article.id}
-              className="group rounded-3xl bg-white border border-[#0F4C45]/10 overflow-hidden shadow-sm hover:shadow-lg hover:border-[#0F4C45]/25 transition-all flex flex-col"
-            >
-              <div className="relative h-44 w-full overflow-hidden bg-[#092E2A]">
-                <Image
-                  src={article.image}
-                  alt={article.title}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <span className="absolute top-3 left-3 rounded-full bg-white/90 backdrop-blur-sm px-2.5 py-1 text-[10px] font-bold text-[#0F4C45]">
-                  {article.category}
+              <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F2421]">
+                Persiapkan Langkahmu dengan{" "}
+                <span className="font-serif italic font-semibold text-[#0F4C45]">
+                  Informasi yang Tepat
                 </span>
-              </div>
+              </h2>
+              <p className="mt-2 text-sm sm:text-base text-[#0F2421]/70">
+                Kenali proses seleksi, kehidupan akademik, dan berbagai informasi penting seputar
+                studi di Mesir dan Timur Tengah.
+              </p>
+            </div>
+            <Link
+              href="/artikel"
+              className="inline-flex items-center gap-2 rounded-full border border-[#0F4C45]/20 bg-white hover:bg-[#0F4C45] hover:text-white text-[#0F4C45] px-5 py-2.5 min-h-[44px] text-xs sm:text-sm font-bold transition-colors shrink-0 self-start sm:self-end"
+            >
+              <span>Jelajahi Semua Artikel</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </ScrollReveal>
 
-              <div className="p-5 flex-1 flex flex-col justify-between">
+        {/* Dashed Accent Line (Blog Section Spec) */}
+        <div className="h-px w-full border-b border-dashed border-[#0F4C45]/20 mb-8" />
+
+        <ScrollStaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" staggerDelay={0.08}>
+          {ARTICLES.filter((a) => a.id !== "a1").map((article) => (
+            <ScrollStaggerItem key={article.id} className="h-full">
+              <article
+                className="group bg-white/95 hover:bg-white border border-[#0F4C45]/12 hover:border-[#0F4C45]/30 hover:shadow-xl hover:shadow-[#0F4C45]/10 transition-all flex flex-col justify-between rounded-2xl p-3 duration-200 h-full"
+              >
                 <div>
-                  <div className="flex items-center gap-3 text-[11px] text-[#0F2421]/55 font-medium mb-2">
-                    <span className="inline-flex items-center gap-1">
-                      <Calendar className="w-3 h-3" />
-                      {article.date}
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <Clock className="w-3 h-3" />
-                      {article.readTime}
-                    </span>
+                  <LazyImage
+                    src={article.image}
+                    fallback="/images/hero/alazhar-editorial-bg.jpg"
+                    inView={true}
+                    alt={article.title}
+                    ratio={16 / 9}
+                    className="transition-all duration-500 group-hover:scale-105"
+                  />
+
+                  <div className="space-y-2.5 px-2.5 pb-2 pt-3">
+                    <div className="text-[#435B55] flex flex-wrap items-center gap-2 text-[11px] sm:text-xs">
+                      <span className="font-bold text-[#0F4C45]">by Tim Redaksi</span>
+                      <div className="bg-[#0F4C45]/30 size-1 rounded-full" />
+                      <span>{article.date}</span>
+                      <div className="bg-[#0F4C45]/30 size-1 rounded-full" />
+                      <span>{article.readTime}</span>
+                    </div>
+
+                    <h3 className="line-clamp-2 text-base sm:text-lg font-extrabold tracking-tight text-[#092E2A] group-hover:text-[#0F4C45] transition-colors leading-snug">
+                      <Link href={`/artikel/${article.slug}`}>
+                        {article.title}
+                      </Link>
+                    </h3>
+
+                    <p className="text-[#435B55] line-clamp-3 text-xs sm:text-sm leading-relaxed">
+                      {article.excerpt}
+                    </p>
                   </div>
-                  <h3 className="text-base font-extrabold text-[#0F2421] leading-snug group-hover:text-[#0F4C45] transition-colors line-clamp-2">
-                    {article.title}
-                  </h3>
-                  <p className="text-xs text-[#0F2421]/70 mt-2 leading-relaxed line-clamp-3">
-                    {article.excerpt}
-                  </p>
                 </div>
 
-                <Link
-                  href={`/artikel/${article.slug}`}
-                  className="mt-2 inline-flex items-center gap-1.5 min-h-[44px] text-xs font-bold text-[#0F4C45] hover:text-[#D97706] transition-colors self-start"
-                >
-                  <span>Baca Selengkapnya</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </div>
-            </article>
+                <div className="px-2.5 pt-3 pb-1 flex items-center justify-between border-t border-[#0F4C45]/8 mt-2">
+                  <span className="inline-block rounded-md bg-[#0F4C45]/[0.06] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#0F4C45]">
+                    {article.category}
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={(e) => openArticle(article, e.currentTarget)}
+                    className="text-xs font-bold text-[#0F4C45] hover:text-[#D97706] transition-colors inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    <span>Baca Ringkasan</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                  </button>
+                </div>
+              </article>
+            </ScrollStaggerItem>
           ))}
-        </div>
+        </ScrollStaggerGroup>
       </div>
 
       {/* Interactive Article Reader Modal */}
@@ -193,5 +218,6 @@ export default function ArticlesSection() {
         )}
       </AnimatePresence>
     </section>
+    </>
   );
 }

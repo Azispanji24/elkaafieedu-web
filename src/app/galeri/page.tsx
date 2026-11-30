@@ -103,6 +103,21 @@ export default function GaleriPage() {
 
           <section className="py-12 sm:py-16 bg-[#F8FAF9]">
             <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-8">
+              <div className="max-w-2xl">
+                <span className="inline-block rounded-full bg-[#0F4C45]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0F4C45]">
+                  Arsip Dokumentasi
+                </span>
+                <h2 className="mt-3 text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold tracking-tight text-[#092E2A] leading-tight">
+                  Dokumentasi Autentik{" "}
+                  <span className="font-serif italic font-semibold text-[#0F4C45]">
+                    Kegiatan &amp; Kampus
+                  </span>
+                </h2>
+                <p className="mt-2 text-sm sm:text-base text-[#435B55]">
+                  Jelajahi rekam jejak bimbingan, ujian bahasa Arab, dauroh, hingga keberangkatan santri ke Timur Tengah.
+                </p>
+              </div>
+
               {/* Category Filter Bar */}
               <div
                 className="flex flex-wrap items-center gap-2"
@@ -161,6 +176,7 @@ export default function GaleriPage() {
                         src={item.image}
                         alt={item.title}
                         fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#092E2A]/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-4">
@@ -175,9 +191,9 @@ export default function GaleriPage() {
                     </button>
 
                     <div className="p-5 flex-1">
-                      <h2 className="text-base font-extrabold text-[#092E2A]">
+                      <h3 className="text-base font-extrabold tracking-tight text-[#092E2A]">
                         {item.title}
-                      </h2>
+                      </h3>
                       <p className="text-xs sm:text-sm text-[#435B55] mt-1 leading-relaxed">
                         {item.caption}
                       </p>
@@ -229,6 +245,7 @@ export default function GaleriPage() {
                     src={currentPhoto.image}
                     alt={currentPhoto.title}
                     fill
+                    sizes="(max-width: 768px) 100vw, 800px"
                     className="object-contain"
                   />
 
@@ -268,9 +285,9 @@ export default function GaleriPage() {
                     <span className="inline-block rounded-full bg-[#0F4C45]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#0F4C45]">
                       {currentPhoto.category}
                     </span>
-                    <h2 className="text-lg font-extrabold text-[#092E2A] mt-1">
+                    <h3 className="text-lg font-extrabold tracking-tight text-[#092E2A] mt-1">
                       {currentPhoto.title}
-                    </h2>
+                    </h3>
                     <p className="text-xs sm:text-sm text-[#435B55] mt-0.5">
                       {currentPhoto.caption}
                     </p>

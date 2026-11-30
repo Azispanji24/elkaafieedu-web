@@ -50,8 +50,8 @@ export default function KontakPage() {
               {/* Left: Verified Contact Info */}
               <div className="lg:col-span-5 space-y-5">
                 <div className="rounded-3xl bg-white border border-[#0F4C45]/12 p-6 sm:p-8 shadow-sm space-y-6">
-                  <h2 className="text-xl font-extrabold text-[#092E2A]">
-                    Informasi Kontak Resmi
+                  <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#092E2A]">
+                    Informasi Kontak <span className="font-serif italic font-semibold text-[#0F4C45]">Resmi</span>
                   </h2>
 
                   <div className="space-y-4">
@@ -156,8 +156,8 @@ export default function KontakPage() {
                 <div className="rounded-3xl bg-white border border-[#0F4C45]/12 p-6 sm:p-8 shadow-sm space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <h2 className="text-xl font-extrabold text-[#092E2A]">
-                        Simulasi Formulir Konsultasi
+                      <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#092E2A]">
+                        Formulir Permohonan <span className="font-serif italic font-semibold text-[#0F4C45]">Konsultasi</span>
                       </h2>
                       <p className="text-xs sm:text-sm text-[#435B55] mt-1">
                         Antarmuka formulir untuk kebutuhan review prototipe (tanpa pengiriman

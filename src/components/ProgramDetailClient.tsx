@@ -232,8 +232,8 @@ export default function ProgramDetailClient({ program }: ProgramDetailClientProp
                   </div>
 
                   <div className="rounded-3xl bg-white border border-[#0F4C45]/10 p-6 sm:p-8 shadow-sm space-y-4">
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#092E2A]">
-                      Gambaran Program
+                    <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#092E2A]">
+                      Gambaran <span className="font-serif italic font-semibold text-[#0F4C45]">Program</span>
                     </h2>
                     <p className="text-sm sm:text-base text-[#435B55] leading-relaxed">
                       {program.description}
@@ -348,8 +348,8 @@ export default function ProgramDetailClient({ program }: ProgramDetailClientProp
               {/* Keunggulan & Tahapan Jalur Studi */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 <div className="lg:col-span-5 rounded-3xl bg-white border border-[#0F4C45]/10 p-6 sm:p-8 shadow-sm">
-                  <h2 className="text-xl font-extrabold text-[#092E2A] mb-4">
-                    Keunggulan Utama
+                  <h2 className="text-xl font-extrabold tracking-tight text-[#092E2A] mb-4">
+                    Keunggulan <span className="font-serif italic font-semibold text-[#0F4C45]">Utama</span>
                   </h2>
                   <ul className="space-y-3">
                     {program.highlights.map((item, idx) => (
@@ -368,8 +368,8 @@ export default function ProgramDetailClient({ program }: ProgramDetailClientProp
                 </div>
 
                 <div className="lg:col-span-7 rounded-3xl bg-white border border-[#0F4C45]/10 p-6 sm:p-8 shadow-sm">
-                  <h2 className="text-xl font-extrabold text-[#092E2A] mb-4">
-                    Alur Persiapan &amp; Perjalanan Studi
+                  <h2 className="text-xl font-extrabold tracking-tight text-[#092E2A] mb-4">
+                    Alur Persiapan &amp; <span className="font-serif italic font-semibold text-[#0F4C45]">Perjalanan Studi</span>
                   </h2>
                   <div className="space-y-4">
                     {relevantSteps.map((st) => (
@@ -406,8 +406,8 @@ export default function ProgramDetailClient({ program }: ProgramDetailClientProp
               {relevantGallery.length > 0 && (
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-4">
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#092E2A]">
-                      Dokumentasi Terkait
+                    <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#092E2A]">
+                      Dokumentasi <span className="font-serif italic font-semibold text-[#0F4C45]">Terkait</span>
                     </h2>
                     <Link
                       href="/galeri"
@@ -448,9 +448,11 @@ export default function ProgramDetailClient({ program }: ProgramDetailClientProp
               {/* FAQ Relevan */}
               {relevantFaqs.length > 0 && (
                 <div className="rounded-3xl bg-white border border-[#0F4C45]/10 p-6 sm:p-8 shadow-sm space-y-4">
-                  <h2 className="text-xl font-extrabold text-[#092E2A] flex items-center gap-2">
+                  <h2 className="text-xl font-extrabold tracking-tight text-[#092E2A] flex items-center gap-2">
                     <HelpCircle className="w-5 h-5 text-[#0F4C45]" aria-hidden="true" />
-                    <span>Pertanyaan Umum Terkait</span>
+                    <span>
+                      Pertanyaan Umum <span className="font-serif italic font-semibold text-[#0F4C45]">Terkait</span>
+                    </span>
                   </h2>
                   <div className="divide-y divide-[#0F4C45]/10">
                     {relevantFaqs.map((faq, idx) => (

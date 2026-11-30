@@ -240,8 +240,14 @@ export const StaggerTestimonials: React.FC = () => {
 
   useEffect(() => {
     const updateSize = () => {
-      const { matches } = window.matchMedia("(min-width: 640px)");
-      setCardSize(matches ? 365 : 290);
+      const width = typeof window !== "undefined" ? window.innerWidth : 1024;
+      if (width >= 640) {
+        setCardSize(365);
+      } else if (width >= 375) {
+        setCardSize(280);
+      } else {
+        setCardSize(Math.max(240, width - 48));
+      }
     };
 
     updateSize();

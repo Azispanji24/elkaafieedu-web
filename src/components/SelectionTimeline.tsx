@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import { CONTACT_INFO } from "@/data/elkaafieData";
+import ScrollReveal from "@/components/ScrollReveal";
 
 interface GeneralStage {
   step: number;
@@ -132,31 +133,33 @@ export default function SelectionTimeline() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Compact Editorial Section Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-end pb-7 sm:pb-8 border-b border-[#0F4C45]/12">
-          <div className="lg:col-span-7">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D97706] mb-2">
-              Gambaran Proses Pendampingan
-            </p>
-            <h2
-              id="journey-overview-title"
-              className="text-2xl sm:text-3xl lg:text-[2.35rem] font-extrabold tracking-tight text-[#092E2A] leading-[1.14]"
-            >
-              Perjalanan Anda{" "}
-              <span className="font-serif italic font-normal text-[#0F4C45]">
-                Menuju Studi
-              </span>{" "}
-              di Timur Tengah
-            </h2>
-          </div>
+        <ScrollReveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-end pb-7 sm:pb-8 border-b border-[#0F4C45]/12">
+            <div className="lg:col-span-7">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D97706] mb-2">
+                Gambaran Proses Pendampingan
+              </p>
+              <h2
+                id="journey-overview-title"
+                className="text-2xl sm:text-3xl lg:text-[2.35rem] font-extrabold tracking-tight text-[#092E2A] leading-[1.14]"
+              >
+                Perjalanan Anda{" "}
+                <span className="font-serif italic font-normal text-[#0F4C45]">
+                  Menuju Studi
+                </span>{" "}
+                di Timur Tengah
+              </h2>
+            </div>
 
-          <div className="lg:col-span-5 flex flex-col items-start lg:items-end justify-between gap-2">
-            <p className="text-sm text-[#0F2421]/70 leading-relaxed lg:text-right max-w-md">
-              Setiap perjalanan memiliki tujuan yang berbeda. Kami membantu Anda
-              mengenali pilihan studi, mempersiapkan kebutuhan, dan menjalani
-              proses sesuai jalur yang Anda pilih.
-            </p>
+            <div className="lg:col-span-5 flex flex-col items-start lg:items-end justify-between gap-2">
+              <p className="text-sm text-[#0F2421]/70 leading-relaxed lg:text-right max-w-md">
+                Setiap perjalanan memiliki tujuan yang berbeda. Kami membantu Anda
+                mengenali pilihan studi, mempersiapkan kebutuhan, dan menjalani
+                proses sesuai jalur yang Anda pilih.
+              </p>
+            </div>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Desktop: Compact Editorial Split Overview (lg+) */}
         <div className="hidden lg:grid lg:grid-cols-12 lg:gap-10 xl:gap-12 pt-7 lg:pt-8 items-start">

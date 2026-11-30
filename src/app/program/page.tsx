@@ -46,7 +46,7 @@ export default function ProgramOverviewPage() {
                       className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#092E2A]"
                     >
                       Perbandingan Singkat{" "}
-                      <span className="font-serif italic font-normal text-[#0F4C45]">
+                      <span className="font-serif italic font-semibold text-[#0F4C45]">
                         Empat Jalur
                       </span>
                     </h2>

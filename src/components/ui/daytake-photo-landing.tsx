@@ -38,6 +38,7 @@ import { GALLERY_ITEMS, HERO_MARQUEE_ITEMS, PROGRAMS, TEAM_MEMBERS } from "@/dat
 import KeunggulanCards from "@/components/KeunggulanCards";
 import MarqueeText from "@/components/ui/marquee-text";
 import Team from "@/components/ui/team-02";
+import ScrollReveal from "@/components/ScrollReveal";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
 
@@ -718,6 +719,7 @@ const pageStyles = `:root {
   border: 1px solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 8px 24px -4px rgba(9, 46, 42, 0.12);
   background: var(--surface);
+  opacity: 1;
 }
 .daytake-mosaic::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 16%; backdrop-filter: blur(8px); mask-image: linear-gradient(90deg, #000, transparent); }
 
@@ -753,6 +755,44 @@ const pageStyles = `:root {
 
 .daytake-mosaic-fade-left {
   display: none;
+}
+
+.daytake-hero-floating-logo-wrap {
+  position: absolute;
+  top: 48%;
+  left: 76%;
+  transform: translate(-50%, -50%);
+  z-index: 28;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.daytake-hero-floating-logo-wrap > * {
+  pointer-events: auto;
+}
+
+@media (max-width: 1023px) {
+  .daytake-hero-floating-logo-wrap {
+    top: 46%;
+    left: 75%;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+}
+
+@media (max-width: 759px) {
+  .daytake-hero-floating-logo-wrap {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin: 14px auto 8px;
+    z-index: 25;
+    order: 2;
+    display: flex;
+    justify-content: center;
+    width: min(200px, 70vw);
+  }
 }
 
 .daytake-features { padding-block: clamp(54px, 6vw, 88px); }
@@ -794,8 +834,11 @@ const pageStyles = `:root {
     rgba(248, 250, 249, 0.78) 100%
   );
 }
-.daytake-library-heading { position: relative; z-index: 1; text-align: center; margin-bottom: 28px; }
-.daytake-library-heading p { margin: 12px 0 0; font-size: .95rem; color: var(--muted); }
+.daytake-library-heading { position: relative; z-index: 1; text-align: center; margin-bottom: 32px; }
+.daytake-library-badge { display: inline-block; border-radius: 9999px; background-color: rgba(15, 76, 69, 0.1); padding: 4px 14px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #0F4C45; }
+.daytake-library-heading h2 { font-size: clamp(1.85rem, 3.6vw, 2.5rem); font-weight: 800; letter-spacing: -0.025em; color: #092E2A; margin: 12px 0 0; }
+.daytake-library-heading h2 span { font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif; font-style: italic; font-weight: 400; color: #0F4C45; }
+.daytake-library-heading p { margin: 10px auto 0; font-size: .95rem; color: #435B55; max-width: 48ch; line-height: 1.6; }
 .daytake-gallery { position: relative; z-index: 1; --gallery-gap: 18px; --gallery-card: clamp(190px, 20vw, 270px); padding: 20px 0; overflow: clip; }
 .daytake-gallery-tilt { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; rotate: 2deg; margin-inline: -30px; }
 .daytake-gallery-lane { display: flex; overflow-x: auto; overflow-y: hidden; overflow-anchor: none; scrollbar-width: none; padding: 8px 0; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
@@ -966,13 +1009,16 @@ const pageStyles = `:root {
   .daytake-shell { padding: 0; width: 100%; overflow-x: clip; }
   .daytake { width: 100%; border-radius: 0; overflow-x: clip; }
   .daytake-wrap { width: 100%; padding-inline: 16px; }
+  @media (min-width: 390px) {
+    .daytake-wrap { padding-inline: 20px; }
+  }
   .daytake-navbar-wrap { padding: 10px 12px 0; }
   .daytake-navbar-island { padding: 6px 10px 6px 14px; }
   .daytake-logo img { height: 36px; }
   .daytake-nav-pill-group { display: none; }
   .daytake-contact-link { display: none; }
   .daytake-mobile-toggle { display: inline-flex; }
-  .daytake-nav-cta { padding: 0 15px; font-size: 0.78rem; min-height: 38px; }
+  .daytake-nav-cta { padding: 0 15px; font-size: 0.78rem; min-height: 44px; }
   .daytake-hero {
     display: flex;
     flex-direction: column;
@@ -997,8 +1043,9 @@ const pageStyles = `:root {
     font-size: 1.4rem;
   }
   .daytake-hero h1 {
-    font-size: clamp(1.78rem, 7.2vw, 2.35rem);
-    line-height: 1.12;
+    font-size: clamp(1.75rem, 7vw, 2.35rem);
+    line-height: 1.15;
+    text-wrap: balance;
   }
   .daytake-hero h1 span {
     white-space: normal;
@@ -1012,13 +1059,13 @@ const pageStyles = `:root {
   .daytake-hero-buttons {
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
+    gap: 12px;
     width: 100%;
   }
   .daytake-primary,
   .daytake-secondary {
     width: 100%;
-    min-height: 46px;
+    min-height: 48px;
   }
   .daytake-counter {
     margin-top: 16px;
@@ -1033,12 +1080,12 @@ const pageStyles = `:root {
     order: 3;
     position: relative;
     inset: auto;
-    height: 210px;
+    height: 200px;
     width: 100%;
-    margin-top: 18px;
+    margin-top: 16px;
     overflow: hidden;
   }
-  .daytake-mosaic-grid { height: 580px; width: 100%; }
+  .daytake-mosaic-grid { height: 480px; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .daytake-mosaic-tile { aspect-ratio: .94; border-radius: 12px; }
   .daytake-mosaic-fade-top { left: 0; height: 70px; }
   .daytake-mosaic-fade-bottom { left: 0; height: 90px; }
@@ -1877,12 +1924,6 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
             height={photo.height}
             loading="lazy"
           />
-          <span className="daytake-photo-badge daytake-category-badge">
-            <MapPin aria-hidden="true" />
-          </span>
-          <span className="daytake-photo-badge daytake-play-badge">
-            <ImageIcon aria-hidden="true" />
-          </span>
           <span className="daytake-photo-caption">{photo.title}</span>
         </button>
       </div>
@@ -1962,8 +2003,7 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
                 </div>
 
                 <h1 id="daytake-title">
-                  Gerbang Resmi.
-                  <br />
+                  Gerbang Resmi. <br className="hidden sm:inline" />
                   <span>Kuliah Timur Tengah.</span>
                 </h1>
                 <p>
@@ -2014,7 +2054,7 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
             <div className="daytake-hero-marquee-wrap w-full">
               <MarqueeText
                 items={HERO_MARQUEE_ITEMS}
-                variant="hero"
+                variant="green-shimmer"
                 speedSec={34}
                 ariaLabel="Jalur dan Program Studi Timur Tengah"
               />
@@ -2040,6 +2080,7 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
             </div>
 
             <div className="daytake-editorial daytake-wrap relative z-10">
+            <ScrollReveal direction="up" distance={25} className="w-full">
             <figure className="daytake-editorial-figure">
               <div className="daytake-editorial-stage">
                 <div className="daytake-editorial-media">
@@ -2198,11 +2239,12 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
                 keberangkatan ke Kairo &amp; Amman.
               </figcaption>
             </figure>
+            </ScrollReveal>
 
+            <ScrollReveal direction="up" distance={25} delay={0.12} className="w-full">
             <div className="daytake-editorial-content">
               <h2 id="daytake-editorial-title">
-                Pendampingan
-                <br />
+                Pendampingan <br className="hidden sm:inline" />
                 Terarah &amp; <span>Menyeluruh.</span>
               </h2>
               <p>
@@ -2230,29 +2272,24 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
                 <div className="daytake-trust-item">
                   <Aperture aria-hidden="true" />
                   <span>
-                    Kurikulum Standar
-                    <br />
-                    Markaz Tathwir
+                    Kurikulum Standar <span className="hidden sm:inline"><br /></span>Markaz Tathwir
                   </span>
                 </div>
                 <div className="daytake-trust-item">
                   <BadgeCheck aria-hidden="true" />
                   <span>
-                    Pembinaan Pra &amp;
-                    <br />
-                    Pasca Keberangkatan
+                    Pembinaan Pra &amp; <span className="hidden sm:inline"><br /></span>Pasca Keberangkatan
                   </span>
                 </div>
                 <div className="daytake-trust-item">
                   <MessageCircle aria-hidden="true" />
                   <span>
-                    Konsultasi Wali
-                    <br />
-                    &amp; Calon Santri
+                    Konsultasi Wali <span className="hidden sm:inline"><br /></span>&amp; Calon Santri
                   </span>
                 </div>
               </div>
             </div>
+            </ScrollReveal>
             </div>
           </section>
 
@@ -2287,15 +2324,20 @@ export function DaytakeLandingPage({ onOpenRegister, children }: DaytakeLandingP
             <div className="daytake-library-bg-photo" aria-hidden="true">
               <img src="/images/hero/alazhar-hero-bg.webp" alt="" />
             </div>
-            <div className="daytake-library-heading daytake-wrap">
-              <h2 id="library-title">
-                Dokumentasi <span>Kegiatan &amp; Kampus.</span>
-              </h2>
-              <p>
-                Suasana kelas bahasa Arab, ujian Tahdid Mustawa, dauroh, hingga
-                keberangkatan ke Timur Tengah.
-              </p>
-            </div>
+            <ScrollReveal>
+              <div className="daytake-library-heading daytake-wrap">
+                <span className="daytake-library-badge">
+                  Dokumentasi Kegiatan
+                </span>
+                <h2 id="library-title">
+                  Dokumentasi <span>Kegiatan &amp; Kampus</span>
+                </h2>
+                <p>
+                  Suasana kelas bahasa Arab, ujian Tahdid Mustawa, dauroh, hingga
+                  keberangkatan ke Timur Tengah.
+                </p>
+              </div>
+            </ScrollReveal>
             <div className="daytake-gallery" ref={gallery}>
               <div className="daytake-gallery-tilt">
                 {galleryRows.map((row, index) => (

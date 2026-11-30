@@ -6,6 +6,7 @@ import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import { PROGRAMS, type ProgramItem } from "@/data/elkaafieData";
+import ScrollReveal from "@/components/ScrollReveal";
 
 interface ProgramShowcaseProps {
   onOpenRegister: (programId?: string) => void;
@@ -103,37 +104,39 @@ export default function ProgramShowcase({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Editorial Section Header (Refined Compact Proportions) */}
         {!hideHeader && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-end pb-7 sm:pb-8 border-b border-[#0F4C45]/12">
-            <div className="lg:col-span-7">
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D97706] mb-2">
-                Jalur Pembinaan Resmi
-              </p>
-              <h2
-                id="program-section-title"
-                className="text-2xl sm:text-3xl lg:text-[2.35rem] font-extrabold tracking-tight text-[#092E2A] leading-[1.14]"
-              >
-                Temukan{" "}
-                <span className="font-serif italic font-normal text-[#0F4C45]">
-                  Jalur Studi
-                </span>{" "}
-                Timur Tengah Anda
-              </h2>
-            </div>
+          <ScrollReveal>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-end pb-7 sm:pb-8 border-b border-[#0F4C45]/12">
+              <div className="lg:col-span-7">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D97706] mb-2">
+                  Jalur Pembinaan Resmi
+                </p>
+                <h2
+                  id="program-section-title"
+                  className="text-2xl sm:text-3xl lg:text-[2.35rem] font-extrabold tracking-tight text-[#092E2A] leading-[1.14]"
+                >
+                  Temukan{" "}
+                  <span className="font-serif italic font-normal text-[#0F4C45]">
+                    Jalur Studi
+                  </span>{" "}
+                  Timur Tengah Anda
+                </h2>
+              </div>
 
-            <div className="lg:col-span-5 flex flex-col items-start lg:items-end justify-between gap-2">
-              <p className="text-sm text-[#0F2421]/70 leading-relaxed lg:text-right max-w-md">
-                Empat jalur pembinaan terstruktur sesuai jenjang pendidikan,
-                kesiapan bahasa, dan negara tujuan studi Anda.
-              </p>
-              <Link
-                href="/program"
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F4C45] hover:text-[#D97706] transition-colors underline underline-offset-4 decoration-[#0F4C45]/30 hover:decoration-[#D97706]"
-              >
-                <span>Bandingkan semua program</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
+              <div className="lg:col-span-5 flex flex-col items-start lg:items-end justify-between gap-2">
+                <p className="text-sm text-[#0F2421]/70 leading-relaxed lg:text-right max-w-md">
+                  Empat jalur pembinaan terstruktur sesuai jenjang pendidikan,
+                  kesiapan bahasa, dan negara tujuan studi Anda.
+                </p>
+                <Link
+                  href="/program"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F4C45] hover:text-[#D97706] transition-colors underline underline-offset-4 decoration-[#0F4C45]/30 hover:decoration-[#D97706]"
+                >
+                  <span>Bandingkan semua program</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
-          </div>
+          </ScrollReveal>
         )}
 
         {/* Desktop: Asymmetric Editorial Split Selector (lg+) */}

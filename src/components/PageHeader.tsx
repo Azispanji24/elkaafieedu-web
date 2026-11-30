@@ -65,8 +65,8 @@ export default function PageHeader({
       {/* Automatic diagonal shimmer / kilat sweep */}
       <div className="page-header-shimmer" aria-hidden="true" />
 
-      {/* Left content column */}
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+      {/* Left content column & Right-side Brand Logo */}
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 flex flex-col md:flex-row md:items-center md:justify-between gap-6 sm:gap-8">
         <div className="max-w-2xl">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-5">
@@ -102,12 +102,26 @@ export default function PageHeader({
           <h1 className="mt-3.5 text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-white leading-[1.15]">
             {title}{" "}
             {titleAccent && (
-              <span className="text-emerald-200">{titleAccent}</span>
+              <span className="font-serif italic font-semibold text-emerald-200">{titleAccent}</span>
             )}
           </h1>
           <p className="mt-3.5 max-w-xl text-sm sm:text-base text-white/80 leading-relaxed">
             {description}
           </p>
+        </div>
+
+        {/* El-Kaafie Brand Logo Putih (Besar, Tanpa background, dengan black drop-shadow) */}
+        <div className="flex shrink-0 self-start md:self-center items-center justify-end mt-2 md:mt-0">
+          <div className="relative transition-transform duration-300 hover:scale-105">
+            <Image
+              src="/images/logo-elkaafie-white.png"
+              alt="Logo El-Kaafie Center"
+              width={340}
+              height={170}
+              priority
+              className="h-16 sm:h-20 md:h-24 lg:h-28 xl:h-32 w-auto object-contain drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)] drop-shadow-[0_10px_28px_rgba(0,0,0,0.85)] filter"
+            />
+          </div>
         </div>
       </div>
     </section>

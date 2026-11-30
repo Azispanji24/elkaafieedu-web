@@ -3,8 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Compass, Laptop, Route } from "lucide-react";
-import MarqueeText from "@/components/ui/marquee-text";
-import { WHY_ELKAAFIE_MARQUEE_ITEMS } from "@/data/elkaafieData";
+import ScrollReveal, { ScrollStaggerGroup, ScrollStaggerItem } from "@/components/ScrollReveal";
 
 interface KeunggulanCardsProps {
   onOpenRegister?: (programId?: string) => void;
@@ -116,88 +115,79 @@ export default function KeunggulanCards({ onOpenRegister }: KeunggulanCardsProps
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10 sm:mb-12">
-          <div className="max-w-2xl">
-            <h2
-              id="why-elkaafie-heading"
-              className="text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold tracking-tight text-[#092E2A] leading-tight"
-            >
-              Mengapa{" "}
-              <span className="font-serif italic font-normal text-[#0F4C45]">
-                El-Kaafie Center?
-              </span>
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#435B55] leading-relaxed">
-              Pendampingan yang terarah untuk membantu Anda mempersiapkan langkah
-              menuju pendidikan di Timur Tengah.
-            </p>
-          </div>
+        <ScrollReveal>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10 sm:mb-12">
+            <div className="max-w-2xl">
+              <h2
+                id="why-elkaafie-heading"
+                className="text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold tracking-tight text-[#092E2A] leading-tight"
+              >
+                Mengapa{" "}
+                <span className="font-serif italic font-normal text-[#0F4C45]">
+                  El-Kaafie Center?
+                </span>
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-[#435B55] leading-relaxed">
+                Pendampingan yang terarah untuk membantu Anda mempersiapkan langkah
+                menuju pendidikan di Timur Tengah.
+              </p>
+            </div>
 
-          {onOpenRegister && (
-            <button
-              type="button"
-              onClick={() => onOpenRegister()}
-              className="self-start lg:self-auto inline-flex items-center gap-2 rounded-full border border-[#0F4C45]/20 bg-white hover:bg-[#F1F7F5] text-[#0F4C45] px-5 py-2.5 min-h-[44px] text-sm font-bold transition-colors cursor-pointer shrink-0"
-            >
-              <span>Konsultasi Jalur Studi</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-          )}
-        </div>
+            {onOpenRegister && (
+              <button
+                type="button"
+                onClick={() => onOpenRegister()}
+                className="self-start lg:self-auto inline-flex items-center gap-2 rounded-full border border-[#0F4C45]/20 bg-white hover:bg-[#F1F7F5] text-[#0F4C45] px-5 py-2.5 min-h-[44px] text-sm font-bold transition-colors cursor-pointer shrink-0"
+              >
+                <span>Konsultasi Jalur Studi</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            )}
+          </div>
+        </ScrollReveal>
 
         {/* 4 Editorial Benefit Cards with Subtle Border Shimmer */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 items-stretch">
+        <ScrollStaggerGroup className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 items-stretch">
           {BENEFITS.map((item) => {
             const Icon = item.icon;
             return (
-              <article
-                key={item.number}
-                className="editorial-shimmer-card group relative rounded-2xl bg-white border border-[#0F4C45]/12 p-6 sm:p-7 flex flex-col justify-between transition-[border-color,background-color,box-shadow] duration-300"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3 mb-5">
-                    <span className="text-xs font-extrabold tabular-nums tracking-wider text-[#D97706]">
-                      {item.number}
-                    </span>
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F4C45]/[0.06] text-[#0F4C45] transition-colors duration-300 group-hover:bg-[#0F4C45]/10">
-                      <Icon className="w-4 h-4" aria-hidden={true} />
-                    </span>
+              <ScrollStaggerItem key={item.number} className="h-full">
+                <article className="editorial-shimmer-card group relative h-full rounded-2xl bg-white border border-[#0F4C45]/12 p-6 sm:p-7 flex flex-col justify-between transition-[border-color,background-color,box-shadow] duration-300">
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-5">
+                      <span className="text-xs font-extrabold tabular-nums tracking-wider text-[#D97706]">
+                        {item.number}
+                      </span>
+                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F4C45]/[0.06] text-[#0F4C45] transition-colors duration-300 group-hover:bg-[#0F4C45]/10">
+                        <Icon className="w-4 h-4" aria-hidden={true} />
+                      </span>
+                    </div>
+
+                    <h3 className="text-lg font-extrabold tracking-tight text-[#092E2A] leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm text-[#435B55] leading-relaxed">
+                      {item.description}
+                    </p>
                   </div>
 
-                  <h3 className="text-lg font-extrabold tracking-tight text-[#092E2A] leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm text-[#435B55] leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-
-                <div className="mt-5 pt-4 border-t border-[#0F4C45]/8">
-                  <Link
-                    href={item.href}
-                    className="inline-flex items-center gap-1.5 min-h-[44px] text-xs font-bold text-[#0F4C45] hover:text-[#092E2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C45] focus-visible:ring-offset-2 rounded-md transition-colors"
-                  >
-                    <span>{item.linkLabel}</span>
-                    <ArrowRight
-                      className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </div>
-              </article>
+                  <div className="mt-5 pt-4 border-t border-[#0F4C45]/8">
+                    <Link
+                      href={item.href}
+                      className="inline-flex items-center gap-1.5 min-h-[44px] text-xs font-bold text-[#0F4C45] hover:text-[#092E2A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C45] focus-visible:ring-offset-2 rounded-md transition-colors"
+                    >
+                      <span>{item.linkLabel}</span>
+                      <ArrowRight
+                        className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </div>
+                </article>
+              </ScrollStaggerItem>
             );
           })}
-        </div>
-      </div>
-
-      {/* Continuous Marquee Ticker */}
-      <div className="relative z-10 mt-10 sm:mt-12 w-full">
-        <MarqueeText
-          items={WHY_ELKAAFIE_MARQUEE_ITEMS}
-          variant="section"
-          speedSec={36}
-          ariaLabel="Keunggulan Utama El-Kaafie Center"
-        />
+        </ScrollStaggerGroup>
       </div>
     </section>
   );

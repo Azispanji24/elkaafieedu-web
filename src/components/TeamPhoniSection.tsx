@@ -99,7 +99,7 @@ export function TeamPhoniSection({
                   Dibimbing langsung
                   <br />
                   oleh{" "}
-                  <span className="font-serif italic font-normal text-[#0F4C45]">
+                  <span className="font-serif italic font-semibold text-[#0F4C45]">
                     Para Pembina.
                   </span>
                 </>

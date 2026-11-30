@@ -303,7 +303,7 @@ const Team = ({
                       >
                         <User className="h-14 w-14" strokeWidth={1.5} />
                       </div>
-                      <div className="absolute inset-0 bg-gray-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-end p-5">
+                      <div className="absolute inset-0 bg-gray-950/40 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-end p-4 sm:p-5">
                         <div className="flex gap-2">
                           {value.socials.map((social, idx) => (
                             <a
@@ -311,8 +311,8 @@ const Team = ({
                               href={social.link}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="flex w-fit bg-white text-slate-900 p-3 rounded-full hover:bg-slate-100 hover:scale-110 transition-all duration-300 shadow-md"
-                              aria-label="Social Link"
+                              className="flex items-center justify-center min-w-[44px] min-h-[44px] bg-white text-slate-900 p-2.5 rounded-full hover:bg-slate-100 hover:scale-105 active:scale-95 transition-all duration-200 shadow-md"
+                              aria-label={`Tautan media sosial ${value.name}`}
                             >
                               {social.icon}
                             </a>

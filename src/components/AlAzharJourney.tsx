@@ -56,8 +56,11 @@ export default function AlAzharJourney() {
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D97706]">
             Khusus Jalur Al-Azhar Mesir
           </p>
-          <h2 className="mt-1.5 text-xl sm:text-2xl font-extrabold text-[#092E2A]">
-            7 Tahapan Persiapan &amp; Perjalanan Menuju Al-Azhar Kairo
+          <h2 className="mt-1.5 text-xl sm:text-2xl font-extrabold tracking-tight text-[#092E2A]">
+            7 Tahapan Persiapan &amp; Perjalanan Menuju{" "}
+            <span className="font-serif italic font-semibold text-[#0F4C45]">
+              Al-Azhar Kairo
+            </span>
           </h2>
         </div>
         <p className="text-xs sm:text-sm text-[#435B55] max-w-sm">

@@ -85,8 +85,8 @@ export default function ArticleDetailClient({ article }: ArticleDetailClientProp
 
               {/* Related Articles */}
               <div className="space-y-5">
-                <h2 className="text-xl font-extrabold text-[#092E2A]">
-                  Artikel Lainnya
+                <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#092E2A]">
+                  Artikel <span className="font-serif italic font-semibold text-[#0F4C45]">Lainnya</span>
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                   {related.map((item) => (

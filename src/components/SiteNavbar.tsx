@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { CONTACT_INFO, PROGRAMS } from "@/data/elkaafieData";
+import { GlassFilter } from "@/components/ui/liquid-glass";
 
 interface SiteNavbarProps {
   onOpenRegister: (programId?: string) => void;
@@ -74,6 +75,17 @@ export default function SiteNavbar({ onOpenRegister }: SiteNavbarProps) {
     setProgramDropdownOpen(false);
   }, [pathname]);
 
+  // Lock body scroll when mobile menu drawer is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      const originalOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = originalOverflow;
+      };
+    }
+  }, [mobileMenuOpen]);
+
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -121,17 +133,66 @@ export default function SiteNavbar({ onOpenRegister }: SiteNavbarProps) {
           : "px-3 pt-3.5 sm:px-6 lg:px-10"
       }`}
     >
+      {/* SVG Liquid Distortion & Specular Refraction Filter */}
+      <GlassFilter />
+
       <div
-        className={`pointer-events-auto mx-auto max-w-[1180px] rounded-full transition-all duration-300 flex items-center justify-between gap-1.5 sm:gap-3 liquid-glass-wrapper ${
+        className={`pointer-events-auto mx-auto max-w-[1180px] rounded-full transition-all duration-500 flex items-center justify-between gap-1.5 sm:gap-3 relative liquid-glass-wrapper ${
           scrolled
             ? "is-scrolled px-2.5 py-1.5 sm:pl-4 sm:pr-2.5"
             : "px-2.5 py-1.5 sm:px-3.5 sm:py-2 sm:pl-4 sm:pr-2.5"
         }`}
+        style={{
+          boxShadow: scrolled
+            ? "0 10px 32px -6px rgba(9, 46, 42, 0.22), 0 0 20px rgba(0, 0, 0, 0.08)"
+            : "0 6px 18px -4px rgba(9, 46, 42, 0.14), 0 0 16px rgba(0, 0, 0, 0.06)",
+          transitionTimingFunction: "cubic-bezier(0.175, 0.885, 0.32, 2.2)",
+        }}
       >
+        {/* Liquid Glass Layer 0: SVG Distortion & Refractive Wave */}
+        <div
+          className="absolute inset-0 z-0 overflow-hidden rounded-full pointer-events-none"
+          style={{
+            backdropFilter: "blur(3px)",
+            WebkitBackdropFilter: "blur(3px)",
+            filter: "url(#glass-distortion)",
+            isolation: "isolate",
+          }}
+        />
+
+        {/* Liquid Glass Layer 1: True Translucent Liquid White Tint (See-Through) */}
+        <div
+          className="absolute inset-0 z-10 rounded-full pointer-events-none transition-colors duration-300"
+          style={{
+            background: scrolled
+              ? "rgba(255, 255, 255, 0.42)"
+              : "rgba(255, 255, 255, 0.25)",
+          }}
+        />
+
+        {/* Liquid Glass Layer 2: Inset Specular Highlights & Beveled Glass Edges */}
+        <div
+          className="absolute inset-0 z-20 rounded-full pointer-events-none overflow-hidden"
+          style={{
+            boxShadow:
+              "inset 2px 2px 1px 0 rgba(255, 255, 255, 0.65), inset -1px -1px 1px 1px rgba(255, 255, 255, 0.45)",
+            border: "1px solid rgba(255, 255, 255, 0.45)",
+          }}
+        />
+
+        {/* Dynamic Ambient Glint Overlay */}
+        <div
+          className="pointer-events-none absolute inset-0 z-20 rounded-full opacity-60 transition-opacity"
+          style={{
+            background:
+              "radial-gradient(120% 100% at 35% 0%, rgba(255, 255, 255, 0.55) 0%, transparent 60%)",
+          }}
+        />
+
         {/* Left: Brand Logo */}
         <Link
           href="/"
-          className="inline-flex items-center shrink-0 min-h-[44px] transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0F4C45] rounded-full"
+          className="relative z-30 inline-flex items-center shrink-0 min-h-[44px] transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0F4C45] rounded-full"
           aria-label="El-Kaafie Center Beranda"
         >
           <img
@@ -145,7 +206,7 @@ export default function SiteNavbar({ onOpenRegister }: SiteNavbarProps) {
 
         {/* Center: Liquid Glass Navigation Dock (Desktop) */}
         <nav
-          className="hidden lg:flex items-center gap-0.5 relative liquid-glass-dock p-1 rounded-full isolate"
+          className="hidden lg:flex items-center gap-0.5 relative z-30 liquid-glass-dock p-1 rounded-full isolate"
           aria-label="Navigasi utama"
           onMouseLeave={() => setHoveredNav(null)}
         >
@@ -287,7 +348,7 @@ export default function SiteNavbar({ onOpenRegister }: SiteNavbarProps) {
         </nav>
 
         {/* Right: Actions */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div className="relative z-30 flex items-center gap-1.5 sm:gap-2 shrink-0">
           <a
             href={`https://wa.me/${CONTACT_INFO.whatsappPrimary}`}
             target="_blank"
